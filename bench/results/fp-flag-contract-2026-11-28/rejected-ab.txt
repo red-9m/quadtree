@@ -1,0 +1,382 @@
+# Rejected variant: clampedMidpoint for every compiler (GCC bench binary), vs db0c820.
+# Dev A/B, ab.sh: 3 alternating process pairs, CPU 6, EPP performance, start <= 45 C, TSC clock (not a release protocol).
+# --model=snapshot --types=float,double --engines=index,index-ordered --rounds=5. Columns: medians over processes (us), d% = cand/ctl - 1.
+# G2/G9 columns: no grid/sweep in this run (nan); G9 = index-ordered / index.
+type   scene                       n |   idx ctl      cand     d% |   ord ctl      cand     d% | G2 ctl   cand | G9 ctl   cand | work
+double clustered                   0 |       0.0       0.0    0.0 |       0.0       0.0   -4.3 |    nan    nan |  0.979  0.936 | same
+    index          prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+    index-ordered  prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+double clustered                   1 |       0.0       0.0   -0.9 |       0.0       0.0   -1.1 |    nan    nan |  1.688  1.685 | same
+    index          prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+    index-ordered  prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+double clustered                   2 |       0.0       0.0   -1.0 |       0.1       0.1   -2.6 |    nan    nan |  3.536  3.479 | same
+    index          prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+    index-ordered  prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+double clustered                   4 |       0.0       0.0   -1.4 |       0.1       0.1   -1.2 |    nan    nan |  3.805  3.810 | same
+    index          prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+    index-ordered  prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+double clustered                   8 |       0.1       0.1    4.6 |       0.3       0.3    0.4 |    nan    nan |  2.696  2.589 | same
+    index          prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+    index-ordered  prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+double clustered                  16 |       0.5       0.5    0.9 |       1.1       1.1   -0.8 |    nan    nan |  2.256  2.218 | same
+    index          prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+    index-ordered  prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+double clustered                  32 |       1.6       1.6   -0.1 |       3.9       3.8   -1.2 |    nan    nan |  2.389  2.363 | same
+    index          prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+    index-ordered  prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+double clustered                  64 |       5.7       5.7    0.1 |      14.9      14.7   -1.1 |    nan    nan |  2.591  2.560 | same
+    index          prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+    index-ordered  prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+double clustered                 100 |       8.6       8.7    1.1 |      11.6      11.6    0.7 |    nan    nan |  1.343  1.337 | same
+    index          prep       1.8 ->       1.9  pairs       6.7 ->       6.8
+    index-ordered  prep       2.7 ->       2.7  pairs       8.8 ->       8.9
+double clustered                1000 |      83.2      84.1    1.1 |     258.4     253.4   -1.9 |    nan    nan |  3.105  3.012 | same
+    index          prep      32.5 ->      33.1  pairs      50.8 ->      50.8
+    index-ordered  prep      60.1 ->      53.2  pairs     198.4 ->     199.9
+double clustered               10000 |    1609.2    1602.7   -0.4 |    3698.1    3666.4   -0.9 |    nan    nan |  2.298  2.288 | same
+    index          prep     441.8 ->     444.0  pairs    1166.8 ->    1157.6
+    index-ordered  prep     641.7 ->     650.6  pairs    3053.1 ->    3026.8
+double clustered              100000 |   17661.1   17449.9   -1.2 |   55669.6   55473.2   -0.4 |    nan    nan |  3.152  3.179 | same
+    index          prep    7105.5 ->    7118.9  pairs   10408.0 ->   10311.8
+    index-ordered  prep   13644.1 ->   13522.2  pairs   41906.0 ->   41570.4
+double disjoint                  100 |       2.9       3.0    0.6 |       5.4       5.4   -0.9 |    nan    nan |  1.843  1.815 | same
+    index          prep       2.0 ->       2.1  pairs       0.9 ->       0.9
+    index-ordered  prep       3.0 ->       2.9  pairs       2.4 ->       2.4
+double disjoint                 1000 |      34.9      35.0    0.3 |     101.7      98.6   -3.0 |    nan    nan |  2.913  2.818 | same
+    index          prep      28.6 ->      28.5  pairs       6.3 ->       6.4
+    index-ordered  prep      51.1 ->      44.7  pairs      58.1 ->      57.3
+double disjoint                10000 |     580.8     584.5    0.7 |    2015.4    2046.2    1.5 |    nan    nan |  3.470  3.501 | same
+    index          prep     403.9 ->     407.7  pairs     175.6 ->     175.6
+    index-ordered  prep     575.0 ->     576.4  pairs    1443.6 ->    1459.4
+double disjoint               100000 |    6817.2    6736.9   -1.2 |   33949.0   33716.9   -0.7 |    nan    nan |  4.980  5.005 | same
+    index          prep    5149.5 ->    5140.6  pairs    1606.0 ->    1593.4
+    index-ordered  prep   10846.8 ->   10764.0  pairs   22903.7 ->   22919.9
+double long-thin                 100 |       6.8       6.8    0.0 |       8.2       8.1   -0.5 |    nan    nan |  1.200  1.194 | same
+    index          prep       1.9 ->       1.9  pairs       4.9 ->       4.9
+    index-ordered  prep       2.8 ->       2.7  pairs       5.3 ->       5.3
+double long-thin                1000 |      87.6      88.8    1.3 |     242.6     240.8   -0.7 |    nan    nan |  2.769  2.712 | same
+    index          prep      23.7 ->      24.3  pairs      63.7 ->      64.5
+    index-ordered  prep      52.9 ->      47.7  pairs     190.5 ->     190.9
+double long-thin               10000 |    1569.5    1551.6   -1.1 |    3517.6    3519.9    0.1 |    nan    nan |  2.241  2.269 | same
+    index          prep     363.6 ->     354.3  pairs    1204.3 ->    1198.3
+    index-ordered  prep     552.7 ->     573.3  pairs    2943.5 ->    2943.9
+double long-thin              100000 |   20358.5   20436.0    0.4 |   56698.0   56042.9   -1.2 |    nan    nan |  2.785  2.742 | same
+    index          prep    6551.8 ->    6558.6  pairs   13817.3 ->   13791.9
+    index-ordered  prep   13052.6 ->   12328.4  pairs   43305.2 ->   43040.6
+double mixed-size                100 |       5.1       5.2    1.8 |       6.7       6.8    0.6 |    nan    nan |  1.330  1.314 | same
+    index          prep       2.0 ->       2.1  pairs       3.0 ->       3.0
+    index-ordered  prep       3.0 ->       3.0  pairs       3.8 ->       3.8
+double mixed-size               1000 |      87.3      87.5    0.2 |     239.1     239.8    0.3 |    nan    nan |  2.738  2.741 | same
+    index          prep      29.6 ->      29.6  pairs      57.8 ->      58.0
+    index-ordered  prep      49.4 ->      50.8  pairs     187.7 ->     188.6
+double mixed-size              10000 |    1663.8    1665.9    0.1 |    4040.4    4030.2   -0.3 |    nan    nan |  2.428  2.419 | same
+    index          prep     397.8 ->     398.5  pairs    1264.6 ->    1270.3
+    index-ordered  prep     596.5 ->     610.1  pairs    3433.7 ->    3418.8
+double mixed-size             100000 |   36967.0   37132.2    0.4 |  105614.9  105989.3    0.4 |    nan    nan |  2.857  2.854 | same
+    index          prep    6435.6 ->    6589.0  pairs   30206.0 ->   30644.7
+    index-ordered  prep   12731.4 ->   13021.6  pairs   92983.3 ->   93246.3
+double outliers                  100 |      18.3      20.6   12.4 |      35.1      37.4    6.6 |    nan    nan |  1.919  1.820 | same
+    index          prep      15.2 ->      17.5  pairs       3.1 ->       3.1
+    index-ordered  prep      16.1 ->      18.2  pairs      19.1 ->      19.2
+double outliers                 1000 |     123.8     127.2    2.7 |     239.8     236.7   -1.3 |    nan    nan |  1.937  1.861 | same
+    index          prep      93.8 ->      96.9  pairs      29.9 ->      29.9
+    index-ordered  prep     118.5 ->     114.9  pairs     122.0 ->     121.0
+double outliers                10000 |    1473.5    1472.6   -0.1 |    3228.3    3220.0   -0.3 |    nan    nan |  2.191  2.187 | same
+    index          prep     914.3 ->     920.3  pairs     555.7 ->     551.3
+    index-ordered  prep    1123.8 ->    1103.9  pairs    2089.0 ->    2100.6
+double outliers               100000 |   17242.6   16971.8   -1.6 |   49772.2   49820.1    0.1 |    nan    nan |  2.887  2.935 | same
+    index          prep   11554.5 ->   11341.3  pairs    5672.8 ->    5612.6
+    index-ordered  prep   17585.1 ->   17543.2  pairs   31811.3 ->   31708.3
+double pile                      100 |      35.0      34.8   -0.5 |      43.1      42.5   -1.4 |    nan    nan |  1.233  1.222 | same
+    index          prep       1.1 ->       1.2  pairs      33.8 ->      33.6
+    index-ordered  prep       2.0 ->       2.0  pairs      40.8 ->      40.4
+double pile                     1000 |    3312.8    3303.2   -0.3 |    2934.9    2926.9   -0.3 |    nan    nan |  0.886  0.886 | same
+    index          prep      11.3 ->      11.5  pairs    3303.8 ->    3291.3
+    index-ordered  prep      40.1 ->      36.2  pairs    2895.2 ->    2892.0
+double points                    100 |       3.6       3.6    0.9 |       5.7       5.7    0.3 |    nan    nan |  1.578  1.568 | same
+    index          prep       2.1 ->       2.1  pairs       1.5 ->       1.5
+    index-ordered  prep       2.9 ->       2.9  pairs       2.7 ->       2.7
+double points                   1000 |      50.1      50.4    0.7 |     133.8     135.1    1.0 |    nan    nan |  2.671  2.678 | same
+    index          prep      29.4 ->      29.8  pairs      20.8 ->      20.6
+    index-ordered  prep      53.5 ->      47.7  pairs      82.9 ->      85.7
+double points                  10000 |     810.9     807.6   -0.4 |    2270.9    2279.7    0.4 |    nan    nan |  2.801  2.823 | same
+    index          prep     391.6 ->     391.0  pairs     414.8 ->     410.6
+    index-ordered  prep     586.5 ->     582.6  pairs    1667.3 ->    1680.9
+double points                 100000 |    9942.5    9834.5   -1.1 |   39148.1   39594.8    1.1 |    nan    nan |  3.937  4.026 | same
+    index          prep    6193.1 ->    6096.9  pairs    3673.1 ->    3656.8
+    index-ordered  prep   13004.2 ->   12593.4  pairs   25772.6 ->   26482.7
+double split-line                100 |       4.8       4.9    1.6 |       6.6       6.7    0.7 |    nan    nan |  1.379  1.367 | same
+    index          prep       2.8 ->       2.8  pairs       2.0 ->       2.0
+    index-ordered  prep       3.6 ->       3.7  pairs       3.0 ->       3.0
+double split-line               1000 |      66.9      67.1    0.3 |     178.5     175.7   -1.5 |    nan    nan |  2.667  2.619 | same
+    index          prep      32.4 ->      32.6  pairs      34.3 ->      34.3
+    index-ordered  prep      52.1 ->      52.1  pairs     124.0 ->     122.6
+double split-line              10000 |    1032.4    1033.8    0.1 |    2711.7    2742.2    1.1 |    nan    nan |  2.627  2.652 | same
+    index          prep     428.0 ->     433.0  pairs     597.9 ->     594.1
+    index-ordered  prep     621.5 ->     633.1  pairs    2082.5 ->    2092.5
+double split-line             100000 |   13385.7   13235.4   -1.1 |   49001.2   48775.0   -0.5 |    nan    nan |  3.661  3.685 | same
+    index          prep    7227.1 ->    7163.8  pairs    6180.6 ->    6062.7
+    index-ordered  prep   13393.7 ->   13284.0  pairs   35600.3 ->   35024.4
+double split-line-translated     100 |       5.2       5.4    3.6 |       6.9       7.0    1.7 |    nan    nan |  1.312  1.287 | same
+    index          prep       3.0 ->       3.2  pairs       2.2 ->       2.2
+    index-ordered  prep       4.0 ->       4.0  pairs       2.9 ->       2.9
+double split-line-translated    1000 |      67.9      68.4    0.8 |     178.8     177.0   -1.0 |    nan    nan |  2.634  2.587 | same
+    index          prep      33.5 ->      34.3  pairs      34.4 ->      34.1
+    index-ordered  prep      59.6 ->      54.3  pairs     120.2 ->     120.4
+double split-line-translated   10000 |    1019.5    1020.1    0.1 |    2682.1    2692.1    0.4 |    nan    nan |  2.631  2.639 | same
+    index          prep     429.1 ->     432.2  pairs     583.6 ->     578.3
+    index-ordered  prep     621.0 ->     613.6  pairs    2048.8 ->    2062.5
+double split-line-translated  100000 |   13204.7   13363.5    1.2 |   47929.9   49182.3    2.6 |    nan    nan |  3.630  3.680 | same
+    index          prep    7106.1 ->    7275.8  pairs    6003.6 ->    5993.7
+    index-ordered  prep   13330.9 ->   13726.2  pairs   34304.9 ->   35268.2
+double tiles                     100 |       6.4       6.4   -0.7 |       7.3       7.2   -0.4 |    nan    nan |  1.130  1.133 | same
+    index          prep       2.4 ->       2.4  pairs       4.0 ->       4.0
+    index-ordered  prep       3.3 ->       3.3  pairs       4.0 ->       4.0
+double tiles                    1000 |      75.0      74.7   -0.5 |     193.9     192.0   -1.0 |    nan    nan |  2.583  2.572 | same
+    index          prep      28.6 ->      28.8  pairs      45.9 ->      45.9
+    index-ordered  prep      52.8 ->      48.5  pairs     141.8 ->     142.2
+double tiles                   10000 |    1032.1    1032.7    0.1 |    3124.9    3128.9    0.1 |    nan    nan |  3.028  3.030 | same
+    index          prep     405.1 ->     406.2  pairs     619.3 ->     621.2
+    index-ordered  prep     572.0 ->     568.8  pairs    2551.9 ->    2562.8
+double tiles                  100000 |   11813.1   11794.8   -0.2 |   48087.9   47540.0   -1.1 |    nan    nan |  4.071  4.031 | same
+    index          prep    5631.3 ->    5600.4  pairs    6150.0 ->    6129.9
+    index-ordered  prep   10975.1 ->   10946.1  pairs   36922.7 ->   36631.1
+double tiles-touch               100 |       7.5       7.5    0.5 |       8.4       8.4    0.2 |    nan    nan |  1.127  1.123 | same
+    index          prep       2.4 ->       2.4  pairs       5.1 ->       5.0
+    index-ordered  prep       3.3 ->       3.3  pairs       5.1 ->       5.1
+double tiles-touch              1000 |      82.9      82.6   -0.3 |     228.9     224.2   -2.1 |    nan    nan |  2.763  2.714 | same
+    index          prep      28.7 ->      28.8  pairs      53.9 ->      53.7
+    index-ordered  prep      53.2 ->      46.4  pairs     176.2 ->     176.4
+double tiles-touch             10000 |    1096.8    1093.4   -0.3 |    3548.9    3530.8   -0.5 |    nan    nan |  3.236  3.229 | same
+    index          prep     405.5 ->     406.1  pairs     682.3 ->     680.0
+    index-ordered  prep     573.6 ->     568.8  pairs    2958.5 ->    2946.2
+double tiles-touch            100000 |   13209.6   13036.9   -1.3 |   52743.5   52495.2   -0.5 |    nan    nan |  3.993  4.027 | same
+    index          prep    5654.7 ->    5646.1  pairs    7417.4 ->    7362.6
+    index-ordered  prep   11390.5 ->   11279.8  pairs   41194.6 ->   41310.0
+double uniform                     0 |       0.0       0.0   -2.1 |       0.0       0.0   -4.3 |    nan    nan |  0.979  0.957 | same
+    index          prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+    index-ordered  prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+double uniform                     1 |       0.0       0.0    0.9 |       0.0       0.0   -1.6 |    nan    nan |  1.703  1.661 | same
+    index          prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+    index-ordered  prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+double uniform                     2 |       0.0       0.0   -1.5 |       0.1       0.1   -1.6 |    nan    nan |  3.473  3.470 | same
+    index          prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+    index-ordered  prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+double uniform                     4 |       0.0       0.0   -1.1 |       0.1       0.1   -0.5 |    nan    nan |  3.852  3.872 | same
+    index          prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+    index-ordered  prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+double uniform                     8 |       0.1       0.1    4.9 |       0.3       0.3    1.2 |    nan    nan |  2.687  2.593 | same
+    index          prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+    index-ordered  prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+double uniform                    16 |       0.4       0.4    0.8 |       0.9       0.9   -0.5 |    nan    nan |  2.278  2.249 | same
+    index          prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+    index-ordered  prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+double uniform                    32 |       1.1       1.1    0.3 |       2.7       2.7   -1.3 |    nan    nan |  2.383  2.346 | same
+    index          prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+    index-ordered  prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+double uniform                    64 |       3.7       3.7   -0.2 |       9.0       9.0   -0.5 |    nan    nan |  2.450  2.444 | same
+    index          prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+    index-ordered  prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+double uniform                   100 |       4.5       4.5    0.9 |       6.3       6.3    0.5 |    nan    nan |  1.404  1.398 | same
+    index          prep       2.3 ->       2.4  pairs       2.1 ->       2.1
+    index-ordered  prep       3.1 ->       3.2  pairs       3.1 ->       3.1
+double uniform                  1000 |      63.5      63.7    0.3 |     166.0     163.6   -1.4 |    nan    nan |  2.612  2.567 | same
+    index          prep      29.7 ->      29.8  pairs      33.8 ->      33.7
+    index-ordered  prep      55.0 ->      49.2  pairs     113.1 ->     113.4
+double uniform                 10000 |     968.2     960.7   -0.8 |    2490.7    2485.2   -0.2 |    nan    nan |  2.573  2.587 | same
+    index          prep     393.7 ->     391.5  pairs     569.8 ->     563.3
+    index-ordered  prep     584.8 ->     588.8  pairs    1899.0 ->    1895.6
+double uniform                100000 |   12348.0   12461.9    0.9 |   42207.9   42716.3    1.2 |    nan    nan |  3.418  3.428 | same
+    index          prep    6455.1 ->    6576.6  pairs    5871.3 ->    5841.9
+    index-ordered  prep   12626.8 ->   12915.3  pairs   29545.7 ->   29665.1
+float  clustered                   0 |       0.0       0.0   -2.4 |       0.0       0.0   -2.3 |    nan    nan |  1.048  1.049 | same
+    index          prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+    index-ordered  prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+float  clustered                   1 |       0.0       0.0   -0.9 |       0.0       0.0    0.0 |    nan    nan |  1.849  1.867 | same
+    index          prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+    index-ordered  prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+float  clustered                   2 |       0.0       0.0    1.0 |       0.1       0.1   -0.4 |    nan    nan |  3.309  3.262 | same
+    index          prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+    index-ordered  prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+float  clustered                   4 |       0.0       0.0    2.5 |       0.1       0.1    0.9 |    nan    nan |  3.598  3.542 | same
+    index          prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+    index-ordered  prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+float  clustered                   8 |       0.1       0.1    1.2 |       0.3       0.3    4.3 |    nan    nan |  2.701  2.784 | same
+    index          prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+    index-ordered  prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+float  clustered                  16 |       0.5       0.5    0.0 |       1.0       1.1    1.3 |    nan    nan |  2.184  2.213 | same
+    index          prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+    index-ordered  prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+float  clustered                  32 |       1.5       1.5    0.1 |       3.6       3.6   -0.3 |    nan    nan |  2.336  2.326 | same
+    index          prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+    index-ordered  prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+float  clustered                  64 |       5.4       5.4   -0.0 |      13.7      13.6   -0.5 |    nan    nan |  2.512  2.501 | same
+    index          prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+    index-ordered  prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+float  clustered                 100 |       8.9       8.5   -5.1 |      10.8      10.9    1.0 |    nan    nan |  1.216  1.295 | same
+    index          prep       1.8 ->       1.8  pairs       7.0 ->       6.6
+    index-ordered  prep       2.7 ->       2.7  pairs       8.1 ->       8.2
+float  clustered                1000 |      82.0      80.7   -1.6 |     244.7     240.6   -1.7 |    nan    nan |  2.985  2.983 | same
+    index          prep      31.5 ->      31.9  pairs      50.4 ->      48.3
+    index-ordered  prep      59.4 ->      53.4  pairs     187.1 ->     186.5
+float  clustered               10000 |    1597.0    1585.5   -0.7 |    3446.6    3477.0    0.9 |    nan    nan |  2.158  2.193 | same
+    index          prep     431.4 ->     432.6  pairs    1164.0 ->    1151.5
+    index-ordered  prep     628.9 ->     631.5  pairs    2822.3 ->    2834.4
+float  clustered              100000 |   16311.4   15988.6   -2.0 |   51038.1   50756.4   -0.6 |    nan    nan |  3.129  3.175 | same
+    index          prep    5891.7 ->    5912.1  pairs   10304.1 ->   10077.5
+    index-ordered  prep   12001.9 ->   11997.3  pairs   38902.6 ->   38619.5
+float  disjoint                  100 |       3.0       2.9   -1.0 |       5.2       5.3    1.7 |    nan    nan |  1.740  1.788 | same
+    index          prep       2.0 ->       2.1  pairs       0.9 ->       0.9
+    index-ordered  prep       2.8 ->       2.9  pairs       2.3 ->       2.3
+float  disjoint                 1000 |      33.5      34.4    2.7 |     103.0     102.4   -0.6 |    nan    nan |  3.073  2.975 | same
+    index          prep      27.6 ->      28.3  pairs       6.0 ->       6.0
+    index-ordered  prep      44.0 ->      43.4  pairs      57.2 ->      57.4
+float  disjoint                10000 |     562.3     570.1    1.4 |    1904.8    1935.1    1.6 |    nan    nan |  3.388  3.394 | same
+    index          prep     392.7 ->     400.8  pairs     167.8 ->     167.6
+    index-ordered  prep     563.4 ->     578.4  pairs    1335.2 ->    1344.6
+float  disjoint               100000 |    5971.9    5958.3   -0.2 |   29817.4   30083.4    0.9 |    nan    nan |  4.993  5.049 | same
+    index          prep    4430.2 ->    4465.1  pairs    1520.4 ->    1478.2
+    index-ordered  prep    9593.2 ->    9693.6  pairs   20238.0 ->   20213.9
+float  long-thin                 100 |       6.9       6.8   -1.7 |       7.8       7.9    0.8 |    nan    nan |  1.142  1.171 | same
+    index          prep       1.9 ->       1.9  pairs       5.0 ->       4.8
+    index-ordered  prep       2.7 ->       2.8  pairs       5.1 ->       5.1
+float  long-thin                1000 |      94.0      86.3   -8.2 |     238.2     230.2   -3.4 |    nan    nan |  2.535  2.669 | same
+    index          prep      23.3 ->      23.4  pairs      70.5 ->      62.7
+    index-ordered  prep      52.5 ->      45.7  pairs     185.7 ->     184.6
+float  long-thin               10000 |    1572.2    1538.3   -2.2 |    3359.8    3372.6    0.4 |    nan    nan |  2.137  2.192 | same
+    index          prep     349.6 ->     349.4  pairs    1222.9 ->    1186.4
+    index-ordered  prep     547.2 ->     541.5  pairs    2800.3 ->    2807.4
+float  long-thin              100000 |   19409.2   19032.2   -1.9 |   52610.2   52423.0   -0.4 |    nan    nan |  2.711  2.754 | same
+    index          prep    5418.3 ->    5400.2  pairs   13877.2 ->   13541.4
+    index-ordered  prep   12128.4 ->   11790.4  pairs   40300.8 ->   40315.8
+float  mixed-size                100 |       5.1       5.1    0.2 |       6.5       6.5    0.3 |    nan    nan |  1.281  1.281 | same
+    index          prep       2.0 ->       2.1  pairs       3.1 ->       3.0
+    index-ordered  prep       2.9 ->       2.9  pairs       3.6 ->       3.6
+float  mixed-size               1000 |      85.6      87.8    2.6 |     233.7     227.9   -2.5 |    nan    nan |  2.729  2.595 | same
+    index          prep      28.7 ->      28.9  pairs      56.8 ->      58.7
+    index-ordered  prep      52.5 ->      48.0  pairs     180.7 ->     180.1
+float  mixed-size              10000 |    1630.7    1683.4    3.2 |    3785.3    3799.3    0.4 |    nan    nan |  2.321  2.257 | same
+    index          prep     383.1 ->     388.1  pairs    1246.0 ->    1293.6
+    index-ordered  prep     575.2 ->     580.8  pairs    3200.3 ->    3212.7
+float  mixed-size             100000 |   35092.2   37909.3    8.0 |  100588.1  101246.0    0.7 |    nan    nan |  2.866  2.671 | same
+    index          prep    5365.1 ->    5387.9  pairs   29648.8 ->   32460.2
+    index-ordered  prep   11504.5 ->   11727.1  pairs   88792.9 ->   89029.9
+float  outliers                  100 |      18.1      21.1   16.5 |      34.6      38.0    9.7 |    nan    nan |  1.912  1.801 | same
+    index          prep      15.1 ->      18.1  pairs       3.0 ->       3.0
+    index-ordered  prep      16.0 ->      19.1  pairs      18.7 ->      18.8
+float  outliers                 1000 |     125.3     129.1    3.1 |     231.8     231.7   -0.1 |    nan    nan |  1.851  1.795 | same
+    index          prep      92.9 ->      97.4  pairs      32.1 ->      31.2
+    index-ordered  prep     116.3 ->     115.1  pairs     115.4 ->     114.5
+float  outliers                10000 |    1440.5    1440.6    0.0 |    3009.7    3045.6    1.2 |    nan    nan |  2.089  2.114 | same
+    index          prep     893.4 ->     900.5  pairs     545.1 ->     536.3
+    index-ordered  prep    1077.6 ->    1101.3  pairs    1922.9 ->    1930.7
+float  outliers               100000 |   15576.4   15523.6   -0.3 |   44586.6   44695.8    0.2 |    nan    nan |  2.862  2.879 | same
+    index          prep   10112.2 ->   10174.6  pairs    5423.2 ->    5332.7
+    index-ordered  prep   16191.4 ->   16044.5  pairs   28133.6 ->   28260.9
+float  pile                      100 |      34.0      36.1    6.3 |      39.6      39.9    0.7 |    nan    nan |  1.165  1.104 | same
+    index          prep       1.1 ->       1.1  pairs      32.7 ->      34.8
+    index-ordered  prep       2.1 ->       2.0  pairs      37.4 ->      37.9
+float  pile                     1000 |    3204.3    3497.4    9.1 |    2563.7    2564.5    0.0 |    nan    nan |  0.800  0.733 | same
+    index          prep      10.9 ->      11.1  pairs    3193.8 ->    3499.9
+    index-ordered  prep      36.3 ->      36.0  pairs    2524.9 ->    2529.7
+float  points                    100 |       3.6       3.6   -0.3 |       5.5       5.5    0.2 |    nan    nan |  1.550  1.558 | same
+    index          prep       2.0 ->       2.1  pairs       1.5 ->       1.5
+    index-ordered  prep       2.9 ->       2.9  pairs       2.6 ->       2.6
+float  points                   1000 |      48.9      49.3    0.9 |     134.1     131.5   -1.9 |    nan    nan |  2.745  2.667 | same
+    index          prep      28.6 ->      29.3  pairs      20.2 ->      19.9
+    index-ordered  prep      53.0 ->      47.3  pairs      82.0 ->      84.4
+float  points                  10000 |     790.3     788.6   -0.2 |    2154.8    2187.9    1.5 |    nan    nan |  2.727  2.774 | same
+    index          prep     377.7 ->     384.4  pairs     406.3 ->     400.7
+    index-ordered  prep     577.3 ->     577.5  pairs    1573.6 ->    1592.3
+float  points                 100000 |    8689.3    8617.7   -0.8 |   34908.5   34813.4   -0.3 |    nan    nan |  4.017  4.040 | same
+    index          prep    5107.9 ->    5122.7  pairs    3546.7 ->    3459.8
+    index-ordered  prep   10999.9 ->   11008.3  pairs   23720.0 ->   23683.8
+float  split-line                100 |       4.8       4.8   -0.1 |       6.4       6.5    0.7 |    nan    nan |  1.337  1.347 | same
+    index          prep       2.7 ->       2.8  pairs       2.0 ->       2.0
+    index-ordered  prep       3.6 ->       3.6  pairs       2.9 ->       2.9
+float  split-line               1000 |      66.2      65.1   -1.6 |     172.3     167.0   -3.1 |    nan    nan |  2.603  2.563 | same
+    index          prep      31.9 ->      32.2  pairs      34.3 ->      33.1
+    index-ordered  prep      58.1 ->      50.5  pairs     116.5 ->     115.8
+float  split-line              10000 |    1011.4    1006.8   -0.5 |    2563.0    2570.3    0.3 |    nan    nan |  2.534  2.553 | same
+    index          prep     420.8 ->     423.7  pairs     586.1 ->     576.9
+    index-ordered  prep     620.9 ->     620.6  pairs    1939.4 ->    1934.5
+float  split-line             100000 |   11806.7   11780.7   -0.2 |   43851.1   43749.6   -0.2 |    nan    nan |  3.714  3.714 | same
+    index          prep    5903.6 ->    5952.9  pairs    5887.6 ->    5822.6
+    index-ordered  prep   11742.2 ->   11951.2  pairs   31790.6 ->   31607.2
+float  split-line-translated     100 |       5.1       5.3    2.8 |       6.6       6.8    2.0 |    nan    nan |  1.288  1.278 | same
+    index          prep       3.0 ->       3.2  pairs       2.1 ->       2.1
+    index-ordered  prep       3.8 ->       4.0  pairs       2.8 ->       2.8
+float  split-line-translated    1000 |      67.2      65.9   -2.0 |     169.5     166.3   -1.9 |    nan    nan |  2.522  2.525 | same
+    index          prep      33.0 ->      33.2  pairs      33.8 ->      32.8
+    index-ordered  prep      58.9 ->      53.4  pairs     112.8 ->     112.7
+float  split-line-translated   10000 |     993.1     996.7    0.4 |    2538.6    2528.7   -0.4 |    nan    nan |  2.556  2.537 | same
+    index          prep     418.8 ->     422.5  pairs     570.8 ->     565.2
+    index-ordered  prep     614.9 ->     610.1  pairs    1908.3 ->    1906.4
+float  split-line-translated  100000 |   11613.7   11756.2    1.2 |   43308.0   43519.2    0.5 |    nan    nan |  3.729  3.702 | same
+    index          prep    5897.1 ->    5975.5  pairs    5681.9 ->    5676.7
+    index-ordered  prep   11821.6 ->   12001.0  pairs   31259.8 ->   31221.7
+float  tiles                     100 |       6.3       6.3   -0.6 |       6.6       6.6    0.0 |    nan    nan |  1.038  1.044 | same
+    index          prep       2.3 ->       2.4  pairs       4.0 ->       3.8
+    index-ordered  prep       3.2 ->       3.2  pairs       3.3 ->       3.3
+float  tiles                    1000 |      73.6      72.3   -1.8 |     163.2     161.1   -1.3 |    nan    nan |  2.218  2.229 | same
+    index          prep      27.8 ->      28.4  pairs      45.8 ->      43.9
+    index-ordered  prep      46.7 ->      45.2  pairs     115.1 ->     115.9
+float  tiles                   10000 |     998.3     993.5   -0.5 |    2659.2    2678.9    0.7 |    nan    nan |  2.664  2.696 | same
+    index          prep     391.0 ->     396.8  pairs     600.3 ->     589.0
+    index-ordered  prep     553.7 ->     557.9  pairs    2101.4 ->    2104.7
+float  tiles                  100000 |   10884.0   10750.6   -1.2 |   40774.8   41273.5    1.2 |    nan    nan |  3.746  3.839 | same
+    index          prep    4858.5 ->    4886.3  pairs    6010.0 ->    5826.5
+    index-ordered  prep   10005.4 ->   10097.7  pairs   30856.9 ->   30903.8
+float  tiles-touch               100 |       7.5       7.5    0.4 |       7.9       8.0    1.4 |    nan    nan |  1.058  1.068 | same
+    index          prep       2.4 ->       2.4  pairs       5.1 ->       5.1
+    index-ordered  prep       3.2 ->       3.3  pairs       4.7 ->       4.7
+float  tiles-touch              1000 |      81.3      80.0   -1.5 |     216.2     212.0   -1.9 |    nan    nan |  2.660  2.649 | same
+    index          prep      27.7 ->      28.4  pairs      53.3 ->      51.7
+    index-ordered  prep      47.2 ->      45.9  pairs     166.1 ->     165.8
+float  tiles-touch             10000 |    1059.1    1051.2   -0.7 |    3141.6    3217.7    2.4 |    nan    nan |  2.966  3.061 | same
+    index          prep     392.0 ->     396.6  pairs     661.2 ->     647.6
+    index-ordered  prep     567.5 ->     565.5  pairs    2561.4 ->    2637.6
+float  tiles-touch            100000 |   12110.1   12107.0   -0.0 |   48358.8   48456.0    0.2 |    nan    nan |  3.993  4.002 | same
+    index          prep    4863.9 ->    4912.1  pairs    7224.7 ->    7149.9
+    index-ordered  prep   10242.5 ->   10446.9  pairs   37905.0 ->   37787.6
+float  uniform                     0 |       0.0       0.0    2.4 |       0.0       0.0    0.0 |    nan    nan |  1.049  1.024 | same
+    index          prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+    index-ordered  prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+float  uniform                     1 |       0.0       0.0    0.0 |       0.0       0.0   -0.5 |    nan    nan |  1.865  1.856 | same
+    index          prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+    index-ordered  prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+float  uniform                     2 |       0.0       0.0    0.5 |       0.1       0.1    0.4 |    nan    nan |  3.224  3.223 | same
+    index          prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+    index-ordered  prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+float  uniform                     4 |       0.0       0.0   -0.3 |       0.1       0.1    2.7 |    nan    nan |  3.659  3.768 | same
+    index          prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+    index-ordered  prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+float  uniform                     8 |       0.1       0.1    1.8 |       0.3       0.3    4.3 |    nan    nan |  2.682  2.747 | same
+    index          prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+    index-ordered  prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+float  uniform                    16 |       0.4       0.4    0.2 |       0.8       0.8    2.4 |    nan    nan |  2.208  2.257 | same
+    index          prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+    index-ordered  prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+float  uniform                    32 |       1.0       1.0    1.4 |       2.4       2.4   -0.1 |    nan    nan |  2.369  2.333 | same
+    index          prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+    index-ordered  prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+float  uniform                    64 |       3.2       3.3    1.6 |       7.9       8.0    0.4 |    nan    nan |  2.450  2.421 | same
+    index          prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+    index-ordered  prep      -0.0 ->      -0.0  pairs      -0.0 ->      -0.0
+float  uniform                   100 |       4.4       4.4   -1.9 |       6.1       6.1    0.0 |    nan    nan |  1.376  1.403 | same
+    index          prep       2.2 ->       2.3  pairs       2.1 ->       2.1
+    index-ordered  prep       3.1 ->       3.1  pairs       2.9 ->       3.0
+float  uniform                  1000 |      62.5      61.4   -1.7 |     158.4     153.8   -2.9 |    nan    nan |  2.535  2.504 | same
+    index          prep      28.9 ->      29.5  pairs      33.5 ->      32.1
+    index-ordered  prep      53.7 ->      47.8  pairs     105.3 ->     106.9
+float  uniform                 10000 |     936.2     941.8    0.6 |    2337.8    2345.9    0.3 |    nan    nan |  2.497  2.491 | same
+    index          prep     382.1 ->     388.1  pairs     552.6 ->     549.8
+    index-ordered  prep     579.5 ->     582.4  pairs    1754.5 ->    1754.6
+float  uniform                100000 |   10934.8   10893.9   -0.4 |   38044.0   38584.0    1.4 |    nan    nan |  3.479  3.542 | same
+    index          prep    5321.7 ->    5296.7  pairs    5642.6 ->    5567.2
+    index-ordered  prep   11324.7 ->   12469.1  pairs   26695.3 ->   26328.0
+
+float index: rows 62, geomean +0.39%, min -8.2%, max +16.5%
+float index-ordered: rows 62, geomean +0.35%, min -3.4%, max +9.7%
+double index: rows 62, geomean +0.40%, min -2.1%, max +12.4%
+double index-ordered: rows 62, geomean -0.39%, min -4.3%, max +6.6%

@@ -1,0 +1,16 @@
+# trap-probe.cpp, -O3 -g: random mutations near the limits with FE_OVERFLOW | FE_INVALID | FE_DIVBYZERO
+# trapping (feenableexcept). First SIGFPE frame (gdb), or "no trap" after 50 seeds x 250 operations.
+# GCC 16.2.1, Clang 22.1.8, libstdc++.
+type   header                         compiler  result
+float  db0c820                        GCC       SIGFPE in detail::padded (adaptive extent growth)
+float  db0c820                        Clang     SIGFPE in detail::padded (adaptive extent growth)
+float  padded fixed, std::midpoint    GCC       no trap
+float  padded fixed, std::midpoint    Clang     SIGFPE in Index::makeKey (inlined std::midpoint)
+float  this change                    GCC       no trap
+float  this change                    Clang     no trap
+double db0c820                        GCC       SIGFPE in detail::padded (adaptive extent growth)
+double db0c820                        Clang     SIGFPE in detail::padded (adaptive extent growth)
+double padded fixed, std::midpoint    GCC       no trap
+double padded fixed, std::midpoint    Clang     SIGFPE in Index::makeKey (inlined std::midpoint)
+double this change                    GCC       no trap
+double this change                    Clang     no trap

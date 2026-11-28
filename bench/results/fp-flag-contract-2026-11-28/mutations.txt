@@ -1,0 +1,34 @@
+# Sensitivity of the new tests (index-test). Each row: one deliberate change to the runtime header,
+# the build that ran it, and what index-test reported. Every change fails the test.
+
+## Query paths (queriesRaiseNoFpFlags): one FP operation injected per site
+# { volatile double one = 1.0; volatile double third = one / 3.0; } at the start of the site's body or
+# hit path; GCC 16 -O0. "calls" are the noFpFlags labels that reported FE_INEXACT.
+site                         types reporting            calls
+visitSinglePair              int32 int64 float double   forEachPair
+tinyPairs                    int32 int64 float double   forEachPair
+traversePairs flat loop      int32 int64 float double   forEachPair
+regionQuery                  int32 int64 float double   query(Box), query(Rect) with exact edges
+forEachPairInvolving         int32 int64 float double   forEachPairInvolving
+queryPartners                int32 int64 float double   queryPartners
+crossQualifies               int32 int64 float double   cross-index forEachPair, forEachPairSelected
+forEachPairSelected          int32 int64 float double   forEachPairSelected
+visitNodes                   int32 int64 float double   forEachNode
+forEachEntry                 int32 int64 float double   forEachEntry
+orderedCommon                int32 int64                forEachPair (int32 only from the 4200-entry scenes)
+orderedCommonFloat           float double               forEachPair
+commonRow                    int64 float double         forEachPair
+selfPairs general rows       int32 int64 float double   forEachPair
+itemsVsSubtree               int32 int64 float double   forEachPair
+orderedSelf general rows     int32 int64 float double   forEachPair, forEachPairInvolving
+orderedMoved rows            int32 int64 float double   forEachPairInvolving
+orderedMoved sources         int32 int64 float double   forEachPairInvolving
+radixRankOrder               int32 int64 float double   forEachPair (4200-entry scenes)
+
+## Builds and mutations (mutationsRaiseOnlyRoundingFlags, clampedMidpointMatchesStd)
+change                                                        build          result
+padded back to max(lowest, lo - amount) / min(max, hi + amount)  GCC 16 -O0    54 flag reports (FE_OVERFLOW), incl. the padding tie
+same                                                          Clang 22 -O3   54 flag reports
+Clang uses std::midpoint (kBranchesContainFloatTraps = true)  Clang 22 -O3   593 flag reports (FE_OVERFLOW in insert/update/shrink)
+clampedMidpoint near arm unclamped: (a + b) / 2               Clang 22 -O3   593 flag reports
+clampedMidpoint near arm as a / 2 + b / 2 (value change)      GCC 16 -O0     84 bit-identity failures

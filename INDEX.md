@@ -49,6 +49,24 @@ Full-range integer and finite floating boxes whose spans overflow are supported.
 There is no `Box`-to-`Rect` helper: a span may overflow or round, and recomputing
 an endpoint from a rounded width need not recover the original edge.
 
+Floating-point exception flags, for valid input:
+
+- Queries and accessors raise none: `query`, both `forEachPair` forms,
+  `forEachPairInvolving`, `forEachPairSelected`, `queryPartners`, `queryTo`,
+  `pairsTo`, `forEachNode` and `forEachEntry`. They only compare stored values
+  and use integer or bit operations. One exception: a `Rect` query argument is
+  converted with one rounded addition per axis, which raises `FE_INEXACT` when
+  an edge rounds.
+- Builds, mutations and `shrink` compute midpoints, spans and padded extents.
+  They may raise `FE_INEXACT`, plus `FE_UNDERFLOW` when those values reach the
+  subnormal range. They never raise `FE_INVALID`, `FE_DIVBYZERO` or
+  `FE_OVERFLOW`, so an application may trap those three.
+- Integer coordinates raise none.
+
+Invalid input is still rejected, but validating it may raise flags first: a NaN
+comparison raises `FE_INVALID`, and an overflowing `Rect` edge raises
+`FE_OVERFLOW`. Enable traps only for input known to be valid.
+
 `Config<T>`:
 
 - `extent = Adaptive`: optional initial `root`, growth accepts every valid box

@@ -443,6 +443,45 @@ constexpr auto span(T lo, T hi) noexcept
         return hi / T(2) - lo / T(2);
 }
 
+// GCC keeps possibly trapping floating-point operations inside their branches
+// (-ftrapping-math, its default). Clang may evaluate every arm of a branch.
+#if defined(__GNUC__) && !defined(__clang__)
+inline constexpr bool kBranchesContainFloatTraps = true;
+#else
+inline constexpr bool kBranchesContainFloatTraps = false;
+#endif
+
+// std::midpoint's floating-point value and branches (libstdc++), without an
+// operation that can overflow on any path. The clamps change nothing where
+// their branch is taken.
+template<FloatCoordinate T>
+constexpr T clampedMidpoint(T a, T b) noexcept
+{
+    constexpr T lo = std::numeric_limits<T>::min() * 2;
+    constexpr T hi = std::numeric_limits<T>::max() / 2;
+    const T absA = a < 0 ? -a : a, absB = b < 0 ? -b : b;
+    if (absA <= hi && absB <= hi) [[likely]]
+        return (std::clamp(a, -hi, hi) + std::clamp(b, -hi, hi)) / 2;
+    if (absA < lo)
+        return a + b / 2;
+    if (absB < lo)
+        return a / 2 + b;
+    return a / 2 + b / 2;
+}
+
+// std::midpoint's value without raising FE_OVERFLOW. Its floating-point
+// branches keep (a + b) / 2 to small operands, but a discarded overflowing sum
+// that a compiler evaluated anyway still raises the flag. GCC uses std::midpoint,
+// so its code generation is unchanged.
+template<Coordinate T>
+constexpr T midpoint(T a, T b) noexcept
+{
+    if constexpr (IntegerCoordinate<T> || kBranchesContainFloatTraps)
+        return std::midpoint(a, b);
+    else
+        return clampedMidpoint(a, b);
+}
+
 template<Coordinate T>
 struct Cell
 {
@@ -458,7 +497,7 @@ struct Split
     bool splitX, splitY;
 
     explicit Split(const Cell<T>& cell) noexcept:
-        x(std::midpoint(cell.box.minX, cell.box.maxX)), y(std::midpoint(cell.box.minY, cell.box.maxY)),
+        x(detail::midpoint(cell.box.minX, cell.box.maxX)), y(detail::midpoint(cell.box.minY, cell.box.maxY)),
         splitX(cell.box.minX < x && x < cell.box.maxX), splitY(cell.box.minY < y && y < cell.box.maxY) {}
 
     bool progress() const noexcept { return splitX || splitY; }
@@ -474,8 +513,8 @@ struct Split
 
     std::uint32_t quadrant(const Box<T>& box) const noexcept
     {
-        return (splitX && std::midpoint(box.minX, box.maxX) >= x ? 1u : 0u) |
-            (splitY && std::midpoint(box.minY, box.maxY) >= y ? 2u : 0u);
+        return (splitX && detail::midpoint(box.minX, box.maxX) >= x ? 1u : 0u) |
+            (splitY && detail::midpoint(box.minY, box.maxY) >= y ? 2u : 0u);
     }
 
     Cell<T> child(Cell<T> cell, std::uint32_t q) const noexcept
@@ -507,8 +546,8 @@ struct Split
 template<Coordinate T>
 bool centerInside(const Cell<T>& cell, const Box<T>& box) noexcept
 {
-    const T x = std::midpoint(box.minX, box.maxX);
-    const T y = std::midpoint(box.minY, box.maxY);
+    const T x = detail::midpoint(box.minX, box.maxX);
+    const T y = detail::midpoint(box.minY, box.maxY);
     return cell.box.minX <= x && (x < cell.box.maxX || (cell.closedX && x == cell.box.maxX)) &&
         cell.box.minY <= y && (y < cell.box.maxY || (cell.closedY && y == cell.box.maxY));
 }
@@ -534,11 +573,16 @@ Box<T> padded(Box<T> box) noexcept
         }
         else
         {
+            // lo - amount can round to infinity and raise FE_OVERFLOW, and
+            // compilers may evaluate both sides of a guarded selection. So
+            // no operation here can overflow: halves cannot, and doubling a
+            // half clamped to max / 2 cannot. Halving normal values is exact,
+            // so this is the rounded lo - amount, saturated at lowest. A
+            // rounded subnormal half may undercut; min keeps the box enclosed.
             const T amount = span(lo, hi);
-            const T low = std::numeric_limits<T>::lowest();
-            const T high = std::numeric_limits<T>::max();
-            lo = std::max(low, static_cast<T>(lo - amount));
-            hi = std::min(high, static_cast<T>(hi + amount));
+            constexpr T half = std::numeric_limits<T>::max() / 2;
+            lo = std::min(lo, static_cast<T>(std::max(static_cast<T>(lo / 2 - amount / 2), -half) * 2));
+            hi = std::max(hi, static_cast<T>(std::min(static_cast<T>(hi / 2 + amount / 2), half) * 2));
         }
     };
     axis(box.minX, box.maxX);
@@ -1713,8 +1757,8 @@ private:
     // Top-down bulk plan. Stable permutations and tags use compact temporary streams.
     // Only internal nodes write records to the key array. Placement matches makeKey:
     // integers use exact unsigned halving, floats evaluate Split::fits/quadrant per entry.
-    // NearMid: every coordinate lies within +-max/2, so std::midpoint is (lo + hi) / 2 (its
-    // overflow-free branch in libstdc++ and libc++). Integers ignore it.
+    // NearMid: every coordinate lies within +-max/2, so detail::midpoint is (lo + hi) / 2 (its
+    // near branch, like std::midpoint in libstdc++ and libc++). Integers ignore it.
     template<bool NearMid = false>
     bool planBulk(const Cell& cell, std::uint32_t depth, std::uint32_t begin, std::uint32_t end,
         const Box<T>* boxes, std::uint32_t* src, std::uint32_t* dst, std::uint32_t* order,

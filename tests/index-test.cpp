@@ -13,6 +13,7 @@
 #include <numeric>
 #include <set>
 #include <span>
+#include <string>
 #include <thread>
 #include <type_traits>
 #include <unordered_map>
@@ -437,6 +438,374 @@ void pairsRaiseNoFpFlags()
                     CHECK(raised == 0);
                     CHECK(result.complete() && reports == 1);
                 }
+            }
+}
+
+// Runs one call with clear floating-point flags and names it if it raises a
+// flag outside allowed.
+template<typename F>
+void checkFpFlags(const std::string& scene, const char* call, int allowed, F&& f)
+{
+    REQUIRE(std::feclearexcept(FE_ALL_EXCEPT) == 0);
+    f();
+    const int raised = std::fetestexcept(FE_ALL_EXCEPT);
+    if ((raised & ~allowed) != 0)
+    {
+        std::fprintf(stderr, "%s: %s raised floating-point flags %#x\n", scene.c_str(), call, static_cast<unsigned>(raised));
+        ++failures;
+    }
+}
+
+template<typename F>
+void noFpFlags(const std::string& scene, const char* call, F&& f) { checkFpFlags(scene, call, 0, f); }
+
+// Every query API compares valid query geometry with stored finite geometry
+// and raises no floating-point flag (INDEX.md). Covers Box queries, Rect
+// queries whose edges are exact, flat, tree and large indexes, prepared,
+// query-only and local workspaces, and indexes after mutations. Mutations
+// between rounds may raise flags; each call starts with clear flags.
+template<typename T>
+void queriesRaiseNoFpFlags()
+{
+    using Handle = typename Tree<T>::HandleType;
+    const T low = std::numeric_limits<T>::lowest(), high = std::numeric_limits<T>::max();
+    std::vector<T> scales{T(100), high / T(8), high};
+    if constexpr (QuadTree::FloatCoordinate<T>)
+        scales.insert(scales.end(), {T(1) / T(3), std::numeric_limits<T>::min() * T(3),
+            std::numeric_limits<T>::denorm_min() * T(64)});
+    const char* type = std::same_as<T, float> ? "float" : std::same_as<T, double> ? "double" :
+        std::same_as<T, std::int32_t> ? "int32" : "int64";
+    const auto visit = [](const auto&) noexcept { return Continue; };
+    const auto visitPair = [](const auto&, const auto&) noexcept { return Continue; };
+    const auto stopPair = [](const auto&, const auto&) noexcept { return Stop; };
+    const auto keep = [](const auto& entry) noexcept { return entry.payload % 2 == 0; };
+    const auto keepPair = [](const auto& a, const auto& b) noexcept { return (a.payload + b.payload) % 3 != 0; };
+    for (std::size_t s = 0; s < scales.size(); ++s)
+        for (std::size_t n : {2u, 4u, 40u, 120u, 4200u})
+            for (bool common : {false, true})
+                for (auto boundary : {Boundary::Default, Boundary::TouchInclusive})
+                {
+                    // 4200 entries: radix rank order and the int32 ordered common rows.
+                    if (n == 4200 && (s != 0 || boundary != Boundary::Default))
+                        continue;
+                    QuadTree::Config<T> config{.boundary = boundary};
+                    if (n == 120) // A deep tree; 2-40 entries stay flat, 4200 use default splits.
+                    {
+                        config.splitThreshold = 2;
+                        config.mergeThreshold = 1;
+                        config.smallSetThreshold = 0;
+                    }
+                    const std::size_t grid = n == 4200 ? 61u : 7u;
+                    const T step = scales[s] / T(grid);
+                    std::vector<QuadTree::BuildEntry<int, T>> input;
+                    const auto add = [&](const Box<T>& box, std::size_t k)
+                    {
+                        const Filter filter = common ? Filter{3, 1} :
+                            Filter{1u | (k % 3 == 0 ? 2u : 0u), k % 5 == 0 ? 2u : 3u};
+                        input.push_back({box, int(k), filter, (k + 1) * UINT64_C(0x9e3779b97f4a7c15)});
+                    };
+                    for (std::size_t k = 0; k < n; ++k)
+                    {
+                        const std::size_t cell = k / 2; // Shared origins: every scene has overlaps.
+                        const T x = step * T(int(cell % grid) - int(grid / 2));
+                        const T y = step * T(int(cell / grid % grid) - int(grid / 2));
+                        const T w = k % 3 == 0 ? T(0) : step / T(1 + k % 4);
+                        add({x, y, x + w, y + (k % 5 == 0 ? T(0) : w)}, k);
+                    }
+                    if (n == 40 || n == 120)
+                    {
+                        add({low, low, high, high}, n);
+                        add({high, high, high, high}, n + 1);
+                        add({low, T(0), low, high}, n + 2);
+                    }
+                    auto made = Tree<T>::create(config), madeOther = Tree<T>::create(config);
+                    REQUIRE(made.ok() && madeOther.ok());
+                    auto& tree = made.value();
+                    auto& other = madeOther.value();
+                    QuadTree::Workspace<T> prepared, queryOnly;
+                    REQUIRE(prepared.reserve(input.size() + 8) == Status::Ok);
+                    REQUIRE(queryOnly.reserve({input.size() + 8, input.size() + 8, 0}) == Status::Ok);
+                    std::vector<Handle> handles(input.size());
+                    REQUIRE(tree.build(input, handles, {.workspace = &prepared}) == Status::Ok);
+                    REQUIRE(other.build(std::span(input).first(input.size() / 2 + 1)) == Status::Ok);
+                    const auto round = [&](const char* phase)
+                    {
+                        char text[160];
+                        std::snprintf(text, sizeof text, "%s scale %zu, %zu entries, %s filters, %s, %s", type, s, n,
+                            common ? "common" : "mixed", boundary == Boundary::Default ? "default" : "inclusive", phase);
+                        const std::string scene = text;
+                        const Box<T> all{low, low, high, high}, middle{-step, -step, step, step};
+                        const Box<T> corner{high, high, high, high}, edge{low, T(0), low, high};
+                        // Exact edges: 0 + step, -step + 2 step and lowest + max.
+                        const std::array<Rect<T>, 3> rects{{{T(0), T(0), step, step},
+                            {-step, -step, step + step, step + step}, {low, low, high, high}}};
+                        const std::span<const Handle> few(handles.data(), std::min<std::size_t>(3, handles.size()));
+                        const std::span<const Handle> many(handles.data(), handles.size() / 2 + 1);
+                        const std::uint64_t middleRank = input[input.size() / 2].rank.value();
+                        noFpFlags(scene, "forEachNode", [&]
+                            { CHECK(tree.forEachNode([](const auto&) noexcept { return Continue; }).complete()); });
+                        noFpFlags(scene, "forEachEntry", [&] { CHECK(tree.forEachEntry(visit).complete()); });
+                        noFpFlags(scene, "accessors", [&]
+                        {
+                            CHECK(tree.extent().has_value() && tree.stats().entries == handles.size());
+                            for (const auto handle : few)
+                                CHECK(tree.valid(handle) && tree.rank(handle) && tree.filter(handle).mask != 0);
+                        });
+                        for (auto* scratch : {&prepared, &queryOnly, static_cast<QuadTree::Workspace<T>*>(nullptr)})
+                            for (bool ordered : {false, true})
+                            {
+                                if (n == 4200 && scratch != &prepared)
+                                    continue; // The large fast paths need build scratch.
+                                const QuadTree::QueryOptions<T> options{.ordered = ordered, .workspace = scratch};
+                                auto budgeted = options;
+                                budgeted.budget = {.candidateTests = 7, .nodeVisits = 5};
+                                noFpFlags(scene, "query(Box)", [&]
+                                {
+                                    for (const auto& box : {all, middle, corner, edge})
+                                    {
+                                        CHECK(tree.query(box, visit, options).complete());
+                                        CHECK(tree.query(box, Filter{2, 2}, visit, options, keep).complete());
+                                        CHECK(tree.query(box, visit, budgeted).status != Status::InvalidGeometry);
+                                    }
+                                    std::array<Handle, 4> out{};
+                                    CHECK(tree.queryTo(all, std::span(out), options).status != Status::InvalidGeometry);
+                                });
+                                noFpFlags(scene, "query(Rect) with exact edges", [&]
+                                {
+                                    for (const auto& rect : rects)
+                                        CHECK(tree.query(rect, visit, options).complete());
+                                });
+                                noFpFlags(scene, "forEachPair", [&]
+                                {
+                                    CHECK(tree.forEachPair(visitPair, options).complete());
+                                    CHECK(tree.forEachPair(visitPair, options, keepPair).complete());
+                                    CHECK(tree.forEachPair(stopPair, options).status != Status::InsufficientWorkspace);
+                                    CHECK(tree.forEachPair(visitPair, budgeted).status != Status::InsufficientWorkspace);
+                                    std::array<typename Tree<T>::HandlePair, 4> out{};
+                                    CHECK(tree.pairsTo(std::span(out), options).status != Status::InsufficientWorkspace);
+                                });
+                                noFpFlags(scene, "forEachPairInvolving", [&]
+                                {
+                                    for (const auto moved : {few, many})
+                                    {
+                                        CHECK(tree.forEachPairInvolving(moved, visitPair, options).complete());
+                                        CHECK(tree.forEachPairInvolving(moved, visitPair, options, keepPair).complete());
+                                        CHECK(tree.forEachPairInvolving(moved, visitPair, budgeted).status != Status::InsufficientWorkspace);
+                                    }
+                                });
+                                noFpFlags(scene, "queryPartners", [&]
+                                {
+                                    auto ranked = options;
+                                    ranked.greaterRank = middleRank;
+                                    ranked.lessRank = UINT64_MAX;
+                                    for (const auto handle : few)
+                                    {
+                                        CHECK(tree.queryPartners(handle, visit, options).complete());
+                                        CHECK(tree.queryPartners(handle, visit, ranked, keepPair).complete());
+                                    }
+                                });
+                                noFpFlags(scene, "cross-index forEachPair", [&]
+                                {
+                                    CHECK(tree.forEachPair(other, visitPair, options).complete());
+                                    CHECK(other.forEachPair(tree, visitPair, options, keepPair).complete());
+                                });
+                                noFpFlags(scene, "forEachPairSelected", [&]
+                                {
+                                    CHECK(tree.forEachPairSelected(keep, [](const auto& entry) noexcept
+                                        { return entry.payload % 2 != 0; }, visitPair, options).complete());
+                                });
+                            }
+                    };
+                    round("built");
+                    if (n < 40)
+                        continue;
+                    // Non-contiguous item lists, a dropped common bit and moved entries.
+                    REQUIRE(tree.remove(handles[1]) == Status::Ok);
+                    handles[1] = handles.back();
+                    handles.pop_back();
+                    REQUIRE(tree.update(handles[2], Box<T>{-step, T(0), T(0), step}) == Status::Ok);
+                    REQUIRE(tree.setFilter(handles[4], Filter{2, 2}) == Status::Ok);
+                    const auto inserted = tree.insert(Box<T>{T(0), -step, step, T(0)}, -1, Filter{3, 3}, 1);
+                    REQUIRE(inserted.ok());
+                    handles.push_back(inserted.handle);
+                    round("mutated");
+                }
+}
+
+// detail::clampedMidpoint, the midpoint where a compiler may evaluate every
+// branch arm, must equal std::midpoint bit for bit and never overflow.
+template<typename T>
+void clampedMidpointMatchesStd()
+{
+    using Bits = std::conditional_t<sizeof(T) == 4, std::uint32_t, std::uint64_t>;
+    const T M = std::numeric_limits<T>::max(), m = std::numeric_limits<T>::min();
+    const T d = std::numeric_limits<T>::denorm_min();
+    std::vector<T> values{T(0), d, d * 3, m / 2, m, std::nextafter(m * 2, T(0)), m * 2, std::nextafter(m * 2, M),
+        T(1) / T(3), T(1), T(3), M / 4 * 3, std::nextafter(M / 2, T(0)), M / 2, std::nextafter(M / 2, M),
+        std::nextafter(M, T(0)), M};
+    for (std::size_t i = 0, n = values.size(); i < n; ++i)
+        values.push_back(-values[i]);
+    for (const T a : values)
+        for (const T b : values)
+        {
+            const T expected = std::midpoint(a, b);
+            REQUIRE(std::feclearexcept(FE_ALL_EXCEPT) == 0);
+            const T actual = QuadTree::detail::clampedMidpoint(a, b);
+            CHECK((std::fetestexcept(FE_ALL_EXCEPT) & ~(FE_INEXACT | FE_UNDERFLOW)) == 0);
+            CHECK(std::bit_cast<Bits>(actual) == std::bit_cast<Bits>(expected));
+        }
+}
+
+// Builds, mutations and shrink compute cell midpoints, spans and padded
+// extents. On valid input they may raise FE_INEXACT, and FE_UNDERFLOW once
+// those reach the subnormal range, but never FE_INVALID, FE_DIVBYZERO or
+// FE_OVERFLOW (INDEX.md). Integer coordinates raise nothing. Covers growth
+// at the coordinate limits, including a padding tie that rounded to infinity,
+// and deep splits of tiny geometry.
+template<typename T>
+void mutationsRaiseOnlyRoundingFlags()
+{
+    using Handle = typename Tree<T>::HandleType;
+    constexpr int allowed = QuadTree::FloatCoordinate<T> ? FE_INEXACT | FE_UNDERFLOW : 0;
+    const T low = std::numeric_limits<T>::lowest(), high = std::numeric_limits<T>::max();
+    const char* type = std::same_as<T, float> ? "float" : std::same_as<T, double> ? "double" :
+        std::same_as<T, std::int32_t> ? "int32" : "int64";
+    std::vector<std::vector<T>> pools{{low, high, T(0), T(1), T(-1), T(high / 2), T(low / 2), T(high / 4 * 3),
+        T(low / 4 * 3), T(high / 3), T(low / 3)}};
+    if constexpr (QuadTree::FloatCoordinate<T>)
+    {
+        const T tiny = std::numeric_limits<T>::denorm_min(), normal = std::numeric_limits<T>::min();
+        pools[0].insert(pools[0].end(), {std::nextafter(high, T(0)), std::nextafter(low, T(0)), T(1) / T(3), tiny, -tiny});
+        pools.push_back({T(0), tiny, tiny * 3, tiny * 17, -tiny, normal / 3, normal, normal * 3, -normal,
+            std::ldexp(T(1), std::numeric_limits<T>::min_exponent + 20)});
+    }
+    // Padding [lowest + ulp, lowest + 4 ulp] by 1.5 ulp: lowest + 1.5 ulp is a tie.
+    if constexpr (QuadTree::FloatCoordinate<T>)
+        for (T sign : {T(1), T(-1)})
+        {
+            auto made = Tree<T>::create();
+            REQUIRE(made.ok());
+            auto& tree = made.value();
+            T edge = std::nextafter(sign * low, T(0)), inner = edge;
+            for (int i = 0; i < 3; ++i)
+                inner = std::nextafter(inner, T(0));
+            REQUIRE(tree.insert(Box<T>{edge, T(0), edge, T(0)}, 0).ok());
+            checkFpFlags(type, "padding tie at the limit", allowed, [&]
+                { CHECK(tree.insert(Box<T>{inner, T(0), inner, T(0)}, 1).ok()); });
+            CHECK(tree.extent() && (sign > 0 ? tree.extent()->minX == low : tree.extent()->maxX == high));
+        }
+    for (std::size_t p = 0; p < pools.size(); ++p)
+        for (auto extent : {QuadTree::Extent::Adaptive, QuadTree::Extent::Snapshot, QuadTree::Extent::Fixed})
+            for (bool deep : {false, true})
+            {
+                char text[96];
+                std::snprintf(text, sizeof text, "%s pool %zu, extent %d, %s", type, p, int(extent), deep ? "deep" : "default");
+                const std::string scene = text;
+                QuadTree::Config<T> config{.extent = extent};
+                if (extent == QuadTree::Extent::Fixed) config.root = Box<T>{low, low, high, high};
+                if (extent == QuadTree::Extent::Snapshot) config.snapshotGrowth = QuadTree::SnapshotGrowth::Adaptive;
+                if (deep)
+                {
+                    config.splitThreshold = 1;
+                    config.mergeThreshold = 0;
+                    config.smallSetThreshold = 0;
+                }
+                auto made = Tree<T>::create(config);
+                REQUIRE(made.ok());
+                auto& tree = made.value();
+                QuadTree::Workspace<T> workspace;
+                REQUIRE(workspace.reserve(256) == Status::Ok);
+                const auto& pool = pools[p];
+                Rng rng{0x5eed + p * 7 + std::size_t(extent) * 3 + std::size_t(deep)};
+                const auto pick = [&] { return pool[rng.below(pool.size())]; };
+                const auto randomBox = [&]
+                {
+                    const T a = pick(), b = pick(), c = pick(), d = pick();
+                    return Box<T>{std::min(a, b), std::min(c, d), std::max(a, b), std::max(c, d)};
+                };
+                // A valid Rect: a nonnegative extent whose far edge stays finite.
+                const auto randomRect = [&]
+                {
+                    for (;;)
+                    {
+                        const T x = pick(), y = pick(), w = pick(), h = pick();
+                        if (w < T(0) || h < T(0) || x > high - w || y > high - h)
+                            continue;
+                        Box<T> box;
+                        if (QuadTree::detail::toBox(Rect<T>{x, y, w, h}, box))
+                            return Rect<T>{x, y, w, h};
+                    }
+                };
+                std::vector<std::pair<Handle, int>> live;
+                int next = 0;
+                for (int step = 0; step < 250; ++step)
+                {
+                    const std::size_t op = rng.below(10);
+                    const std::size_t at = live.empty() ? 0 : rng.below(live.size());
+                    if (live.empty() || op < 3)
+                    {
+                        const Box<T> box = randomBox();
+                        checkFpFlags(scene, "insert(Box)", allowed, [&]
+                        {
+                            const auto inserted = tree.insert(box, next, Filter{1u | (next % 2 == 0 ? 2u : 0u), 3},
+                                std::uint64_t(next));
+                            REQUIRE(inserted.ok());
+                            live.emplace_back(inserted.handle, next++);
+                        });
+                    }
+                    else if (op == 3)
+                    {
+                        const Rect<T> rect = randomRect();
+                        checkFpFlags(scene, "insert(Rect)", allowed, [&]
+                        {
+                            const auto inserted = tree.insert(rect, next, {}, std::uint64_t(next));
+                            REQUIRE(inserted.ok());
+                            live.emplace_back(inserted.handle, next++);
+                        });
+                    }
+                    else if (op < 6)
+                    {
+                        const Box<T> box = randomBox();
+                        const Rect<T> rect = randomRect();
+                        checkFpFlags(scene, "update", allowed, [&]
+                        {
+                            CHECK(op == 4 ? tree.update(live[at].first, box) == Status::Ok :
+                                tree.update(live[at].first, rect) == Status::Ok);
+                        });
+                    }
+                    else if (op == 6)
+                        checkFpFlags(scene, "setFilter", allowed, [&]
+                            { CHECK(tree.setFilter(live[at].first, Filter{4, 4}) == Status::Ok); });
+                    else if (op == 7)
+                    {
+                        checkFpFlags(scene, "remove", allowed, [&] { CHECK(tree.remove(live[at].first) == Status::Ok); });
+                        live[at] = live.back();
+                        live.pop_back();
+                    }
+                    else if (op == 8)
+                    {
+                        std::vector<QuadTree::BuildEntry<int, T>> input;
+                        for (const auto& [handle, id] : live)
+                            input.push_back({tree.rect(handle), id, tree.filter(handle), tree.rank(handle)});
+                        std::vector<Handle> handles(input.size());
+                        checkFpFlags(scene, "build", allowed, [&]
+                            { CHECK(tree.build(input, handles, {.workspace = &workspace}) == Status::Ok); });
+                        for (std::size_t i = 0; i < live.size(); ++i)
+                            live[i].first = handles[i];
+                    }
+                    else
+                        checkFpFlags(scene, "shrink", allowed, [&] { CHECK(tree.shrink() == Status::Ok); });
+                }
+                // Saturated extents stay finite and enclose every entry.
+                REQUIRE(!live.empty() && tree.extent());
+                const Box<T> e = *tree.extent();
+                CHECK(low <= e.minX && e.maxX <= high && low <= e.minY && e.maxY <= high);
+                CHECK(tree.forEachEntry([&](const auto& entry) noexcept
+                {
+                    CHECK(e.minX <= entry.rect.minX && e.minY <= entry.rect.minY &&
+                        entry.rect.maxX <= e.maxX && entry.rect.maxY <= e.maxY);
+                    return Continue;
+                }).complete());
             }
 }
 
@@ -3417,6 +3786,11 @@ int main()
     numeric<std::int32_t>(); numeric<std::int64_t>(); numeric<float>(); numeric<double>();
     translatedInt64Snapshots(); pairPrefixes<std::int64_t>(); pairPrefixes<float>(); pairPrefixes<double>();
     floatCommonPairs<float>(); floatCommonPairs<double>(); pairsRaiseNoFpFlags<float>(); pairsRaiseNoFpFlags<double>();
+    queriesRaiseNoFpFlags<std::int32_t>(); queriesRaiseNoFpFlags<std::int64_t>();
+    queriesRaiseNoFpFlags<float>(); queriesRaiseNoFpFlags<double>();
+    mutationsRaiseOnlyRoundingFlags<std::int32_t>(); mutationsRaiseOnlyRoundingFlags<std::int64_t>();
+    mutationsRaiseOnlyRoundingFlags<float>(); mutationsRaiseOnlyRoundingFlags<double>();
+    clampedMidpointMatchesStd<float>(); clampedMidpointMatchesStd<double>();
     orderedIntegerRows<std::int32_t>(); orderedIntegerRows<std::int64_t>();
     for (auto boundary : {Boundary::Default, Boundary::TouchInclusive})
         for (auto extent : {QuadTree::Extent::Fixed, QuadTree::Extent::Adaptive, QuadTree::Extent::Snapshot})

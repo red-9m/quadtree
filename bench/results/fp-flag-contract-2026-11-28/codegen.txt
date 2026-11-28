@@ -1,0 +1,28 @@
+# Normalized objdump (call/jump targets, relocations and RIP offsets masked) of every Index<unsigned, T, ...> function
+# in the four-type quadtree-bench.cpp TU, GCC 16.2.1 -O3 -DNDEBUG, vs db0c820 headers. "query" counts differing query-path functions.
+
+## this change (padded + GCC std::midpoint, Clang clampedMidpoint)
+  int    differing  0  query 0  only-a 0 only-b 0  other: []
+  long   differing  0  query 0  only-a 0 only-b 0  other: []
+  float  differing  2  query 0  only-a 0 only-b 0  other: ['insert', 'update']
+  double differing  3  query 0  only-a 0 only-b 0  other: ['EntryStore::commit', 'insert', 'update']
+
+## padded fix only
+  int    differing  0  query 0  only-a 0 only-b 0  other: []
+  long   differing  0  query 0  only-a 0 only-b 0  other: []
+  float  differing  2  query 0  only-a 0 only-b 0  other: ['insert', 'update']
+  double differing  3  query 0  only-a 0 only-b 0  other: ['EntryStore::commit', 'insert', 'update']
+
+## rejected: clampedMidpoint for every compiler
+  int    differing  0  query 0  only-a 0 only-b 0  other: []
+  long   differing  0  query 0  only-a 0 only-b 0  other: []
+  float  differing 10  query 2  only-a 0 only-b 1  other: ['EntryStore::insertRank', 'buildGeneral', 'insert', 'makeKey', 'planBulk', 'prepareMutation', 'update']
+        Q void QuadTree::Index<unsigned int, float, QuadTree::Unchecked, true>::reportPair<bench::LibraryIndex<float, false>::pairs<(anonymous namespace)::PairSink>((anon
+        Q void QuadTree::Index<unsigned int, float, QuadTree::Unchecked, true>::reportPair<bench::LibraryIndex<float, true>::pairs<(anonymous namespace)::PairSink>((anony
+  double differing 10  query 0  only-a 0 only-b 1  other: ['EntryStore::commit', 'EntryStore::insertRank', 'buildFlatInteger', 'buildGeneral', 'insert', 'makeKey', 'planBulk', 'prepareMutation', 'update']
+
+## rejected: clamped near arm inline, far arms in a noinline cold function
+  int    differing  1  query 0  only-a 0 only-b 0  other: ['canOrderCommon32']
+  long   differing  0  query 0  only-a 0 only-b 0  other: []
+  float  differing 13  query 0  only-a 0 only-b 1  other: ['buildFlatInteger', 'buildGeneral', 'commitMutation', 'insert', 'link', 'makeKey', 'materialize', 'maybeMerge', 'planBulk', 'prepareMutation', 'refit', 'update']
+  double differing 16  query 0  only-a 0 only-b 1  other: ['EntryStore::commit', 'EntryStore::insertRank', 'buildFlatInteger', 'buildGeneral', 'commitMutation', 'insert', 'link', 'makeKey', 'materialize', 'maybeMerge', 'planBulk', 'prepareMutation', 'refit', 'update']
