@@ -5,7 +5,7 @@
 - **`int32`:** passes every hard snapshot gate and all but one hard persistent gate. That one row, G8b `mixed-size` n=10⁵ `small-single/moved`, stayed open under the rule: pooled 3.901 [3.781–4.024], limit 4.
 - **Owner decision (2026-11-28):** accept `int32` on `db0c820` on this evidence ([below](#owner-decision)). The rule's verdicts stay as recorded.
 
-`db0c820` is `ce92ef5` plus the [fix for ordered `double` queries raising floating-point exceptions](../double-ordered-fp-flags-2026-11-28/README.md). Every `int32` `Index` function in the benchmark binary is instruction-identical between the two. The [`ce92ef5` validation](../release-ce92ef5-2026-11-28/README.md) passed this G8b row at 3.324 [3.163–3.494], and `c13e498` at 3.365.
+`db0c820` is `ce92ef5` plus the [fix for ordered `double` queries raising floating-point exceptions](../double-ordered-fp-flags-2026-11-28/README.md). Every `int32` `Index` function in the benchmark binary is instruction-identical between the two. The [`ce92ef5` validation](https://github.com/red-9m/quadtree/blob/0ccf9e7ee224487de96bddcce080c06825c3ba4e/bench/results/release-ce92ef5-2026-11-28/README.md) passed this G8b row at 3.324 [3.163–3.494], and `c13e498` at 3.365.
 
 | Type | G1 (16) | G2 (20) | G9 (15) | G3 / G4 / G6 snapshot | Persistent hard gates |
 |---|---|---|---|---|---|
@@ -48,7 +48,7 @@ In this two-row process, the accepted `c13e498` measures the same ratio as `db0c
 
 ## Run
 
-[resolution-rule.md](resolution-rule.md), [run.sh](run.sh) and [matrices.sh](matrices.sh) were committed (`8858e87`) before any stage ran. The runner is identical to the [`ce92ef5` validation](../release-ce92ef5-2026-11-28/README.md). Arguments are the manifest defaults.
+[resolution-rule.md](resolution-rule.md), [run.sh](run.sh) and [matrices.sh](matrices.sh) were committed (`8858e87`) before any stage ran. The runner is identical to the [`ce92ef5` validation](https://github.com/red-9m/quadtree/blob/0ccf9e7ee224487de96bddcce080c06825c3ba4e/bench/results/release-ce92ef5-2026-11-28/README.md). Arguments are the manifest defaults.
 
 | Stages | When (11-28) | Time |
 |---|---|---:|
@@ -96,4 +96,4 @@ Per [resolution-rule.md](resolution-rule.md):
 
 ## Reproduction
 
-As for [`ce92ef5`](../release-ce92ef5-2026-11-28/README.md#reproduction), with `git archive db0c820`. Diagnostic: `bash diag-g8b/run.sh BIN_DIR OUT`, where `BIN_DIR` holds the three release binaries as `c13e`, `ce92` and `db0c`.
+As for [`ce92ef5`](https://github.com/red-9m/quadtree/blob/0ccf9e7ee224487de96bddcce080c06825c3ba4e/bench/results/release-ce92ef5-2026-11-28/README.md#reproduction), with `git archive db0c820`. Diagnostic: `bash diag-g8b/run.sh BIN_DIR OUT`, where `BIN_DIR` holds the three release binaries as `c13e`, `ce92` and `db0c`.

@@ -16,14 +16,22 @@
     - Clang evaluated the `(a + b) / 2` arm of an inlined `std::midpoint` for huge operands. Non-GCC compilers now use `detail::clampedMidpoint`, which is bit-identical to `std::midpoint`.
   - **Queries** needed no change.
   - **GCC bench code:** identical to `db0c820` except `float`/`double` `insert`/`update`. A persistent dev A/B showed identical work and geometric means of −0.3% to −1.0%.
-  - **Status:** not release-validated and not pushed.
+  - **Status:** not release-validated. Pushed in `0ccf9e7`; [Portability #31](https://github.com/red-9m/quadtree/actions/runs/46187342347) passes 9/9.
 - **No release work is pending.** Everything below is optional or needs an owner decision.
 
 ## Repo and branches
 
 - Work in `/home/dima/src/quadtree.git`, branch `quadtree-index`. Leave untracked `build-review/` alone.
 - `db0c820` is the release-validated runtime. Since then, only `878ac5b` changed runtime code (`padded`, `detail::midpoint`) and tests; the other commits change results and docs.
-- **Local commits not yet pushed:** `878ac5b` and this handoff update. Push only with owner approval.
+- **`bench/results` cleanup (owner decision, 2026-11-28):** the tree keeps only the evidence behind the current code:
+  - `release-db0c820-2026-11-28`
+  - `float-common-pairs-2026-11-27`
+  - `double-ordered-fp-flags-2026-11-28`
+  - `fp-flag-contract-2026-11-28`
+  - `g2-two-scatter-repeatability-2026-11-21/quiet-start.py` (the release `run.sh` scripts load it)
+
+  The other 108 result directories are at [`0ccf9e7`](https://github.com/red-9m/quadtree/tree/0ccf9e7ee224487de96bddcce080c06825c3ba4e/bench/results). All 82 doc links to them are permalinks to that commit. New result directories go into `bench/results` as before.
+- **Push only with owner approval.**
 - Remote branches:
 
 | Branch | Head | Notes |
@@ -64,7 +72,7 @@
 - **Evidence:**
   - [candidate](bench/results/float-common-pairs-2026-11-27/README.md)
   - [`double` fix](bench/results/double-ordered-fp-flags-2026-11-28/README.md)
-  - [`ce92ef5` validation](bench/results/release-ce92ef5-2026-11-28/README.md) (superseded)
+  - [`ce92ef5` validation](https://github.com/red-9m/quadtree/blob/0ccf9e7ee224487de96bddcce080c06825c3ba4e/bench/results/release-ce92ef5-2026-11-28/README.md) (superseded)
   - [`db0c820` validation](bench/results/release-db0c820-2026-11-28/README.md)
 
 ## Further tasks (owner decisions)

@@ -11,7 +11,7 @@ History:
 
 ## Common-filter pair kernels (`ce92ef5`, fixed in `db0c820`)
 
-[Candidate evidence](../../bench/results/float-common-pairs-2026-11-27/README.md) · [`ce92ef5` validation](../../bench/results/release-ce92ef5-2026-11-28/README.md) · [`double` fix](../../bench/results/double-ordered-fp-flags-2026-11-28/README.md) · [`db0c820` validation](../../bench/results/release-db0c820-2026-11-28/README.md)
+[Candidate evidence](../../bench/results/float-common-pairs-2026-11-27/README.md) · [`ce92ef5` validation](https://github.com/red-9m/quadtree/blob/0ccf9e7ee224487de96bddcce080c06825c3ba4e/bench/results/release-ce92ef5-2026-11-28/README.md) · [`double` fix](../../bench/results/double-ordered-fp-flags-2026-11-28/README.md) · [`db0c820` validation](../../bench/results/release-db0c820-2026-11-28/README.md)
 
 - **Cause:** `float` and `double` had no common-filter fast path, which `int64` already had.
   - At `c13e498`, unordered `int64` pairs at `uniform` 10³ took 31.8 µs; `float` took 43.7 µs and `double` 44.1 µs.
@@ -46,19 +46,19 @@ Tightest rows in the `db0c820` matrix, all passing:
 
 | Commit | Change | Evidence |
 |---|---|---|
-| `df2cfeb` | `int64` uses the integer bulk planner, commit prefetch and ordered fast paths | [candidate](../../bench/results/int64-bulk-plan-2026-11-21/README.md) · [staged recheck](../../bench/results/int64-staged-2026-11-21/README.md) |
-| `d52dbe1` | `float`/`double` use the bulk planner, warm flat build, and packed SSE2 cross-item overlap (also in the small-set loop); ordered paths and prefetch apply to every type | [candidate](../../bench/results/float-bulk-plan-2026-11-21/README.md) · [staged recheck](../../bench/results/float-staged-2026-11-21/README.md) |
-| `7cfbebe` (after reopening) | Packed overlap tests in `selfPairs`, `itemsVsSubtree` and `orderedSelf` for `int32`/`float`/`double`; branch-free float `Box` capture. `int64` keeps `detail::overlaps`. | [candidate](../../bench/results/packed-pairs-2026-11-22/README.md) · [staged recheck](../../bench/results/packed-staged-2026-11-23/README.md) |
+| `df2cfeb` | `int64` uses the integer bulk planner, commit prefetch and ordered fast paths | [candidate](https://github.com/red-9m/quadtree/blob/0ccf9e7ee224487de96bddcce080c06825c3ba4e/bench/results/int64-bulk-plan-2026-11-21/README.md) · [staged recheck](https://github.com/red-9m/quadtree/blob/0ccf9e7ee224487de96bddcce080c06825c3ba4e/bench/results/int64-staged-2026-11-21/README.md) |
+| `d52dbe1` | `float`/`double` use the bulk planner, warm flat build, and packed SSE2 cross-item overlap (also in the small-set loop); ordered paths and prefetch apply to every type | [candidate](https://github.com/red-9m/quadtree/blob/0ccf9e7ee224487de96bddcce080c06825c3ba4e/bench/results/float-bulk-plan-2026-11-21/README.md) · [staged recheck](https://github.com/red-9m/quadtree/blob/0ccf9e7ee224487de96bddcce080c06825c3ba4e/bench/results/float-staged-2026-11-21/README.md) |
+| `7cfbebe` (after reopening) | Packed overlap tests in `selfPairs`, `itemsVsSubtree` and `orderedSelf` for `int32`/`float`/`double`; branch-free float `Box` capture. `int64` keeps `detail::overlaps`. | [candidate](https://github.com/red-9m/quadtree/blob/0ccf9e7ee224487de96bddcce080c06825c3ba4e/bench/results/packed-pairs-2026-11-22/README.md) · [staged recheck](https://github.com/red-9m/quadtree/blob/0ccf9e7ee224487de96bddcce080c06825c3ba4e/bench/results/packed-staged-2026-11-23/README.md) |
 
 Effect:
-- **`df2cfeb`/`d52dbe1`, against the [release run](../../bench/results/release-acceptance-2026-11-21/README.md):** `int64` `index` 5–34% faster and `index-ordered` 14–32% faster; `float`/`double` `index` 24–72% faster.
+- **`df2cfeb`/`d52dbe1`, against the [release run](https://github.com/red-9m/quadtree/blob/0ccf9e7ee224487de96bddcce080c06825c3ba4e/bench/results/release-acceptance-2026-11-21/README.md):** `int64` `index` 5–34% faster and `index-ordered` 14–32% faster; `float`/`double` `index` 24–72% faster.
 - **`7cfbebe`, against `d52dbe1`:** G2 fails drop from 8 to 0 for `float` and from 8 to 1 for `double`; `int64` is not targeted.
 - **Work counts:** topology, handles, ranks and exact pair sequences are unchanged.
 - **CI and `int32`:** hosted Portability passes 9/9 on all three commits, and the `int32` release acceptance holds on all three ([08 result](08-final-acceptance-result.md)).
 
 ## Published gaps (`7cfbebe`)
 
-From [final-status.txt](../../bench/results/packed-staged-2026-11-23/data/final-status.txt). Limits: G1 2× brute force; G2 4× the best baseline at 10²–10³ and 2× at 10⁴–10⁵; G9 4× the unordered step.
+From [final-status.txt](https://github.com/red-9m/quadtree/blob/0ccf9e7ee224487de96bddcce080c06825c3ba4e/bench/results/packed-staged-2026-11-23/data/final-status.txt). Limits: G1 2× brute force; G2 4× the best baseline at 10²–10³ and 2× at 10⁴–10⁵; G9 4× the unordered step.
 
 | Type | G1 (16) | G2 (20) | Other hard gates |
 |---|---|---|---|
@@ -73,7 +73,7 @@ Notes:
 
 ## Gaps at the first closure (`d52dbe1`)
 
-From [final-status.txt](../../bench/results/float-staged-2026-11-21/data/final-status.txt).
+From [final-status.txt](https://github.com/red-9m/quadtree/blob/0ccf9e7ee224487de96bddcce080c06825c3ba4e/bench/results/float-staged-2026-11-21/data/final-status.txt).
 
 | Type | G1 (16) | G2 (20) | Other hard gates |
 |---|---|---|---|

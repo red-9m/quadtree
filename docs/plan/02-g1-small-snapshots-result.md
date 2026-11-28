@@ -9,7 +9,7 @@
 
 ## Evidence
 
-Staged packed cross-item control, frozen G1 slice, 81 and 117 matched rounds on CPU 6 ([raw data and verdicts](../../bench/results/g1-staged-small-2026-11-21/README.md#3-verify-the-full-g1-slice)). Each cell gives the absolute `index` time and the ratio interval, as 81-round / 117-round.
+Staged packed cross-item control, frozen G1 slice, 81 and 117 matched rounds on CPU 6 ([raw data and verdicts](https://github.com/red-9m/quadtree/blob/0ccf9e7ee224487de96bddcce080c06825c3ba4e/bench/results/g1-staged-small-2026-11-21/README.md#3-verify-the-full-g1-slice)). Each cell gives the absolute `index` time and the ratio interval, as 81-round / 117-round.
 
 | Entries | `clustered` ns/scene | `clustered` ratio | `uniform` ns/scene | `uniform` ratio |
 |---:|---:|---|---:|---|
@@ -24,8 +24,8 @@ All rows have exact pair results and zero warm allocations. Rows of 8–64 entri
 
 The remaining gap is fixed per-rebuild overhead that the contract requires: validation, extent, a fresh owner identity and handle invalidation, plus the frozen adapter and runner. Brute force over ≤4 boxes has almost none of it.
 
-- **Best valid candidate:** a direct pair result plus an earlier flat-build dispatch saves 4.4–5.0 ns at two entries, against roughly 10 ns needed, and regresses ordered rows. [Combined candidate](../../bench/results/g1-two-combined-2026-11-21/README.md) · [layout control](../../bench/results/g1-layout-control-2026-11-21/README.md).
-- **Skipping required work is not enough either:** an invalid warm copy that skipped validation, extent and identity still ended at 2.02–2.07×. [Warm-copy headroom](../../bench/results/g1-two-copy-headroom-2026-11-21/README.md).
+- **Best valid candidate:** a direct pair result plus an earlier flat-build dispatch saves 4.4–5.0 ns at two entries, against roughly 10 ns needed, and regresses ordered rows. [Combined candidate](https://github.com/red-9m/quadtree/blob/0ccf9e7ee224487de96bddcce080c06825c3ba4e/bench/results/g1-two-combined-2026-11-21/README.md) · [layout control](https://github.com/red-9m/quadtree/blob/0ccf9e7ee224487de96bddcce080c06825c3ba4e/bench/results/g1-layout-control-2026-11-21/README.md).
+- **Skipping required work is not enough either:** an invalid warm copy that skipped validation, extent and identity still ended at 2.02–2.07×. [Warm-copy headroom](https://github.com/red-9m/quadtree/blob/0ccf9e7ee224487de96bddcce080c06825c3ba4e/bench/results/g1-two-copy-headroom-2026-11-21/README.md).
 - **Other variants:** the extent, identity, store-fusion, slot-write, dispatch and result-copy variants each recovered ≤ about 5 ns; see the [task index](../../QUADTREE-UPDATE-PLAN.md) links.
 
 Rejected alternatives: relaxing the frozen limit, which would mean changing the gate after measuring; and weakening the handle/identity contract or adding a tiny-snapshot API, which would trade safety for a few ns and still probably not reach 2×.

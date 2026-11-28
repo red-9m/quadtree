@@ -2,7 +2,7 @@
 
 **Goal:** establish which G1/G2 rows still need work on the current headers. No code changes, tuning, threshold changes, or persistent runs. Requirements: `QT-NFR-01`, `QT-NFR-03`, `QT-NFR-11`.
 
-**Read:** [frozen G1/G2 limits and verdict rules](../../bench/MANIFEST.md#frozen-acceptance-limits), [historical snapshot invocation](../../bench/results/index-development/README.md#reproduce), [historical per-row verdicts](../../bench/results/index-development/gates.txt). The later targeted timings are not substitutes for this run.
+**Read:** [frozen G1/G2 limits and verdict rules](../../bench/MANIFEST.md#frozen-acceptance-limits), [historical snapshot invocation](https://github.com/red-9m/quadtree/blob/0ccf9e7ee224487de96bddcce080c06825c3ba4e/bench/results/index-development/README.md#reproduce), [historical per-row verdicts](https://github.com/red-9m/quadtree/blob/0ccf9e7ee224487de96bddcce080c06825c3ba4e/bench/results/index-development/gates.txt). The later targeted timings are not substitutes for this run.
 
 From the repository root on the designated Ryzen 9 5900HS, use the historical Release toolchain/settings. Write to a fresh output directory; do not overwrite previous results.
 
