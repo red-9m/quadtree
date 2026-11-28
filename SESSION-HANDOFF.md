@@ -1,4 +1,4 @@
-# Handoff: all four coordinate types accepted on `db0c820`
+# Handoff: all four coordinate types accepted on `db0c820`; floating-point flag contract in `878ac5b`
 
 ## Status
 
@@ -8,12 +8,22 @@
     - The `int32` code is instruction-identical to `ce92ef5`, which passed that row at 3.324.
     - A [post-hoc diagnostic](bench/results/release-db0c820-2026-11-28/diag-g8b/) gives `c13e498` the same 3.8–4.0 in the repeat-process shape.
 - **Defect history:** `ce92ef5` passed its own validation. Its ordered `double` path then turned out to raise `FE_OVERFLOW`/`FE_INEXACT` on valid input, and to fault with SIGFPE when trapping is enabled ([fix evidence](bench/results/double-ordered-fp-flags-2026-11-28/README.md)). `db0c820` uses exception-free integer order keys, and `pairsRaiseNoFpFlags<T>` guards against a regression.
+- **Floating-point flag contract (`878ac5b`, 2026-11-28, after the release):** [INDEX.md](INDEX.md#types-and-creation) now documents which floating-point flags each operation may raise, on valid input. [Evidence](bench/results/fp-flag-contract-2026-11-28/README.md).
+  - **Contract:** queries raise none, except `FE_INEXACT` when a `Rect` query edge rounds. Builds, mutations and `shrink` raise at most `FE_INEXACT` and `FE_UNDERFLOW`. Invalid input may raise flags before it is rejected.
+  - **Owner decisions:** fix the overflows and document this contract (option A); keep `std::midpoint` under GCC (option b).
+  - **Runtime fixes:**
+    - `detail::padded` raised `FE_OVERFLOW` on adaptive growth near the limits, with every compiler. It now works in halves.
+    - Clang evaluated the `(a + b) / 2` arm of an inlined `std::midpoint` for huge operands. Non-GCC compilers now use `detail::clampedMidpoint`, which is bit-identical to `std::midpoint`.
+  - **Queries** needed no change.
+  - **GCC bench code:** identical to `db0c820` except `float`/`double` `insert`/`update`. A persistent dev A/B showed identical work and geometric means of −0.3% to −1.0%.
+  - **Status:** not release-validated and not pushed.
 - **No release work is pending.** Everything below is optional or needs an owner decision.
 
 ## Repo and branches
 
 - Work in `/home/dima/src/quadtree.git`, branch `quadtree-index`. Leave untracked `build-review/` alone.
-- `db0c820` is the tested runtime. Later commits change only results and docs; `git diff db0c820 HEAD -- detail tests bench/*.cpp bench/*.h` is empty.
+- `db0c820` is the release-validated runtime. Since then, only `878ac5b` changed runtime code (`padded`, `detail::midpoint`) and tests; the other commits change results and docs.
+- **Local commits not yet pushed:** `878ac5b` and this handoff update. Push only with owner approval.
 - Remote branches:
 
 | Branch | Head | Notes |
@@ -33,7 +43,9 @@
   - `ab.sh`: quick A/B timing on CPU 6.
   - `cmp.py`: A/B summary with phase medians.
   - `exp.sh SRC TAG`: compiles the bench TU against a header tree and diffs the `int32`/`int64` `Index` symbol sizes against `ctl`.
-  - `bin/`: release binaries (`base`/`c13e` = `c13e498`, `ce92`/`prev` = `ce92ef5`, `db0c`/`next` = `db0c820`).
+  - `qdiff.py A.o B.o`: normalized `objdump` diff of every `Index` function per type, flagging query-path functions. Use it with `exp.sh` objects; `exp-obj/db0c.o` is the `db0c820` baseline.
+  - `pcmp.py DIR`: persistent-model A/B summary for `ab.sh` output, the counterpart of `cmp.py`.
+  - `bin/`: release binaries (`base`/`c13e` = `c13e498`, `ce92`/`prev` = `ce92ef5`, `db0c`/`next` = `db0c820`). Dev builds: `fpfx` = `878ac5b`, `fpfu` = the rejected universal-`clampedMidpoint` variant.
 
 ## What `ce92ef5` + `db0c820` changed
 
@@ -76,19 +88,23 @@ Ranked by value for the next release validation.
    - **Likely cause** (unverified): heap/page state, since a matrix process has already run many workloads.
    - **First step:** in one process, run the repeat arguments preceded by the matrix's earlier `mixed-size` rows. Compare with a cold two-row process, and with transparent huge pages off.
    - **Then:** fix the repeat design (for example, repeat the whole scene's persistent block) in the next pre-specified rule.
-2. **FP-flag contract beyond full pairs.**
-   - **Scope:** `pairsRaiseNoFpFlags<T>` covers `forEachPair` only. Extend it to region queries, `queryPartners`, moved-set pairs (`forEachPairInvolving`), cross-index pairs and `forEachNode`.
-   - **Decide and document:** may builds/mutations raise `FE_INEXACT`? The bulk planner and cells compute midpoints. Then audit `detail/quadtree-index-impl.h` for any conversion or arithmetic on query paths.
-3. **Build after an ordered fast-path query is slower.**
+2. **Build after an ordered fast-path query is slower.**
    - **Symptom:** in the candidate runs, `index-ordered` prepare (the build) rose 0.3–1.9 ms at 10⁵ for `float`/`double` (for example, `double split-line` 12.5 → 13.9 ms). `index` prepare and the pair phase did not rise.
    - **Suspect:** `orderedCommon*` writes thread nodes and records into the build scratch (`mBuildBoxes`, `mTemp`), and the next build pays for the dirty lines.
    - **Next:** check with `perf stat` (cache misses) on a build-only vs build-after-query loop. A fix would also widen float/double G9 margins.
-4. **Fuzz does not catch a stale common-filter proof.**
+3. **Fuzz does not catch a stale common-filter proof.**
    - **Symptom:** a mutation that never clears the proof on `setFilter` fails `index-test` (10,745 failures) but not the fuzzer. Inserts clear the proof soon after a dropped bit.
    - **Fix idea:** in shared-filter seeds, run a pair check right after a `setFilter` that drops the bit, before any insert.
-5. **Bench TU code-generation coupling.**
-   - **Symptom:** any header change shifts GCC inlining for every coordinate type in the single four-type bench TU. This session `int32` ordered n=100 moved 5–11%, and `int64` unordered moved 1–7%, with no source change to those paths.
+4. **Bench TU code-generation coupling.**
+   - **Symptom:** any header change shifts GCC inlining for every coordinate type in the single four-type bench TU. In one session, `int32` ordered n=100 moved 5–11% and `int64` unordered moved 1–7%, with no source change to those paths.
+   - **Second case:** a larger `float`/`double` midpoint in the build and mutation paths made float `reportPair` stop inlining one `view()` call. Float `pile` and `mixed-size` 10⁵ unordered pairs moved +6–10%. Moving the far arms out of line changed `int32` `canOrderCommon32` instead ([codegen](bench/results/fp-flag-contract-2026-11-28/codegen.txt)).
    - **Options:** commit an `int32`/`int64` normalized-`objdump` identity check (as `exp.sh` did by hand), or use `noinline` boundaries for other per-type kernels. Per-type bench TUs would change the benchmark itself and need a new baseline.
+
+5. **Quiet validation of invalid input (optional).**
+   - **Current behavior:** NaN input raises `FE_INVALID` before `InvalidGeometry` is returned, depending on the compiler. The sources are signaling comparisons in `detail::isFinite`/`canonicalize`/`toBox` and SSE `cmple` in `validBox`.
+   - A `Rect` whose far edge overflows raises `FE_OVERFLOW`. INDEX.md documents both.
+   - **Fix idea:** quiet or bit-level finiteness tests (`cmpord`, exponent masks). An overflow-free `Rect` precheck needs care with ties.
+   - This touches the build validation hot path, so measure it.
 
 ## Improvements (optional, measure first)
 
@@ -115,6 +131,11 @@ Ranked by value for the next release validation.
 - **Code generation:** check `int32` against the accepted runtime after any header change, using `nm -S` sizes and normalized `objdump` of `Index<…, int, …>`, ignoring call/jump targets.
 - **G9 fast paths** (`orderedCommon`, `orderedCommonFloat`, `orderedSelf`): keep ordered prefixes, Stop/counters, fallback and zero warm allocations.
 - **No FP side effects in queries:** use integer or bit operations, never conversions, in prefilters.
+- **No overflowing FP operation on any path in builds or mutations:**
+  - Clang evaluates both arms of floating-point branches and selections, so a guard that only selects the result does not help; GCC's default `-ftrapping-math` keeps the arms apart.
+  - `mutationsRaiseOnlyRoundingFlags<T>` catches regressions in a Clang Release build.
+- **Tool polling:** identical or rapidly issued sleep calls ran concurrently, and one returned a cached result. Poll with one condition loop per call (`while [ ! -f done ] && elapsed < 290 s; do sleep 10; done`), and print timestamps to confirm.
+- **Backgrounding:** in `a && b &`, the whole chain goes to the background and dies with the tool shell. Run setup in the foreground, then `setsid nohup` only the long command.
 - **Self-check:** before publishing a summary, check each claim about the control against the per-process gate lines. A README overstated the control's inconclusive rows this session.
 
 ## Provenance
