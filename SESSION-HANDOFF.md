@@ -9,7 +9,7 @@
   - **Soft diagnostic:** on 4 KiB pages, G8b `mixed-size` is 3.84–4.11 for the four types, at the 4× limit. INDEX.md says so.
 - **Previous release:** `db0c820` (2026-11-28), with `int32` accepted by owner decision on one open G8b row ([validation](bench/results/release-db0c820-2026-11-28/README.md)). The diagnostic explains that row.
 - **Defect history:** `ce92ef5` passed its own validation. Its ordered `double` path then turned out to raise `FE_OVERFLOW`/`FE_INEXACT` on valid input, and to fault with SIGFPE when trapping is enabled ([fix evidence](bench/results/double-ordered-fp-flags-2026-11-28/README.md)). `db0c820` uses exception-free integer order keys, and `pairsRaiseNoFpFlags<T>` guards against a regression.
-- **Floating-point flag contract (`878ac5b`, 2026-11-28, after the release):** [INDEX.md](INDEX.md#types-and-creation) now documents which floating-point flags each operation may raise, on valid input. [Evidence](bench/results/fp-flag-contract-2026-11-28/README.md).
+- **Floating-point flag contract (`878ac5b`, 2026-11-28; released with `0ccf9e7`):** [INDEX.md](INDEX.md#types-and-creation) now documents which floating-point flags each operation may raise, on valid input. [Evidence](bench/results/fp-flag-contract-2026-11-28/README.md).
   - **Contract:** queries raise none, except `FE_INEXACT` when a `Rect` query edge rounds. Builds, mutations and `shrink` raise at most `FE_INEXACT` and `FE_UNDERFLOW`. Invalid input may raise flags before it is rejected.
   - **Owner decisions:** fix the overflows and document this contract (option A); keep `std::midpoint` under GCC (option b).
   - **Runtime fixes:**
@@ -18,8 +18,16 @@
   - **Queries** needed no change.
   - **GCC bench code:** identical to `db0c820` except `float`/`double` `insert`/`update`. A persistent dev A/B showed identical work and geometric means of −0.3% to −1.0%.
   - **Status:** release-validated on `0ccf9e7` (2026-11-29). [Portability #31](https://github.com/red-9m/quadtree/actions/runs/46187342347) passes 9/9 on that SHA.
-- **Not pushed:** the diagnostic (`4a0b889`), the rule (`b6adaf6`), the validation (`b7070e8`) and the docs/handoff commit after it. **Push only with owner approval.**
-- **No release work is pending.** Everything below is optional or needs an owner decision.
+- **Not pushed (local `quadtree-index` is 5 commits ahead of `origin/quadtree-index` = `3aa599c`):** the diagnostic (`4a0b889`), the rule (`b6adaf6`), the validation (`b7070e8`), the docs (`0009329`) and this handoff. **Push only with owner approval.**
+  - After a push, Portability CI runs on the new head. The code is unchanged since `0ccf9e7`, so it should pass 9/9; check it with the REST API below.
+- **Next step:** ask the owner to approve the push. No release work is pending; everything else is optional or needs an owner decision.
+
+## Session 2026-11-29 (summary)
+
+1. **G8b bias diagnosed** ([evidence](bench/results/g8b-process-bias-2026-11-29/README.md)). Not code, not round count, not glibc's mmap threshold: transparent huge-page coverage. With huge pages pinned on, `int32 mixed-size` n=10⁵ `index` is 765–772 ns in every process shape; pinned off, 925–929 ns.
+2. **Owner chose option A:** every timing process runs with `GLIBC_TUNABLES=glibc.malloc.hugetlb=1`, plus a 4 KiB-page G8b soft diagnostic per type.
+3. **New baseline and release validation** on `0ccf9e7` under that policy: all hard gates pass for all four types (see Status).
+4. **Docs updated:** INDEX.md (performance scope, permalinks to `b7070e8`), README.md, plans 08/09 results.
 
 ## Repo and branches
 
@@ -40,7 +48,7 @@
 
 | Branch | Head | Notes |
 |---|---|---|
-| `origin/quadtree-index` | `git log origin/quadtree-index -1` | Includes `ce92ef5`, `db0c820`, both validation records, the owner decision, docs and this handoff. Portability passes on each pushed head (#24–#29). |
+| `origin/quadtree-index` | `3aa599c` | Includes `ce92ef5`, `db0c820`, `878ac5b`/`0ccf9e7` and the results cleanup. Portability passes on each pushed head (#24–#31). The 2026-11-29 commits are local only. |
 | `origin/validate/double-fp-flags` | `db0c820` | CI branch ([#27](https://github.com/red-9m/quadtree/actions/runs/46138155025), 9/9). Delete with owner approval. |
 | `origin/validate/float-common-pairs` | `ce92ef5` | CI branch ([#24](https://github.com/red-9m/quadtree/actions/runs/46095847492), 9/9). Delete with owner approval. |
 | `origin/validate/int32-ordered-common` | `c13e498` | Old CI branch. Delete with owner approval. |
@@ -58,7 +66,7 @@
   - `exp.sh SRC TAG`: compiles the bench TU against a header tree and diffs the `int32`/`int64` `Index` symbol sizes against `ctl`.
   - `qdiff.py A.o B.o`: normalized `objdump` diff of every `Index` function per type, flagging query-path functions. Use it with `exp.sh` objects; `exp-obj/db0c.o` is the `db0c820` baseline.
   - `pcmp.py DIR`: persistent-model A/B summary for `ab.sh` output, the counterpart of `cmp.py`.
-  - `bin/`: release binaries (`base`/`c13e` = `c13e498`, `ce92`/`prev` = `ce92ef5`, `db0c`/`next` = `db0c820`). Dev builds: `fpfx` = `878ac5b`, `fpfu` = the rejected universal-`clampedMidpoint` variant.
+  - `bin/`: release binaries (`base`/`c13e` = `c13e498`, `ce92`/`prev` = `ce92ef5`, `db0c`/`next` = `db0c820`). Dev builds: `fpfx` = `878ac5b`, `fpfu` = the rejected universal-`clampedMidpoint` variant. The `0ccf9e7` release binary is in its archive workspace (Provenance); it is not copied into `bin/`.
 
 ## What `ce92ef5` + `db0c820` changed
 
@@ -129,7 +137,8 @@ Ranked by value for the next release validation.
 - **Template:** use `run.sh`/`matrices.sh` in the latest release directory (`release-0ccf9e7-2026-11-29`). It exports `GLIBC_TUNABLES=glibc.malloc.hugetlb=1`, records THP settings, samples `AnonHugePages` to `thp.csv`, and runs the `<type>-g8b-4k` soft diagnostic. CPU 6 with sibling 7 idle, EPP and platform profile `performance` (restored afterwards), HPET, and quiet starts (≤ 40 °C, ≤ 5% busy). `run.sh` asserts `hpet`; after a reboot the clock source came up as `hpet`, while earlier dev runs were on `tsc`.
 - **Rules first:** commit the decision rule before any stage runs. Publish original verdicts and repeats separately. An aborted stage becomes `*-aborted` and is rerun from scratch; host shutdowns killed one run in each of the last two sessions.
 - **Long runs:** start with `setsid nohup …` and poll with sleeps of 5 minutes or less, one tool call at a time (parallel sleeping calls ran concurrently).
-- **Page policy:** run every timing process, dev A/Bs included, with `GLIBC_TUNABLES=glibc.malloc.hugetlb=1`; otherwise n ≥ 10⁴ rows depend on process age. `thp-off.py` (in the release directory) runs a process on 4 KiB pages.
+- **Page policy:** run every timing process, dev A/Bs included, with `GLIBC_TUNABLES=glibc.malloc.hugetlb=1`; otherwise n ≥ 10⁴ rows depend on process age. `thp-off.py` (in the release directory) runs a process on 4 KiB pages. THP sysfs is root-only here (no passwordless `sudo`), so use these per-process controls. Check a process with `grep THP_enabled /proc/PID/status` and `AnonHugePages` in `/proc/PID/smaps_rollup`.
+- **Page policy and G2:** under huge pages `grid` gains more than `index` at 10⁵, so G2 `split-line*` 10⁵ margins are thinner than in pre-2026-11-29 runs. Do not compare absolute values across the policy change.
 - **A/B comparisons:**
   - Use equal-length binary and output paths (`base`/`cand`). Path length shifts tiny-row timing.
   - Never build while a timing run is active.
@@ -139,9 +148,9 @@ Ranked by value for the next release validation.
 - **No overflowing FP operation on any path in builds or mutations:**
   - Clang evaluates both arms of floating-point branches and selections, so a guard that only selects the result does not help; GCC's default `-ftrapping-math` keeps the arms apart.
   - `mutationsRaiseOnlyRoundingFlags<T>` catches regressions in a Clang Release build.
-- **Tool polling:** identical or rapidly issued sleep calls ran concurrently, and one returned a cached result. Poll with one condition loop per call (`while [ ! -f done ] && elapsed < 290 s; do sleep 10; done`), and print timestamps to confirm.
+- **Tool polling:** identical or rapidly issued sleep calls ran concurrently, and one returned a cached result. Poll with one condition loop per call (`while [ ! -f done ] && elapsed < 260 s; do sleep 10; done`), and print timestamps to confirm. Keep the loop limit plus one sleep below the 300 s tool timeout; a 285 s limit with 20 s sleeps timed out. A `grep` for a finished `run-order.csv` line must require a digit at the end (`,[0-9]\+$`), or it matches the unfinished line.
 - **Backgrounding:** in `a && b &`, the whole chain goes to the background and dies with the tool shell. Run setup in the foreground, then `setsid nohup` only the long command.
-- **Self-check:** before publishing a summary, check each claim about the control against the per-process gate lines. A README overstated the control's inconclusive rows this session.
+- **Self-check:** before publishing a summary, check each claim about the control against the per-process gate lines. A README once overstated the control's inconclusive rows.
 
 ## Provenance
 
