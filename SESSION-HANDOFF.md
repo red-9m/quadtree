@@ -18,9 +18,8 @@
   - **Queries** needed no change.
   - **GCC bench code:** identical to `db0c820` except `float`/`double` `insert`/`update`. A persistent dev A/B showed identical work and geometric means of −0.3% to −1.0%.
   - **Status:** release-validated on `0ccf9e7` (2026-11-29). [Portability #31](https://github.com/red-9m/quadtree/actions/runs/46187342347) passes 9/9 on that SHA.
-- **Not pushed (local `quadtree-index` is 5 commits ahead of `origin/quadtree-index` = `3aa599c`):** the diagnostic (`4a0b889`), the rule (`b6adaf6`), the validation (`b7070e8`), the docs (`0009329`) and this handoff. **Push only with owner approval.**
-  - After a push, Portability CI runs on the new head. The code is unchanged since `0ccf9e7`, so it should pass 9/9; check it with the REST API below.
-- **Next step:** ask the owner to approve the push. No release work is pending; everything else is optional or needs an owner decision.
+- **Pushed (2026-11-29, owner approval):** `origin/quadtree-index` at `a32e777` (diagnostic `4a0b889`, rule `b6adaf6`, validation `b7070e8`, docs `0009329`, handoff `a32e777`) plus this handoff update. [Portability #33](https://github.com/red-9m/quadtree/actions/runs/46283825814) passes 9/9 on `a32e777`.
+- **Next step:** no release work is pending. The open owner decisions are the merge into `main` and branch cleanup (below); everything else is optional.
 
 ## Session 2026-11-29 (summary)
 
@@ -48,7 +47,7 @@
 
 | Branch | Head | Notes |
 |---|---|---|
-| `origin/quadtree-index` | `3aa599c` | Includes `ce92ef5`, `db0c820`, `878ac5b`/`0ccf9e7` and the results cleanup. Portability passes on each pushed head (#24–#31). The 2026-11-29 commits are local only. |
+| `origin/quadtree-index` | `git log origin/quadtree-index -1` | Includes `ce92ef5`, `db0c820`, `878ac5b`/`0ccf9e7`, the results cleanup and the 2026-11-29 page-policy diagnostic, validation and docs. Portability passes on each pushed head (#24–#33). |
 | `origin/validate/double-fp-flags` | `db0c820` | CI branch ([#27](https://github.com/red-9m/quadtree/actions/runs/46138155025), 9/9). Delete with owner approval. |
 | `origin/validate/float-common-pairs` | `ce92ef5` | CI branch ([#24](https://github.com/red-9m/quadtree/actions/runs/46095847492), 9/9). Delete with owner approval. |
 | `origin/validate/int32-ordered-common` | `c13e498` | Old CI branch. Delete with owner approval. |
