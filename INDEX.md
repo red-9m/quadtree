@@ -7,13 +7,14 @@ Do not include the legacy `quadtree.h` in the same translation unit.
 The implementation has a density-adaptive loose quadtree, a sorted bulk loader,
 pooled nodes, a direct small-set path, and persistent moved-set enumeration.
 **Performance scope.** Release performance acceptance covers all four
-coordinate types: `int32`, `int64`, `float` and `double`, on `db0c820`
-([four-type release validation](https://github.com/red-9m/quadtree/blob/7b2b86d0eec2f48ae4c67861a806fca12bc85395/bench/results/release-db0c820-2026-11-28/README.md)).
-`int64`, `float` and `double` pass every hard gate. `int32` passes every
-snapshot gate and every persistent gate except one moved-step scaling row
-(G8b), which stayed inconclusive under the validation rule; `int32` is
-accepted on that row by owner decision
-([acceptance status](https://github.com/red-9m/quadtree/blob/7b2b86d0eec2f48ae4c67861a806fca12bc85395/docs/plan/08-final-acceptance-result.md#recheck-on-db0c820)).
+coordinate types: `int32`, `int64`, `float` and `double`, on `0ccf9e7`
+(runtime `878ac5b`;
+[four-type release validation](https://github.com/red-9m/quadtree/blob/b7070e8d5dd9c97044cdbb606720c48b62e9feab/bench/results/release-0ccf9e7-2026-11-29/README.md)).
+Every hard gate passes for every type, measured with transparent huge pages
+requested for the benchmark heap
+([acceptance status](https://github.com/red-9m/quadtree/blob/b7070e8d5dd9c97044cdbb606720c48b62e9feab/docs/plan/08-final-acceptance-result.md#recheck-on-0ccf9e7-huge-page-policy)).
+On 4 KiB pages, the n=10⁵ moved-step scaling row (G8b `mixed-size`) measures
+3.8–4.1, at its 4× limit.
 The `int32` G1 exception for very small snapshots below still applies.
 
 Very small `int32` snapshots carry fixed rebuild overhead. With 0–4 entries, a

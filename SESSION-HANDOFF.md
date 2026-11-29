@@ -1,12 +1,13 @@
-# Handoff: all four coordinate types accepted on `db0c820`; floating-point flag contract in `878ac5b`
+# Handoff: all four coordinate types accepted on `0ccf9e7` (runtime `878ac5b`) under the huge-page policy
 
 ## Status
 
-- **Release:** `int32`, `int64`, `float` and `double` are performance-accepted on runtime `db0c820` (2026-11-28) ([validation](bench/results/release-db0c820-2026-11-28/README.md), [08 result](docs/plan/08-final-acceptance-result.md#recheck-on-db0c820), [09 result](docs/plan/09-other-coordinate-types-result.md)).
-  - `int64`, `float` and `double` pass every hard gate under the pre-specified rule.
-  - `int32` passes all but one hard gate. G8b `mixed-size` n=10⁵ `small-single/moved` stayed open under the rule: pooled 3.901 [3.781–4.024], limit 4. **Owner decision (2026-11-28):** `int32` accepted on `db0c820` on that evidence.
-    - The `int32` code is instruction-identical to `ce92ef5`, which passed that row at 3.324.
-    - A [post-hoc diagnostic](bench/results/release-db0c820-2026-11-28/diag-g8b/) gives `c13e498` the same 3.8–4.0 in the repeat-process shape.
+- **Release (2026-11-29):** `int32`, `int64`, `float` and `double` are performance-accepted on candidate `0ccf9e7`, whose code equals runtime `878ac5b` ([validation](bench/results/release-0ccf9e7-2026-11-29/README.md), [08 result](docs/plan/08-final-acceptance-result.md#recheck-on-0ccf9e7-huge-page-policy)).
+  - Every hard gate passes for every type, with no exception and no open row. Three snapshot rows passed after the rule's repeats.
+  - **First run under page policy A** (owner decision, 2026-11-29): every benchmark process runs with `GLIBC_TUNABLES=glibc.malloc.hugetlb=1`. This is the new baseline; earlier runs are comparable for information only.
+  - **Why:** the [G8b process-bias diagnostic](bench/results/g8b-process-bias-2026-11-29/README.md) showed that n=10⁵ timings depend on transparent huge-page coverage, which grows with process age. Short repeats and long matrices measured different things.
+  - **Soft diagnostic:** on 4 KiB pages, G8b `mixed-size` is 3.84–4.11 for the four types, at the 4× limit. INDEX.md says so.
+- **Previous release:** `db0c820` (2026-11-28), with `int32` accepted by owner decision on one open G8b row ([validation](bench/results/release-db0c820-2026-11-28/README.md)). The diagnostic explains that row.
 - **Defect history:** `ce92ef5` passed its own validation. Its ordered `double` path then turned out to raise `FE_OVERFLOW`/`FE_INEXACT` on valid input, and to fault with SIGFPE when trapping is enabled ([fix evidence](bench/results/double-ordered-fp-flags-2026-11-28/README.md)). `db0c820` uses exception-free integer order keys, and `pairsRaiseNoFpFlags<T>` guards against a regression.
 - **Floating-point flag contract (`878ac5b`, 2026-11-28, after the release):** [INDEX.md](INDEX.md#types-and-creation) now documents which floating-point flags each operation may raise, on valid input. [Evidence](bench/results/fp-flag-contract-2026-11-28/README.md).
   - **Contract:** queries raise none, except `FE_INEXACT` when a `Rect` query edge rounds. Builds, mutations and `shrink` raise at most `FE_INEXACT` and `FE_UNDERFLOW`. Invalid input may raise flags before it is rejected.
@@ -16,19 +17,21 @@
     - Clang evaluated the `(a + b) / 2` arm of an inlined `std::midpoint` for huge operands. Non-GCC compilers now use `detail::clampedMidpoint`, which is bit-identical to `std::midpoint`.
   - **Queries** needed no change.
   - **GCC bench code:** identical to `db0c820` except `float`/`double` `insert`/`update`. A persistent dev A/B showed identical work and geometric means of −0.3% to −1.0%.
-  - **Status:** not release-validated. Pushed in `0ccf9e7`; [Portability #31](https://github.com/red-9m/quadtree/actions/runs/46187342347) passes 9/9.
+  - **Status:** release-validated on `0ccf9e7` (2026-11-29). [Portability #31](https://github.com/red-9m/quadtree/actions/runs/46187342347) passes 9/9 on that SHA.
+- **Not pushed:** the diagnostic (`4a0b889`), the rule (`b6adaf6`), the validation (`b7070e8`) and the docs/handoff commit after it. **Push only with owner approval.**
 - **No release work is pending.** Everything below is optional or needs an owner decision.
 
 ## Repo and branches
 
 - Work in `/home/dima/src/quadtree.git`, branch `quadtree-index`. Leave untracked `build-review/` alone.
-- `db0c820` is the release-validated runtime. Since then, only `878ac5b` changed runtime code (`padded`, `detail::midpoint`) and tests; the other commits change results and docs.
+- `0ccf9e7` (code = `878ac5b`) is the release-validated runtime. Commits after it change only results and docs.
 - **`bench/results` cleanup (owner decision, 2026-11-28):** the tree keeps only the evidence behind the current code:
+  - `release-0ccf9e7-2026-11-29` (current acceptance)
   - `release-db0c820-2026-11-28`
   - `float-common-pairs-2026-11-27`
   - `double-ordered-fp-flags-2026-11-28`
   - `fp-flag-contract-2026-11-28`
-  - `g8b-process-bias-2026-11-29` (post-hoc diagnostic, added after the cleanup)
+  - `g8b-process-bias-2026-11-29` (the page-policy diagnostic, added after the cleanup)
   - `g2-two-scatter-repeatability-2026-11-21/quiet-start.py` (the release `run.sh` scripts load it)
 
   The other 108 result directories are at [`0ccf9e7`](https://github.com/red-9m/quadtree/tree/0ccf9e7ee224487de96bddcce080c06825c3ba4e/bench/results). All 82 doc links to them are permalinks to that commit. New result directories go into `bench/results` as before.
@@ -49,7 +52,8 @@
   - `collect-ci.py` in a release directory writes `ci.json`.
   - Pushes use SSH (`git@github.com:red-9m/quadtree.git`).
 - **Dev helpers (not committed) in `~/.cache/qt-dev/`:**
-  - `ab.sh`: quick A/B timing on CPU 6.
+  - `ab.sh`: quick A/B timing on CPU 6. It does not set the page policy; export `GLIBC_TUNABLES=glibc.malloc.hugetlb=1` before calling it.
+  - `g8b/`: logs of the page-policy diagnostic; `g8b/db0c` is a copy of the `db0c820` release binary.
   - `cmp.py`: A/B summary with phase medians.
   - `exp.sh SRC TAG`: compiles the bench TU against a header tree and diffs the `int32`/`int64` `Index` symbol sizes against `ctl`.
   - `qdiff.py A.o B.o`: normalized `objdump` diff of every `Index` function per type, flagging query-path functions. Use it with `exp.sh` objects; `exp-obj/db0c.o` is the `db0c820` baseline.
@@ -85,13 +89,8 @@
 
 Ranked by value for the next release validation.
 
-1. **G8b repeat-process bias: root cause found (2026-11-29), repeat design needs an owner decision.** [Evidence](bench/results/g8b-process-bias-2026-11-29/README.md).
-   - **Cause:** transparent huge-page coverage of the heap. THP is `always`/defrag `madvise`; a short repeat process runs mostly on 4 KiB pages, while khugepaged collapses a long matrix process's heap over minutes. Every engine moves together at n=10⁵ (`grid` 150 → 124 ns, `sweep` 319 → 289 µs); n=10³ does not move.
-   - **Pinned policy removes the shape dependence:** `GLIBC_TUNABLES=glibc.malloc.hugetlb=1` gives `index` 765–772 ns in the two-row, 210-s and whole-scene processes (G8b 3.29–3.46). `PR_SET_THP_DISABLE` gives 925–929 ns everywhere (G8b 4.11–4.14).
-   - **Not the cause:** round count, glibc's dynamic mmap threshold.
-   - **Margin finding:** on 4 KiB pages, G8b `mixed-size` exceeds 4× for `int32` (4.14), `int64` (4.07) and `double` (4.06); `float` 3.82.
-   - **Owner decision for the next pre-specified rule:** (A, recommended) run every stage under `glibc.malloc.hugetlb=1` and record THP settings, with a THP-off G8b run published as a soft diagnostic; (B) THP off everywhere, so G8b `mixed-size` fails without a code or limit change. Repeating the whole scene under default THP (C) is still shape-dependent. Either A or B needs a new baseline. Snapshot repeats likely have the same bias (unverified).
-   - **Tools:** `run.sh`/`variants.sh`/`thp-off.py`/`summarize.py` in that directory; `QT_SAMPLE=1` logs `AnonHugePages`.
+1. **G8b `mixed-size` on 4 KiB pages.** Resolved method issue: the repeat bias was huge-page coverage, and policy A now pins it ([diagnostic](bench/results/g8b-process-bias-2026-11-29/README.md)). Remaining code question: on 4 KiB pages the n=10⁵ `small-single/moved` step is ~925 ns vs ~770 ns with huge pages (G8b 3.84–4.11, limit 4), so hosts without THP have no margin. The step is TLB-bound; every engine slows at n=10⁵ without huge pages. A smaller or more local moved-step working set would restore a margin. Each release run publishes this as `<type>-g8b-4k`.
+   - Snapshot repeats likely had the same bias before policy A (unverified, now moot).
 2. **Build after an ordered fast-path query is slower.**
    - **Symptom:** in the candidate runs, `index-ordered` prepare (the build) rose 0.3–1.9 ms at 10⁵ for `float`/`double` (for example, `double split-line` 12.5 → 13.9 ms). `index` prepare and the pair phase did not rise.
    - **Suspect:** `orderedCommon*` writes thread nodes and records into the build scratch (`mBuildBoxes`, `mTemp`), and the next build pays for the dirty lines.
@@ -112,11 +111,12 @@ Ranked by value for the next release validation.
 
 ## Improvements (optional, measure first)
 
-1. **Thinnest margins on `db0c820`:**
-   - `int32` G2 `uniform` 10³: 3.842 [3.718–3.970].
-   - `int32` G1 `uniform` n=4: 1.851 [1.774–1.932]. It is placement-sensitive; the earlier `ce92ef5` run had `clustered` n=4 inconclusive at upper 2.020 with equal index times.
-   - `float`/`double` G9 `split-line` 10⁵: upper ≤ 3.863.
-   - `int64` G2 `uniform` 10⁵: 1.873 [1.811–1.937].
+1. **Thinnest margins on `0ccf9e7` (huge-page policy):**
+   - `int32` G2 `split-line-translated` 10⁵: 1.939 [1.884–1.995]. G2 `split-line*` 10⁵ is tighter under huge pages for every type, because `grid` gains more than `index` (for example, `double split-line-translated` 1.755 → 1.911 pooled; `grid` 7.39 → 6.47 ms).
+   - `int32` G2 `uniform` 10³: 3.830 [3.719–3.944].
+   - `double`/`int64` G2 `split-line-translated` 10⁵: matrix-inconclusive, pooled 1.911 [1.870–1.954] and 1.874 [1.830–1.919].
+   - `int32` G1 `uniform` n=4: pooled 1.900 [1.858–1.943].
+   - G9 `double split-line` 10⁵: 3.654 [3.546–3.766].
 2. **`int64` unordered regression from inlining shifts** (1–7% at 10²–10⁴ vs `c13e498`, ungated): try isolating `commonRow`/`selfPairs` for `int64` the way `orderedCommon` was isolated.
 3. **`pile` hit path in `commonRow`:** `float`/`double` unordered `pile` is 19–28% slower than at `c13e498` (as `int64` already was), from one out-of-line `reportPair` per hit.
    - **Rejected:** a `flatten` variant and an always-inline row report. They cut `pile` 25–34%, but cost 2–5% on gated rows, and one made `float mixed-size` 10⁵ unstable ([variants](bench/results/float-common-pairs-2026-11-27/variants/)).
@@ -126,9 +126,10 @@ Ranked by value for the next release validation.
 
 ## Timing-run lessons
 
-- **Template:** use `run.sh`/`matrices.sh` in the latest release directory. CPU 6 with sibling 7 idle, EPP and platform profile `performance` (restored afterwards), HPET, and quiet starts (≤ 40 °C, ≤ 5% busy). `run.sh` asserts `hpet`; after a reboot the clock source came up as `hpet`, while earlier dev runs were on `tsc`.
+- **Template:** use `run.sh`/`matrices.sh` in the latest release directory (`release-0ccf9e7-2026-11-29`). It exports `GLIBC_TUNABLES=glibc.malloc.hugetlb=1`, records THP settings, samples `AnonHugePages` to `thp.csv`, and runs the `<type>-g8b-4k` soft diagnostic. CPU 6 with sibling 7 idle, EPP and platform profile `performance` (restored afterwards), HPET, and quiet starts (≤ 40 °C, ≤ 5% busy). `run.sh` asserts `hpet`; after a reboot the clock source came up as `hpet`, while earlier dev runs were on `tsc`.
 - **Rules first:** commit the decision rule before any stage runs. Publish original verdicts and repeats separately. An aborted stage becomes `*-aborted` and is rerun from scratch; host shutdowns killed one run in each of the last two sessions.
 - **Long runs:** start with `setsid nohup …` and poll with sleeps of 5 minutes or less, one tool call at a time (parallel sleeping calls ran concurrently).
+- **Page policy:** run every timing process, dev A/Bs included, with `GLIBC_TUNABLES=glibc.malloc.hugetlb=1`; otherwise n ≥ 10⁴ rows depend on process age. `thp-off.py` (in the release directory) runs a process on 4 KiB pages.
 - **A/B comparisons:**
   - Use equal-length binary and output paths (`base`/`cand`). Path length shifts tiny-row timing.
   - Never build while a timing run is active.
@@ -149,7 +150,9 @@ Ranked by value for the next release validation.
 | `c13e498` | `f7d8968a68ac97be29a7d28626dfaa9874069c2d66c6392c9f0a31cceaf7394c` |
 | `ce92ef5` | `f1d1694a2e13a9cb36140418363ad647eaa6aa831bebdc1bc9fd16e1afc2fba2` |
 | `db0c820` | `e015f86dac364ae1e658ec3f7698013212b69c293d4fac0f28f8b672a41f6337` |
+| `0ccf9e7` (= `878ac5b`) | `3000990e83a3ba8b0a0f9b13f32efddba46c00ef11e742bc47774c48be677ac1` |
 
+- **`0ccf9e7` hashes:** benchmark `.text` `c537748e3c11ba30f156f727d3e7b1deae1de159591df87f13ac4b820f09721f`; runtime header `31bcfa02a52489c9cf4174ca9e41ef58efed6ab166a6269d2e4630c879ffabd5`; `quadtree-index-fuzz` `16033e7202433d95df518ddaac92da92e549eceea39fa797951a3c6c86cbbd5f`.
 - **`db0c820` hashes:** benchmark `.text` `257d26283bbcc1441058f4186507b5f28d3d70c00581ecfd17f8a61bdb1282ab`; runtime header `81b2795b7b333e87fb9977d5fa4bda66f42e93198a2053280209984625b2d605`; `quadtree-index-fuzz` `488f2cd758586490a48c409965e1075c9275a70e7929d56ea3f0ea0bf5bd4b0b`; Box2D v3.2.0 archive `ffec747b27a2267016f8d0240d658c82d187fb2271fa0f69fcbe53fbc067180d`.
 - **`ce92ef5` hashes:** benchmark `.text` `f4905252e1cc1ca1331b19b729a0266beeced286ca7e0ab2adf6bddbaae9a5be`; runtime header `8c653e4f5ed61a1154f7c34a0e09a8da7665cc04782f61d92dc468fcdb7e2217`.
-- **Verified builds:** clean archive builds are in `~/.cache/quadtree-release-db0c820.G9F0` and `~/.cache/quadtree-release-ce92ef5.oEvT` (paths in `~/.cache/quadtree-release-*.current`), plus `c13e498` in `~/.cache/quadtree-release-c13e498.OIHE`.
+- **Verified builds:** clean archive builds are in `~/.cache/quadtree-release-0ccf9e7.m7hm`, `~/.cache/quadtree-release-db0c820.G9F0` and `~/.cache/quadtree-release-ce92ef5.oEvT` (paths in `~/.cache/quadtree-release-*.current`), plus `c13e498` in `~/.cache/quadtree-release-c13e498.OIHE`.
