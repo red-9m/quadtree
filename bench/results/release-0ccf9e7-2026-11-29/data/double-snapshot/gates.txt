@@ -1,0 +1,139 @@
+gate kind subject                                                                                      value [95% CI]    limit verdict
+G1   hard snapshot double clustered n=0 vs brute force (brute)                                    0.958 [0.876-1.048]     <= 2 pass
+G1   hard snapshot double clustered n=1 vs brute force (brute)                                    1.738 [1.669-1.811]     <= 2 pass
+G1   hard snapshot double clustered n=16 vs brute force (brute)                                   0.646 [0.625-0.667]     <= 2 pass
+G1   hard snapshot double clustered n=2 vs brute force (brute)                                    1.384 [1.326-1.444]     <= 2 pass
+G1   hard snapshot double clustered n=32 vs brute force (brute)                                   0.570 [0.553-0.587]     <= 2 pass
+G1   hard snapshot double clustered n=4 vs brute force (brute)                                    1.586 [1.541-1.633]     <= 2 pass
+G1   hard snapshot double clustered n=64 vs brute force (brute)                                   0.567 [0.551-0.584]     <= 2 pass
+G1   hard snapshot double clustered n=8 vs brute force (brute)                                    0.662 [0.642-0.682]     <= 2 pass
+G1   hard snapshot double uniform n=0 vs brute force (brute)                                      0.958 [0.895-1.026]     <= 2 pass
+G1   hard snapshot double uniform n=1 vs brute force (brute)                                      1.754 [1.646-1.868]     <= 2 pass
+G1   hard snapshot double uniform n=16 vs brute force (brute)                                     0.520 [0.505-0.536]     <= 2 pass
+G1   hard snapshot double uniform n=2 vs brute force (brute)                                      1.478 [1.425-1.533]     <= 2 pass
+G1   hard snapshot double uniform n=32 vs brute force (brute)                                     0.446 [0.434-0.459]     <= 2 pass
+G1   hard snapshot double uniform n=4 vs brute force (brute)                                      1.635 [1.561-1.714]     <= 2 pass
+G1   hard snapshot double uniform n=64 vs brute force (brute)                                     0.456 [0.443-0.469]     <= 2 pass
+G1   hard snapshot double uniform n=8 vs brute force (brute)                                      0.629 [0.611-0.648]     <= 2 pass
+G2   hard snapshot double clustered n=100 vs best baseline (sweep)                                1.833 [1.773-1.895]     <= 4 pass
+G2   hard snapshot double clustered n=1000 vs best baseline (grid)                                2.399 [2.326-2.474]     <= 4 pass
+G2   hard snapshot double clustered n=10000 vs best baseline (grid)                               1.134 [1.102-1.167]     <= 2 pass
+G2   hard snapshot double clustered n=100000 vs best baseline (grid)                              1.145 [1.112-1.179]     <= 2 pass
+G2   hard snapshot double mixed-size n=100 vs best baseline (sweep)                               2.765 [2.675-2.858]     <= 4 pass
+G2   hard snapshot double mixed-size n=1000 vs best baseline (grid)                               2.744 [2.589-2.908]     <= 4 pass
+G2   hard snapshot double mixed-size n=10000 vs best baseline (grid)                              1.214 [1.180-1.250]     <= 2 pass
+G2   hard snapshot double mixed-size n=100000 vs best baseline (grid)                             1.076 [1.045-1.107]     <= 2 pass
+G2   hard snapshot double split-line n=100 vs best baseline (sweep)                               3.246 [3.151-3.344]     <= 4 pass
+G2   hard snapshot double split-line n=1000 vs best baseline (grid)                               3.271 [3.174-3.371]     <= 4 pass
+G2   hard snapshot double split-line n=10000 vs best baseline (grid)                              1.712 [1.663-1.761]     <= 2 pass
+G2   hard snapshot double split-line n=100000 vs best baseline (grid)                             1.862 [1.810-1.916]     <= 2 pass
+G2   hard snapshot double split-line-translated n=100 vs best baseline (sweep)                    3.628 [3.496-3.766]     <= 4 pass
+G2   hard snapshot double split-line-translated n=1000 vs best baseline (grid)                    3.325 [3.220-3.435]     <= 4 pass
+G2   hard snapshot double split-line-translated n=10000 vs best baseline (grid)                   1.701 [1.653-1.750]     <= 2 pass
+G2   hard snapshot double split-line-translated n=100000 vs best baseline (grid)                  1.985 [1.929-2.043]     <= 2 inconclusive
+G2   hard snapshot double uniform n=100 vs best baseline (grid)                                   2.647 [2.571-2.725]     <= 4 pass
+G2   hard snapshot double uniform n=1000 vs best baseline (grid)                                  3.498 [3.397-3.602]     <= 4 pass
+G2   hard snapshot double uniform n=10000 vs best baseline (grid)                                 1.620 [1.574-1.668]     <= 2 pass
+G2   hard snapshot double uniform n=100000 vs best baseline (grid)                                1.852 [1.792-1.913]     <= 2 pass
+G3   hard snapshot double mixed-size n=1000 candidates/(pairs+n) vs n=100                                       0.652   <= 1.5 pass
+G3   hard snapshot double mixed-size n=10000 candidates/(pairs+n) vs n=1000                                     0.705   <= 1.5 pass
+G3   hard snapshot double mixed-size n=100000 candidates/(pairs+n) vs n=10000                                   0.763   <= 1.5 pass
+G3   hard snapshot double split-line n=1000 candidates/(pairs+n) vs n=100                                       1.240   <= 1.5 pass
+G3   hard snapshot double split-line n=10000 candidates/(pairs+n) vs n=1000                                     0.791   <= 1.5 pass
+G3   hard snapshot double split-line n=100000 candidates/(pairs+n) vs n=10000                                   0.978   <= 1.5 pass
+G3   hard snapshot double split-line-translated n=1000 candidates/(pairs+n) vs n=100                            1.211   <= 1.5 pass
+G3   hard snapshot double split-line-translated n=10000 candidates/(pairs+n) vs n=1000                          0.807   <= 1.5 pass
+G3   hard snapshot double split-line-translated n=100000 candidates/(pairs+n) vs n=10000                        0.945   <= 1.5 pass
+G4   hard snapshot double split-line-translated n=100 candidates vs split-line                                  0.954    x/1.5 pass
+G4   hard snapshot double split-line-translated n=100 time vs split-line                          1.110 [1.078-1.142]    x/1.5 pass
+G4   hard snapshot double split-line-translated n=1000 candidates vs split-line                                 0.932    x/1.5 pass
+G4   hard snapshot double split-line-translated n=1000 time vs split-line                         1.010 [0.979-1.041]    x/1.5 pass
+G4   hard snapshot double split-line-translated n=10000 candidates vs split-line                                0.951    x/1.5 pass
+G4   hard snapshot double split-line-translated n=10000 time vs split-line                        0.989 [0.962-1.018]    x/1.5 pass
+G4   hard snapshot double split-line-translated n=100000 candidates vs split-line                               0.918    x/1.5 pass
+G4   hard snapshot double split-line-translated n=100000 time vs split-line                       0.993 [0.965-1.021]    x/1.5 pass
+G6   hard snapshot double clustered n=0 allocations per warm step                                               0.000     <= 0 pass
+G6   hard snapshot double clustered n=1 allocations per warm step                                               0.000     <= 0 pass
+G6   hard snapshot double clustered n=100 allocations per warm step                                             0.000     <= 0 pass
+G6   hard snapshot double clustered n=1000 allocations per warm step                                            0.000     <= 0 pass
+G6   hard snapshot double clustered n=10000 allocations per warm step                                           0.000     <= 0 pass
+G6   hard snapshot double clustered n=100000 allocations per warm step                                          0.000     <= 0 pass
+G6   hard snapshot double clustered n=16 allocations per warm step                                              0.000     <= 0 pass
+G6   hard snapshot double clustered n=2 allocations per warm step                                               0.000     <= 0 pass
+G6   hard snapshot double clustered n=32 allocations per warm step                                              0.000     <= 0 pass
+G6   hard snapshot double clustered n=4 allocations per warm step                                               0.000     <= 0 pass
+G6   hard snapshot double clustered n=64 allocations per warm step                                              0.000     <= 0 pass
+G6   hard snapshot double clustered n=8 allocations per warm step                                               0.000     <= 0 pass
+G6   hard snapshot double disjoint n=100 allocations per warm step                                              0.000     <= 0 pass
+G6   hard snapshot double disjoint n=1000 allocations per warm step                                             0.000     <= 0 pass
+G6   hard snapshot double disjoint n=10000 allocations per warm step                                            0.000     <= 0 pass
+G6   hard snapshot double disjoint n=100000 allocations per warm step                                           0.000     <= 0 pass
+G6   hard snapshot double long-thin n=100 allocations per warm step                                             0.000     <= 0 pass
+G6   hard snapshot double long-thin n=1000 allocations per warm step                                            0.000     <= 0 pass
+G6   hard snapshot double long-thin n=10000 allocations per warm step                                           0.000     <= 0 pass
+G6   hard snapshot double long-thin n=100000 allocations per warm step                                          0.000     <= 0 pass
+G6   hard snapshot double mixed-size n=100 allocations per warm step                                            0.000     <= 0 pass
+G6   hard snapshot double mixed-size n=1000 allocations per warm step                                           0.000     <= 0 pass
+G6   hard snapshot double mixed-size n=10000 allocations per warm step                                          0.000     <= 0 pass
+G6   hard snapshot double mixed-size n=100000 allocations per warm step                                         0.000     <= 0 pass
+G6   hard snapshot double outliers n=100 allocations per warm step                                              0.000     <= 0 pass
+G6   hard snapshot double outliers n=1000 allocations per warm step                                             0.000     <= 0 pass
+G6   hard snapshot double outliers n=10000 allocations per warm step                                            0.000     <= 0 pass
+G6   hard snapshot double outliers n=100000 allocations per warm step                                           0.000     <= 0 pass
+G6   hard snapshot double pile n=100 allocations per warm step                                                  0.000     <= 0 pass
+G6   hard snapshot double pile n=1000 allocations per warm step                                                 0.000     <= 0 pass
+G6   hard snapshot double points n=100 allocations per warm step                                                0.000     <= 0 pass
+G6   hard snapshot double points n=1000 allocations per warm step                                               0.000     <= 0 pass
+G6   hard snapshot double points n=10000 allocations per warm step                                              0.000     <= 0 pass
+G6   hard snapshot double points n=100000 allocations per warm step                                             0.000     <= 0 pass
+G6   hard snapshot double split-line n=100 allocations per warm step                                            0.000     <= 0 pass
+G6   hard snapshot double split-line n=1000 allocations per warm step                                           0.000     <= 0 pass
+G6   hard snapshot double split-line n=10000 allocations per warm step                                          0.000     <= 0 pass
+G6   hard snapshot double split-line n=100000 allocations per warm step                                         0.000     <= 0 pass
+G6   hard snapshot double split-line-translated n=100 allocations per warm step                                 0.000     <= 0 pass
+G6   hard snapshot double split-line-translated n=1000 allocations per warm step                                0.000     <= 0 pass
+G6   hard snapshot double split-line-translated n=10000 allocations per warm step                               0.000     <= 0 pass
+G6   hard snapshot double split-line-translated n=100000 allocations per warm step                              0.000     <= 0 pass
+G6   hard snapshot double tiles n=100 allocations per warm step                                                 0.000     <= 0 pass
+G6   hard snapshot double tiles n=1000 allocations per warm step                                                0.000     <= 0 pass
+G6   hard snapshot double tiles n=10000 allocations per warm step                                               0.000     <= 0 pass
+G6   hard snapshot double tiles n=100000 allocations per warm step                                              0.000     <= 0 pass
+G6   hard snapshot double tiles-touch n=100 allocations per warm step                                           0.000     <= 0 pass
+G6   hard snapshot double tiles-touch n=1000 allocations per warm step                                          0.000     <= 0 pass
+G6   hard snapshot double tiles-touch n=10000 allocations per warm step                                         0.000     <= 0 pass
+G6   hard snapshot double tiles-touch n=100000 allocations per warm step                                        0.000     <= 0 pass
+G6   hard snapshot double uniform n=0 allocations per warm step                                                 0.000     <= 0 pass
+G6   hard snapshot double uniform n=1 allocations per warm step                                                 0.000     <= 0 pass
+G6   hard snapshot double uniform n=100 allocations per warm step                                               0.000     <= 0 pass
+G6   hard snapshot double uniform n=1000 allocations per warm step                                              0.000     <= 0 pass
+G6   hard snapshot double uniform n=10000 allocations per warm step                                             0.000     <= 0 pass
+G6   hard snapshot double uniform n=100000 allocations per warm step                                            0.000     <= 0 pass
+G6   hard snapshot double uniform n=16 allocations per warm step                                                0.000     <= 0 pass
+G6   hard snapshot double uniform n=2 allocations per warm step                                                 0.000     <= 0 pass
+G6   hard snapshot double uniform n=32 allocations per warm step                                                0.000     <= 0 pass
+G6   hard snapshot double uniform n=4 allocations per warm step                                                 0.000     <= 0 pass
+G6   hard snapshot double uniform n=64 allocations per warm step                                                0.000     <= 0 pass
+G6   hard snapshot double uniform n=8 allocations per warm step                                                 0.000     <= 0 pass
+G9   hard snapshot double clustered n=1000 vs unordered (index)                                   3.003 [2.911-3.098]     <= 4 pass
+G9   hard snapshot double clustered n=10000 vs unordered (index)                                  2.234 [2.168-2.301]     <= 4 pass
+G9   hard snapshot double clustered n=100000 vs unordered (index)                                 3.072 [2.982-3.164]     <= 4 pass
+G9   hard snapshot double mixed-size n=1000 vs unordered (index)                                  2.700 [2.610-2.793]     <= 4 pass
+G9   hard snapshot double mixed-size n=10000 vs unordered (index)                                 2.399 [2.331-2.468]     <= 4 pass
+G9   hard snapshot double mixed-size n=100000 vs unordered (index)                                2.806 [2.726-2.889]     <= 4 pass
+G9   hard snapshot double split-line n=1000 vs unordered (index)                                  2.627 [2.517-2.743]     <= 4 pass
+G9   hard snapshot double split-line n=10000 vs unordered (index)                                 2.625 [2.551-2.702]     <= 4 pass
+G9   hard snapshot double split-line n=100000 vs unordered (index)                                3.654 [3.546-3.766]     <= 4 pass
+G9   hard snapshot double split-line-translated n=1000 vs unordered (index)                       2.567 [2.465-2.673]     <= 4 pass
+G9   hard snapshot double split-line-translated n=10000 vs unordered (index)                      2.609 [2.534-2.685]     <= 4 pass
+G9   hard snapshot double split-line-translated n=100000 vs unordered (index)                     3.632 [3.521-3.747]     <= 4 pass
+G9   hard snapshot double uniform n=1000 vs unordered (index)                                     2.630 [2.538-2.726]     <= 4 pass
+G9   hard snapshot double uniform n=10000 vs unordered (index)                                    2.580 [2.507-2.656]     <= 4 pass
+G9   hard snapshot double uniform n=100000 vs unordered (index)                                   3.390 [3.279-3.504]     <= 4 pass
+summary (pass / fail / inconclusive):
+  G1 hard     16     0     0
+  G2 hard     19     0     1
+  G3 hard      9     0     0
+  G4 hard      8     0     0
+  G6 hard     62     0     0
+  G9 hard     15     0     0
+gates: INCONCLUSIVE (candidates: snapshot index, persistent index, ordered index-ordered vs index)

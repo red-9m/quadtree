@@ -1,0 +1,19 @@
+# date: 2026-11-29T14:13:14Z
+# cpu: AMD Ryzen 9 5900HS with Radeon Graphics
+# timer: rdtsc 3.293728 GHz, 7.8 ns per read; clock source hpet
+# governor: powersave
+# energy preference: performance
+# compiler: gcc 16.2.1 20260810
+# config: Release
+# flags: GNU 16.2.1:  -O3 -DNDEBUG -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow
+# optimized: yes
+# box2d: pinned v3.2.0 source, built as Release
+# seed: 1
+# args: --model=snapshot --types=int32 --engines=index,index-ordered,brute,sweep,grid --scenes=uniform --sizes= --small-sizes=4 --rounds=45 --csv=/home/dima/src/quadtree.git/bench/results/release-0ccf9e7-2026-11-29/data/int32-resolve-2/results.csv --raw=/home/dima/src/quadtree.git/bench/results/release-0ccf9e7-2026-11-29/data/int32-resolve-2/raw.csv
+# times: ns per step; snapshot counts are batch totals, persistent counts are pass totals
+model,scene,boundary,type,n,batch,workload,mode,engine,status,rounds,reps,estimate_ns,err_ns,round_err_ns,vs_best,vs_best_lo,vs_best_hi,median_ns,p95_ns,min_ns,prepare_median_ns,pairs_median_ns,init_ns,candidates,node_visits,cell_tests,references,max_refs,pairs,checksum,allocs_per_step,cold_allocs,peak_bytes,retained_bytes,scene_hash
+snapshot,uniform,default,int32,4,1024,-,full,brute,ok,45,990,21.6,0.5,0.1,1.0000,1.0000,1.0000,21,30,20,-1,-1,-1.0,6144,0,0,0,0,2717,649a13e58cf27ea6,0.000,2,68,68,ce16aa82b1e3a7a3
+snapshot,uniform,default,int32,4,1024,-,full,sweep,ok,45,990,41.8,1.0,0.5,1.9339,1.8901,1.9787,41,54,37,-1,-1,-1.0,4209,0,0,0,0,2717,649a13e58cf27ea6,0.000,4,116,116,ce16aa82b1e3a7a3
+snapshot,uniform,default,int32,4,1024,-,full,grid,ok,45,990,125.4,2.6,0.5,5.8132,5.6915,5.9375,126,141,117,-1,-1,-1.0,5362,0,0,6673,0,2717,649a13e58cf27ea6,0.000,10,316,284,ce16aa82b1e3a7a3
+snapshot,uniform,default,int32,4,1024,-,full,index,ok,45,990,41.0,0.9,0.4,1.8998,1.8575,1.9430,40,47,39,-1,-1,-1.0,6144,0,0,4096,1,2717,649a13e58cf27ea6,0.000,9,880,880,ce16aa82b1e3a7a3
+snapshot,uniform,default,int32,4,1024,-,full,index-ordered,ok,45,990,146.6,3.0,0.4,6.7972,6.6550,6.9423,146,151,142,-1,-1,-1.0,6144,0,0,4096,1,2717,649a13e58cf27ea6,0.000,14,1060,1060,ce16aa82b1e3a7a3

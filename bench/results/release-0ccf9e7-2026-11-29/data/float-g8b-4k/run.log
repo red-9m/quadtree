@@ -1,0 +1,70 @@
+# date: 2026-11-29T16:13:05Z
+# cpu: AMD Ryzen 9 5900HS with Radeon Graphics
+# timer: rdtsc 3.293765 GHz, 7.8 ns per read; clock source hpet
+# governor: powersave
+# energy preference: performance
+# compiler: gcc 16.2.1 20260810
+# config: Release
+# flags: GNU 16.2.1:  -O3 -DNDEBUG -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow
+# optimized: yes
+# box2d: pinned v3.2.0 source, built as Release
+# seed: 1
+# args: --model=persistent --types=float --engines=index,index-ordered,brute,sweep,grid,grid-rebuild,b2tree,b2tree-fat --persistent-sizes=1000,100000 --workloads=small-single --modes=moved --rounds=45 --csv=/home/dima/src/quadtree.git/bench/results/release-0ccf9e7-2026-11-29/data/float-g8b-4k/results.csv --raw=/home/dima/src/quadtree.git/bench/results/release-0ccf9e7-2026-11-29/data/float-g8b-4k/raw.csv
+# times: ns per step; snapshot counts are batch totals, persistent counts are pass totals
+scene[:workload:mode]                    type         n batch engine            time_us  +-err%     vs_best [95% CI]    candidates       pairs alloc/st  peak_KiB status
+uniform:small-single:moved               float     1000     1 brute               1.524     3.3  25.48 [24.64-26.35]         63936         113     0.00        30 ok
+uniform:small-single:moved               float     1000     1 b2tree              0.316     3.0     5.29 [5.13-5.46]           124         113     0.00       128 ok
+uniform:small-single:moved               float     1000     1 b2tree-fat          0.076     3.5     1.27 [1.22-1.31]           167         113     0.00       144 ok
+uniform:small-single:moved               float     1000     1 sweep               3.258     3.0  54.52 [52.86-56.24]          3227         113     0.17        63 ok
+uniform:small-single:moved               float     1000     1 grid                0.060     3.1     1.00 [1.00-1.00]           468         113     0.02        63 ok
+uniform:small-single:moved               float     1000     1 index               0.191     3.1     3.20 [3.10-3.30]           413         113     0.00       282 ok
+uniform:small-single:moved               float     1000     1 index-ordered        0.252     3.1     4.22 [4.08-4.36]           420         113     0.00       314 ok
+uniform:small-single:moved               float   100000     1 brute             139.288     3.0 1483.37 [1435.04-1533.33]       6399936          98     0.00      3209 ok
+uniform:small-single:moved               float   100000     1 b2tree              0.497     3.0     5.29 [5.12-5.47]           105          98     0.00     12975 ok
+uniform:small-single:moved               float   100000     1 b2tree-fat          0.389     3.2     4.14 [4.00-4.29]           149          98     0.00     14537 ok
+uniform:small-single:moved               float   100000     1 sweep             338.976     3.0 3609.87 [3492.60-3731.09]         28816          98     0.28      6675 ok
+uniform:small-single:moved               float   100000     1 grid                0.094     3.3     1.00 [1.00-1.00]           370          98     0.11      6221 ok
+uniform:small-single:moved               float   100000     1 index               0.295     3.3     3.14 [3.03-3.25]           502          98     0.00     28223 ok
+uniform:small-single:moved               float   100000     1 index-ordered        0.432     3.6     4.60 [4.43-4.77]           573          98     0.00     32319 ok
+clustered:small-single:moved             float     1000     1 brute               1.288     3.7  11.08 [10.69-11.48]         63936         300     0.00        30 ok
+clustered:small-single:moved             float     1000     1 b2tree              0.366     3.0     3.15 [3.06-3.26]           333         300     0.00       128 ok
+clustered:small-single:moved             float     1000     1 b2tree-fat          0.134     3.2     1.15 [1.11-1.19]           475         300     0.00       144 ok
+clustered:small-single:moved             float     1000     1 sweep               3.995     3.1  34.42 [33.33-35.55]          1875         300     0.17        63 ok
+clustered:small-single:moved             float     1000     1 grid                0.116     3.2     1.00 [1.00-1.00]          1317         300     0.05        63 ok
+clustered:small-single:moved             float     1000     1 index               0.281     3.0     2.42 [2.34-2.50]           803         300     0.00       282 ok
+clustered:small-single:moved             float     1000     1 index-ordered        0.410     3.2     3.53 [3.42-3.65]           951         300     0.00       314 ok
+clustered:small-single:moved             float   100000     1 brute             397.923     3.0 6490.83 [6261.36-6728.71]       6399936         123     0.00      3209 ok
+clustered:small-single:moved             float   100000     1 b2tree              0.353     3.0     5.75 [5.55-5.97]           132         123     0.00     12975 ok
+clustered:small-single:moved             float   100000     1 b2tree-fat          0.332     3.0     5.41 [5.22-5.61]           177         123     0.00     14537 ok
+clustered:small-single:moved             float   100000     1 sweep             446.098     3.0 7276.59 [7020.77-7541.73]         34449         123     0.28      6675 ok
+clustered:small-single:moved             float   100000     1 grid                0.061     3.6     1.00 [1.00-1.00]           529         123     0.16      6318 ok
+clustered:small-single:moved             float   100000     1 index               0.219     3.0     3.58 [3.45-3.71]           433         123     0.00     28223 ok
+clustered:small-single:moved             float   100000     1 index-ordered        0.309     3.0     5.04 [4.86-5.23]           464         123     0.00     32319 ok
+split-line:small-single:moved            float     1000     1 brute               1.896     3.1  26.63 [25.77-27.52]         63936          69     0.00        30 ok
+split-line:small-single:moved            float     1000     1 b2tree              0.325     3.0     4.57 [4.42-4.72]            74          69     0.00       128 ok
+split-line:small-single:moved            float     1000     1 b2tree-fat          0.205     3.6     2.87 [2.77-2.97]            98          69     0.00       144 ok
+split-line:small-single:moved            float     1000     1 sweep               3.246     3.0  45.62 [44.16-47.14]          2441          69     0.17        63 ok
+split-line:small-single:moved            float     1000     1 grid                0.071     3.3     1.00 [1.00-1.00]           223          69     0.17       110 ok
+split-line:small-single:moved            float     1000     1 index               0.209     3.0     2.94 [2.85-3.04]           277          69     0.00       282 ok
+split-line:small-single:moved            float     1000     1 index-ordered        0.294     3.1     4.13 [3.99-4.26]           303          69     0.00       314 ok
+split-line:small-single:moved            float   100000     1 brute             137.418     3.0 1490.96 [1439.83-1543.90]       6399936         129     0.00      3209 ok
+split-line:small-single:moved            float   100000     1 b2tree              0.527     3.1     5.71 [5.52-5.91]           140         129     0.00     12975 ok
+split-line:small-single:moved            float   100000     1 b2tree-fat          0.491     3.0     5.33 [5.15-5.52]           198         129     0.00     14537 ok
+split-line:small-single:moved            float   100000     1 sweep             506.363     3.0 5493.96 [5305.87-5688.72]         15753         129     0.28      6675 ok
+split-line:small-single:moved            float   100000     1 grid                0.092     3.5     1.00 [1.00-1.00]           609         129     0.05     13922 ok
+split-line:small-single:moved            float   100000     1 index               0.315     3.1     3.42 [3.30-3.54]           447         129     0.00     28223 ok
+split-line:small-single:moved            float   100000     1 index-ordered        0.435     3.0     4.72 [4.55-4.89]           539         129     0.00     32319 ok
+mixed-size:small-single:moved            float     1000     1 brute               1.650     3.0  22.87 [22.12-23.65]         63936         163     0.00        30 ok
+mixed-size:small-single:moved            float     1000     1 b2tree              0.332     3.0     4.60 [4.45-4.76]           168         163     0.00       128 ok
+mixed-size:small-single:moved            float     1000     1 b2tree-fat          0.249     3.4     3.45 [3.32-3.58]           189         163     0.00       144 ok
+mixed-size:small-single:moved            float     1000     1 sweep               4.610     3.1  63.91 [61.74-66.15]         35939         163     0.17        63 ok
+mixed-size:small-single:moved            float     1000     1 grid                0.072     3.4     1.00 [1.00-1.00]           552         163     0.05        60 ok
+mixed-size:small-single:moved            float     1000     1 index               0.228     3.1     3.16 [3.05-3.27]           831         163     0.00       282 ok
+mixed-size:small-single:moved            float     1000     1 index-ordered        0.336     3.1     4.66 [4.49-4.82]           897         163     0.00       314 ok
+mixed-size:small-single:moved            float   100000     1 brute             188.418     3.0 1226.61 [1188.88-1265.53]       6399936        1097     0.00      3209 ok
+mixed-size:small-single:moved            float   100000     1 b2tree              0.786     3.0     5.12 [4.96-5.28]          1131        1097     0.00     12975 ok
+mixed-size:small-single:moved            float   100000     1 b2tree-fat          0.738     3.0     4.81 [4.66-4.96]          1167        1097     0.00     14537 ok
+mixed-size:small-single:moved            float   100000     1 sweep             362.620     3.0 2360.67 [2288.54-2435.07]        608518        1097     0.28      6675 ok
+mixed-size:small-single:moved            float   100000     1 grid                0.154     3.1     1.00 [1.00-1.00]          1709        1097     0.00      7749 ok
+mixed-size:small-single:moved            float   100000     1 index               0.875     3.1     5.70 [5.52-5.88]          4995        1097     0.00     28223 ok
+mixed-size:small-single:moved            float   100000     1 index-ordered        1.376     3.0     8.96 [8.68-9.25]          5098        1097     0.00     32319 ok

@@ -4,6 +4,8 @@
 
 `ce92ef5` first passed the same validation. Its ordered `double` path then turned out to [raise floating-point exceptions](../../bench/results/double-ordered-fp-flags-2026-11-28/README.md) on valid input, so acceptance moved to the fix, `db0c820`. On the same run, `int32` was accepted by owner decision on one open persistent row; see the [08 result](08-final-acceptance-result.md#recheck-on-db0c820).
 
+**Recheck (2026-11-29) on `0ccf9e7` (runtime `878ac5b`):** all four types pass every hard gate, with no exception, in the [first validation under the huge-page policy](../../bench/results/release-0ccf9e7-2026-11-29/README.md).
+
 History:
 - First closed as is on `d52dbe1` (owner, 2026-11-22), then reopened the same day.
 - Closed as is again on `7cfbebe` (owner, 2026-11-23), with published gaps (below).

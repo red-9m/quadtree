@@ -1,0 +1,530 @@
+gate kind subject                                                                                      value [95% CI]    limit verdict
+G6   hard persistent float clustered n=1000 churn-1%/full allocations per step                                  0.000     <= 0 pass
+G6   hard persistent float clustered n=1000 churn-1%/moved allocations per step                                 0.000     <= 0 pass
+G6   hard persistent float clustered n=1000 churn-10%/full allocations per step                                 0.000     <= 0 pass
+G6   hard persistent float clustered n=1000 churn-10%/moved allocations per step                                0.000     <= 0 pass
+G6   hard persistent float clustered n=1000 noop-100%/full allocations per step                                 0.000     <= 0 pass
+G6   hard persistent float clustered n=1000 small-1%/full allocations per step                                  0.000     <= 0 pass
+G6   hard persistent float clustered n=1000 small-1%/moved allocations per step                                 0.000     <= 0 pass
+G6   hard persistent float clustered n=1000 small-10%/full allocations per step                                 0.000     <= 0 pass
+G6   hard persistent float clustered n=1000 small-10%/moved allocations per step                                0.000     <= 0 pass
+G6   hard persistent float clustered n=1000 small-100%/full allocations per step                                0.000     <= 0 pass
+G6   hard persistent float clustered n=1000 small-single/full allocations per step                              0.000     <= 0 pass
+G6   hard persistent float clustered n=1000 small-single/moved allocations per step                             0.000     <= 0 pass
+G6   hard persistent float clustered n=1000 static/full allocations per step                                    0.000     <= 0 pass
+G6   hard persistent float clustered n=1000 static/moved allocations per step                                   0.000     <= 0 pass
+G6   hard persistent float clustered n=1000 teleport-1%/full allocations per step                               0.000     <= 0 pass
+G6   hard persistent float clustered n=1000 teleport-1%/moved allocations per step                              0.000     <= 0 pass
+G6   hard persistent float clustered n=1000 teleport-10%/full allocations per step                              0.000     <= 0 pass
+G6   hard persistent float clustered n=1000 teleport-10%/moved allocations per step                             0.000     <= 0 pass
+G6   hard persistent float clustered n=10000 churn-1%/full allocations per step                                 0.000     <= 0 pass
+G6   hard persistent float clustered n=10000 churn-1%/moved allocations per step                                0.000     <= 0 pass
+G6   hard persistent float clustered n=10000 churn-10%/full allocations per step                                0.000     <= 0 pass
+G6   hard persistent float clustered n=10000 churn-10%/moved allocations per step                               0.000     <= 0 pass
+G6   hard persistent float clustered n=10000 noop-100%/full allocations per step                                0.000     <= 0 pass
+G6   hard persistent float clustered n=10000 small-1%/full allocations per step                                 0.000     <= 0 pass
+G6   hard persistent float clustered n=10000 small-1%/moved allocations per step                                0.000     <= 0 pass
+G6   hard persistent float clustered n=10000 small-10%/full allocations per step                                0.000     <= 0 pass
+G6   hard persistent float clustered n=10000 small-10%/moved allocations per step                               0.000     <= 0 pass
+G6   hard persistent float clustered n=10000 small-100%/full allocations per step                               0.000     <= 0 pass
+G6   hard persistent float clustered n=10000 small-single/full allocations per step                             0.000     <= 0 pass
+G6   hard persistent float clustered n=10000 small-single/moved allocations per step                            0.000     <= 0 pass
+G6   hard persistent float clustered n=10000 static/full allocations per step                                   0.000     <= 0 pass
+G6   hard persistent float clustered n=10000 static/moved allocations per step                                  0.000     <= 0 pass
+G6   hard persistent float clustered n=10000 teleport-1%/full allocations per step                              0.000     <= 0 pass
+G6   hard persistent float clustered n=10000 teleport-1%/moved allocations per step                             0.000     <= 0 pass
+G6   hard persistent float clustered n=10000 teleport-10%/full allocations per step                             0.000     <= 0 pass
+G6   hard persistent float clustered n=10000 teleport-10%/moved allocations per step                            0.000     <= 0 pass
+G6   hard persistent float clustered n=100000 churn-1%/full allocations per step                                0.000     <= 0 pass
+G6   hard persistent float clustered n=100000 churn-1%/moved allocations per step                               0.000     <= 0 pass
+G6   hard persistent float clustered n=100000 churn-10%/full allocations per step                               0.000     <= 0 pass
+G6   hard persistent float clustered n=100000 churn-10%/moved allocations per step                              0.000     <= 0 pass
+G6   hard persistent float clustered n=100000 noop-100%/full allocations per step                               0.000     <= 0 pass
+G6   hard persistent float clustered n=100000 small-1%/full allocations per step                                0.000     <= 0 pass
+G6   hard persistent float clustered n=100000 small-1%/moved allocations per step                               0.000     <= 0 pass
+G6   hard persistent float clustered n=100000 small-10%/full allocations per step                               0.000     <= 0 pass
+G6   hard persistent float clustered n=100000 small-10%/moved allocations per step                              0.000     <= 0 pass
+G6   hard persistent float clustered n=100000 small-100%/full allocations per step                              0.000     <= 0 pass
+G6   hard persistent float clustered n=100000 small-single/full allocations per step                            0.000     <= 0 pass
+G6   hard persistent float clustered n=100000 small-single/moved allocations per step                           0.000     <= 0 pass
+G6   hard persistent float clustered n=100000 static/full allocations per step                                  0.000     <= 0 pass
+G6   hard persistent float clustered n=100000 static/moved allocations per step                                 0.000     <= 0 pass
+G6   hard persistent float clustered n=100000 teleport-1%/full allocations per step                             0.000     <= 0 pass
+G6   hard persistent float clustered n=100000 teleport-1%/moved allocations per step                            0.000     <= 0 pass
+G6   hard persistent float clustered n=100000 teleport-10%/full allocations per step                            0.000     <= 0 pass
+G6   hard persistent float clustered n=100000 teleport-10%/moved allocations per step                           0.000     <= 0 pass
+G6   hard persistent float mixed-size n=1000 churn-1%/full allocations per step                                 0.000     <= 0 pass
+G6   hard persistent float mixed-size n=1000 churn-1%/moved allocations per step                                0.000     <= 0 pass
+G6   hard persistent float mixed-size n=1000 churn-10%/full allocations per step                                0.000     <= 0 pass
+G6   hard persistent float mixed-size n=1000 churn-10%/moved allocations per step                               0.000     <= 0 pass
+G6   hard persistent float mixed-size n=1000 noop-100%/full allocations per step                                0.000     <= 0 pass
+G6   hard persistent float mixed-size n=1000 small-1%/full allocations per step                                 0.000     <= 0 pass
+G6   hard persistent float mixed-size n=1000 small-1%/moved allocations per step                                0.000     <= 0 pass
+G6   hard persistent float mixed-size n=1000 small-10%/full allocations per step                                0.000     <= 0 pass
+G6   hard persistent float mixed-size n=1000 small-10%/moved allocations per step                               0.000     <= 0 pass
+G6   hard persistent float mixed-size n=1000 small-100%/full allocations per step                               0.000     <= 0 pass
+G6   hard persistent float mixed-size n=1000 small-single/full allocations per step                             0.000     <= 0 pass
+G6   hard persistent float mixed-size n=1000 small-single/moved allocations per step                            0.000     <= 0 pass
+G6   hard persistent float mixed-size n=1000 static/full allocations per step                                   0.000     <= 0 pass
+G6   hard persistent float mixed-size n=1000 static/moved allocations per step                                  0.000     <= 0 pass
+G6   hard persistent float mixed-size n=1000 teleport-1%/full allocations per step                              0.000     <= 0 pass
+G6   hard persistent float mixed-size n=1000 teleport-1%/moved allocations per step                             0.000     <= 0 pass
+G6   hard persistent float mixed-size n=1000 teleport-10%/full allocations per step                             0.000     <= 0 pass
+G6   hard persistent float mixed-size n=1000 teleport-10%/moved allocations per step                            0.000     <= 0 pass
+G6   hard persistent float mixed-size n=10000 churn-1%/full allocations per step                                0.000     <= 0 pass
+G6   hard persistent float mixed-size n=10000 churn-1%/moved allocations per step                               0.000     <= 0 pass
+G6   hard persistent float mixed-size n=10000 churn-10%/full allocations per step                               0.000     <= 0 pass
+G6   hard persistent float mixed-size n=10000 churn-10%/moved allocations per step                              0.000     <= 0 pass
+G6   hard persistent float mixed-size n=10000 noop-100%/full allocations per step                               0.000     <= 0 pass
+G6   hard persistent float mixed-size n=10000 small-1%/full allocations per step                                0.000     <= 0 pass
+G6   hard persistent float mixed-size n=10000 small-1%/moved allocations per step                               0.000     <= 0 pass
+G6   hard persistent float mixed-size n=10000 small-10%/full allocations per step                               0.000     <= 0 pass
+G6   hard persistent float mixed-size n=10000 small-10%/moved allocations per step                              0.000     <= 0 pass
+G6   hard persistent float mixed-size n=10000 small-100%/full allocations per step                              0.000     <= 0 pass
+G6   hard persistent float mixed-size n=10000 small-single/full allocations per step                            0.000     <= 0 pass
+G6   hard persistent float mixed-size n=10000 small-single/moved allocations per step                           0.000     <= 0 pass
+G6   hard persistent float mixed-size n=10000 static/full allocations per step                                  0.000     <= 0 pass
+G6   hard persistent float mixed-size n=10000 static/moved allocations per step                                 0.000     <= 0 pass
+G6   hard persistent float mixed-size n=10000 teleport-1%/full allocations per step                             0.000     <= 0 pass
+G6   hard persistent float mixed-size n=10000 teleport-1%/moved allocations per step                            0.000     <= 0 pass
+G6   hard persistent float mixed-size n=10000 teleport-10%/full allocations per step                            0.000     <= 0 pass
+G6   hard persistent float mixed-size n=10000 teleport-10%/moved allocations per step                           0.000     <= 0 pass
+G6   hard persistent float mixed-size n=100000 churn-1%/full allocations per step                               0.000     <= 0 pass
+G6   hard persistent float mixed-size n=100000 churn-1%/moved allocations per step                              0.000     <= 0 pass
+G6   hard persistent float mixed-size n=100000 churn-10%/full allocations per step                              0.000     <= 0 pass
+G6   hard persistent float mixed-size n=100000 churn-10%/moved allocations per step                             0.000     <= 0 pass
+G6   hard persistent float mixed-size n=100000 noop-100%/full allocations per step                              0.000     <= 0 pass
+G6   hard persistent float mixed-size n=100000 small-1%/full allocations per step                               0.000     <= 0 pass
+G6   hard persistent float mixed-size n=100000 small-1%/moved allocations per step                              0.000     <= 0 pass
+G6   hard persistent float mixed-size n=100000 small-10%/full allocations per step                              0.000     <= 0 pass
+G6   hard persistent float mixed-size n=100000 small-10%/moved allocations per step                             0.000     <= 0 pass
+G6   hard persistent float mixed-size n=100000 small-100%/full allocations per step                             0.000     <= 0 pass
+G6   hard persistent float mixed-size n=100000 small-single/full allocations per step                           0.000     <= 0 pass
+G6   hard persistent float mixed-size n=100000 small-single/moved allocations per step                          0.000     <= 0 pass
+G6   hard persistent float mixed-size n=100000 static/full allocations per step                                 0.000     <= 0 pass
+G6   hard persistent float mixed-size n=100000 static/moved allocations per step                                0.000     <= 0 pass
+G6   hard persistent float mixed-size n=100000 teleport-1%/full allocations per step                            0.000     <= 0 pass
+G6   hard persistent float mixed-size n=100000 teleport-1%/moved allocations per step                           0.000     <= 0 pass
+G6   hard persistent float mixed-size n=100000 teleport-10%/full allocations per step                           0.000     <= 0 pass
+G6   hard persistent float mixed-size n=100000 teleport-10%/moved allocations per step                          0.000     <= 0 pass
+G6   hard persistent float split-line n=1000 churn-1%/full allocations per step                                 0.000     <= 0 pass
+G6   hard persistent float split-line n=1000 churn-1%/moved allocations per step                                0.000     <= 0 pass
+G6   hard persistent float split-line n=1000 churn-10%/full allocations per step                                0.000     <= 0 pass
+G6   hard persistent float split-line n=1000 churn-10%/moved allocations per step                               0.000     <= 0 pass
+G6   hard persistent float split-line n=1000 noop-100%/full allocations per step                                0.000     <= 0 pass
+G6   hard persistent float split-line n=1000 small-1%/full allocations per step                                 0.000     <= 0 pass
+G6   hard persistent float split-line n=1000 small-1%/moved allocations per step                                0.000     <= 0 pass
+G6   hard persistent float split-line n=1000 small-10%/full allocations per step                                0.000     <= 0 pass
+G6   hard persistent float split-line n=1000 small-10%/moved allocations per step                               0.000     <= 0 pass
+G6   hard persistent float split-line n=1000 small-100%/full allocations per step                               0.000     <= 0 pass
+G6   hard persistent float split-line n=1000 small-single/full allocations per step                             0.000     <= 0 pass
+G6   hard persistent float split-line n=1000 small-single/moved allocations per step                            0.000     <= 0 pass
+G6   hard persistent float split-line n=1000 static/full allocations per step                                   0.000     <= 0 pass
+G6   hard persistent float split-line n=1000 static/moved allocations per step                                  0.000     <= 0 pass
+G6   hard persistent float split-line n=1000 teleport-1%/full allocations per step                              0.000     <= 0 pass
+G6   hard persistent float split-line n=1000 teleport-1%/moved allocations per step                             0.000     <= 0 pass
+G6   hard persistent float split-line n=1000 teleport-10%/full allocations per step                             0.000     <= 0 pass
+G6   hard persistent float split-line n=1000 teleport-10%/moved allocations per step                            0.000     <= 0 pass
+G6   hard persistent float split-line n=10000 churn-1%/full allocations per step                                0.000     <= 0 pass
+G6   hard persistent float split-line n=10000 churn-1%/moved allocations per step                               0.000     <= 0 pass
+G6   hard persistent float split-line n=10000 churn-10%/full allocations per step                               0.000     <= 0 pass
+G6   hard persistent float split-line n=10000 churn-10%/moved allocations per step                              0.000     <= 0 pass
+G6   hard persistent float split-line n=10000 noop-100%/full allocations per step                               0.000     <= 0 pass
+G6   hard persistent float split-line n=10000 small-1%/full allocations per step                                0.000     <= 0 pass
+G6   hard persistent float split-line n=10000 small-1%/moved allocations per step                               0.000     <= 0 pass
+G6   hard persistent float split-line n=10000 small-10%/full allocations per step                               0.000     <= 0 pass
+G6   hard persistent float split-line n=10000 small-10%/moved allocations per step                              0.000     <= 0 pass
+G6   hard persistent float split-line n=10000 small-100%/full allocations per step                              0.000     <= 0 pass
+G6   hard persistent float split-line n=10000 small-single/full allocations per step                            0.000     <= 0 pass
+G6   hard persistent float split-line n=10000 small-single/moved allocations per step                           0.000     <= 0 pass
+G6   hard persistent float split-line n=10000 static/full allocations per step                                  0.000     <= 0 pass
+G6   hard persistent float split-line n=10000 static/moved allocations per step                                 0.000     <= 0 pass
+G6   hard persistent float split-line n=10000 teleport-1%/full allocations per step                             0.000     <= 0 pass
+G6   hard persistent float split-line n=10000 teleport-1%/moved allocations per step                            0.000     <= 0 pass
+G6   hard persistent float split-line n=10000 teleport-10%/full allocations per step                            0.000     <= 0 pass
+G6   hard persistent float split-line n=10000 teleport-10%/moved allocations per step                           0.000     <= 0 pass
+G6   hard persistent float split-line n=100000 churn-1%/full allocations per step                               0.000     <= 0 pass
+G6   hard persistent float split-line n=100000 churn-1%/moved allocations per step                              0.000     <= 0 pass
+G6   hard persistent float split-line n=100000 churn-10%/full allocations per step                              0.000     <= 0 pass
+G6   hard persistent float split-line n=100000 churn-10%/moved allocations per step                             0.000     <= 0 pass
+G6   hard persistent float split-line n=100000 noop-100%/full allocations per step                              0.000     <= 0 pass
+G6   hard persistent float split-line n=100000 small-1%/full allocations per step                               0.000     <= 0 pass
+G6   hard persistent float split-line n=100000 small-1%/moved allocations per step                              0.000     <= 0 pass
+G6   hard persistent float split-line n=100000 small-10%/full allocations per step                              0.000     <= 0 pass
+G6   hard persistent float split-line n=100000 small-10%/moved allocations per step                             0.000     <= 0 pass
+G6   hard persistent float split-line n=100000 small-100%/full allocations per step                             0.000     <= 0 pass
+G6   hard persistent float split-line n=100000 small-single/full allocations per step                           0.000     <= 0 pass
+G6   hard persistent float split-line n=100000 small-single/moved allocations per step                          0.000     <= 0 pass
+G6   hard persistent float split-line n=100000 static/full allocations per step                                 0.000     <= 0 pass
+G6   hard persistent float split-line n=100000 static/moved allocations per step                                0.000     <= 0 pass
+G6   hard persistent float split-line n=100000 teleport-1%/full allocations per step                            0.000     <= 0 pass
+G6   hard persistent float split-line n=100000 teleport-1%/moved allocations per step                           0.000     <= 0 pass
+G6   hard persistent float split-line n=100000 teleport-10%/full allocations per step                           0.000     <= 0 pass
+G6   hard persistent float split-line n=100000 teleport-10%/moved allocations per step                          0.000     <= 0 pass
+G6   hard persistent float uniform n=1000 churn-1%/full allocations per step                                    0.000     <= 0 pass
+G6   hard persistent float uniform n=1000 churn-1%/moved allocations per step                                   0.000     <= 0 pass
+G6   hard persistent float uniform n=1000 churn-10%/full allocations per step                                   0.000     <= 0 pass
+G6   hard persistent float uniform n=1000 churn-10%/moved allocations per step                                  0.000     <= 0 pass
+G6   hard persistent float uniform n=1000 noop-100%/full allocations per step                                   0.000     <= 0 pass
+G6   hard persistent float uniform n=1000 small-1%/full allocations per step                                    0.000     <= 0 pass
+G6   hard persistent float uniform n=1000 small-1%/moved allocations per step                                   0.000     <= 0 pass
+G6   hard persistent float uniform n=1000 small-10%/full allocations per step                                   0.000     <= 0 pass
+G6   hard persistent float uniform n=1000 small-10%/moved allocations per step                                  0.000     <= 0 pass
+G6   hard persistent float uniform n=1000 small-100%/full allocations per step                                  0.000     <= 0 pass
+G6   hard persistent float uniform n=1000 small-single/full allocations per step                                0.000     <= 0 pass
+G6   hard persistent float uniform n=1000 small-single/moved allocations per step                               0.000     <= 0 pass
+G6   hard persistent float uniform n=1000 static/full allocations per step                                      0.000     <= 0 pass
+G6   hard persistent float uniform n=1000 static/moved allocations per step                                     0.000     <= 0 pass
+G6   hard persistent float uniform n=1000 teleport-1%/full allocations per step                                 0.000     <= 0 pass
+G6   hard persistent float uniform n=1000 teleport-1%/moved allocations per step                                0.000     <= 0 pass
+G6   hard persistent float uniform n=1000 teleport-10%/full allocations per step                                0.000     <= 0 pass
+G6   hard persistent float uniform n=1000 teleport-10%/moved allocations per step                               0.000     <= 0 pass
+G6   hard persistent float uniform n=10000 churn-1%/full allocations per step                                   0.000     <= 0 pass
+G6   hard persistent float uniform n=10000 churn-1%/moved allocations per step                                  0.000     <= 0 pass
+G6   hard persistent float uniform n=10000 churn-10%/full allocations per step                                  0.000     <= 0 pass
+G6   hard persistent float uniform n=10000 churn-10%/moved allocations per step                                 0.000     <= 0 pass
+G6   hard persistent float uniform n=10000 noop-100%/full allocations per step                                  0.000     <= 0 pass
+G6   hard persistent float uniform n=10000 small-1%/full allocations per step                                   0.000     <= 0 pass
+G6   hard persistent float uniform n=10000 small-1%/moved allocations per step                                  0.000     <= 0 pass
+G6   hard persistent float uniform n=10000 small-10%/full allocations per step                                  0.000     <= 0 pass
+G6   hard persistent float uniform n=10000 small-10%/moved allocations per step                                 0.000     <= 0 pass
+G6   hard persistent float uniform n=10000 small-100%/full allocations per step                                 0.000     <= 0 pass
+G6   hard persistent float uniform n=10000 small-single/full allocations per step                               0.000     <= 0 pass
+G6   hard persistent float uniform n=10000 small-single/moved allocations per step                              0.000     <= 0 pass
+G6   hard persistent float uniform n=10000 static/full allocations per step                                     0.000     <= 0 pass
+G6   hard persistent float uniform n=10000 static/moved allocations per step                                    0.000     <= 0 pass
+G6   hard persistent float uniform n=10000 teleport-1%/full allocations per step                                0.000     <= 0 pass
+G6   hard persistent float uniform n=10000 teleport-1%/moved allocations per step                               0.000     <= 0 pass
+G6   hard persistent float uniform n=10000 teleport-10%/full allocations per step                               0.000     <= 0 pass
+G6   hard persistent float uniform n=10000 teleport-10%/moved allocations per step                              0.000     <= 0 pass
+G6   hard persistent float uniform n=100000 churn-1%/full allocations per step                                  0.000     <= 0 pass
+G6   hard persistent float uniform n=100000 churn-1%/moved allocations per step                                 0.000     <= 0 pass
+G6   hard persistent float uniform n=100000 churn-10%/full allocations per step                                 0.000     <= 0 pass
+G6   hard persistent float uniform n=100000 churn-10%/moved allocations per step                                0.000     <= 0 pass
+G6   hard persistent float uniform n=100000 noop-100%/full allocations per step                                 0.000     <= 0 pass
+G6   hard persistent float uniform n=100000 small-1%/full allocations per step                                  0.000     <= 0 pass
+G6   hard persistent float uniform n=100000 small-1%/moved allocations per step                                 0.000     <= 0 pass
+G6   hard persistent float uniform n=100000 small-10%/full allocations per step                                 0.000     <= 0 pass
+G6   hard persistent float uniform n=100000 small-10%/moved allocations per step                                0.000     <= 0 pass
+G6   hard persistent float uniform n=100000 small-100%/full allocations per step                                0.000     <= 0 pass
+G6   hard persistent float uniform n=100000 small-single/full allocations per step                              0.000     <= 0 pass
+G6   hard persistent float uniform n=100000 small-single/moved allocations per step                             0.000     <= 0 pass
+G6   hard persistent float uniform n=100000 static/full allocations per step                                    0.000     <= 0 pass
+G6   hard persistent float uniform n=100000 static/moved allocations per step                                   0.000     <= 0 pass
+G6   hard persistent float uniform n=100000 teleport-1%/full allocations per step                               0.000     <= 0 pass
+G6   hard persistent float uniform n=100000 teleport-1%/moved allocations per step                              0.000     <= 0 pass
+G6   hard persistent float uniform n=100000 teleport-10%/full allocations per step                              0.000     <= 0 pass
+G6   hard persistent float uniform n=100000 teleport-10%/moved allocations per step                             0.000     <= 0 pass
+G7   hard persistent float clustered n=1000 churn-1%/full vs dynamic tree (b2tree)                0.412 [0.393-0.432]     <= 2 pass
+G7   soft persistent float clustered n=1000 churn-1%/full vs grid (grid)                          1.516 [1.447-1.587]     <= 4 pass
+G7   hard persistent float clustered n=1000 churn-10%/full vs dynamic tree (b2tree)               0.476 [0.455-0.497]     <= 2 pass
+G7   soft persistent float clustered n=1000 churn-10%/full vs grid (grid)                         2.038 [1.952-2.128]     <= 4 pass
+G7   hard persistent float clustered n=1000 noop-100%/full vs dynamic tree (b2tree-fat)           0.324 [0.308-0.341]     <= 2 pass
+G7   soft persistent float clustered n=1000 noop-100%/full vs grid (grid)                         2.623 [2.499-2.752]     <= 4 pass
+G7   hard persistent float clustered n=1000 small-1%/full vs dynamic tree (b2tree)                0.392 [0.374-0.411]     <= 2 pass
+G7   soft persistent float clustered n=1000 small-1%/full vs grid (grid)                          2.358 [2.246-2.475]     <= 4 pass
+G7   hard persistent float clustered n=1000 small-10%/full vs dynamic tree (b2tree)               0.424 [0.406-0.444]     <= 2 pass
+G7   soft persistent float clustered n=1000 small-10%/full vs grid (grid)                         1.586 [1.513-1.663]     <= 4 pass
+G7   hard persistent float clustered n=1000 small-100%/full vs dynamic tree (b2tree-fat)          0.458 [0.438-0.479]     <= 2 pass
+G7   soft persistent float clustered n=1000 small-100%/full vs grid (grid)                        2.562 [2.450-2.680]     <= 4 pass
+G7   hard persistent float clustered n=1000 small-single/full vs dynamic tree (b2tree)            0.379 [0.362-0.397]     <= 2 pass
+G7   soft persistent float clustered n=1000 small-single/full vs grid (grid)                      2.678 [2.562-2.799]     <= 4 pass
+G7   hard persistent float clustered n=1000 static/full vs dynamic tree (b2tree)                  0.386 [0.366-0.406]     <= 2 pass
+G7   soft persistent float clustered n=1000 static/full vs grid (grid)                            2.761 [2.627-2.901]     <= 4 pass
+G7   hard persistent float clustered n=1000 teleport-1%/full vs dynamic tree (b2tree)             0.400 [0.381-0.421]     <= 2 pass
+G7   soft persistent float clustered n=1000 teleport-1%/full vs grid (grid)                       2.454 [2.338-2.577]     <= 4 pass
+G7   hard persistent float clustered n=1000 teleport-10%/full vs dynamic tree (b2tree)            0.489 [0.467-0.512]     <= 2 pass
+G7   soft persistent float clustered n=1000 teleport-10%/full vs grid (grid)                      1.808 [1.728-1.890]     <= 4 pass
+G7   hard persistent float clustered n=10000 churn-1%/full vs dynamic tree (b2tree)               0.398 [0.381-0.416]     <= 2 pass
+G7   soft persistent float clustered n=10000 churn-1%/full vs grid (grid)                         1.453 [1.383-1.526]     <= 4 pass
+G7   hard persistent float clustered n=10000 churn-10%/full vs dynamic tree (b2tree)              0.413 [0.395-0.431]     <= 2 pass
+G7   soft persistent float clustered n=10000 churn-10%/full vs grid (grid)                        2.242 [2.147-2.342]     <= 4 pass
+G7   hard persistent float clustered n=10000 noop-100%/full vs dynamic tree (b2tree-fat)          0.379 [0.363-0.396]     <= 2 pass
+G7   soft persistent float clustered n=10000 noop-100%/full vs grid (grid)                        1.326 [1.271-1.384]     <= 4 pass
+G7   hard persistent float clustered n=10000 small-1%/full vs dynamic tree (b2tree)               0.439 [0.420-0.458]     <= 2 pass
+G7   soft persistent float clustered n=10000 small-1%/full vs grid (grid)                         1.314 [1.259-1.371]     <= 4 pass
+G7   hard persistent float clustered n=10000 small-10%/full vs dynamic tree (b2tree)              0.427 [0.408-0.445]     <= 2 pass
+G7   soft persistent float clustered n=10000 small-10%/full vs grid (grid)                        1.462 [1.400-1.527]     <= 4 pass
+G7   hard persistent float clustered n=10000 small-100%/full vs dynamic tree (b2tree-fat)         0.435 [0.417-0.455]     <= 2 pass
+G7   soft persistent float clustered n=10000 small-100%/full vs grid (grid-rebuild)               3.216 [3.078-3.360]     <= 4 pass
+G7   hard persistent float clustered n=10000 small-single/full vs dynamic tree (b2tree)           0.440 [0.422-0.460]     <= 2 pass
+G7   soft persistent float clustered n=10000 small-single/full vs grid (grid)                     1.302 [1.248-1.359]     <= 4 pass
+G7   hard persistent float clustered n=10000 static/full vs dynamic tree (b2tree)                 0.442 [0.423-0.461]     <= 2 pass
+G7   soft persistent float clustered n=10000 static/full vs grid (grid)                           1.301 [1.246-1.357]     <= 4 pass
+G7   hard persistent float clustered n=10000 teleport-1%/full vs dynamic tree (b2tree)            0.441 [0.423-0.460]     <= 2 pass
+G7   soft persistent float clustered n=10000 teleport-1%/full vs grid (grid)                      1.328 [1.273-1.386]     <= 4 pass
+G7   hard persistent float clustered n=10000 teleport-10%/full vs dynamic tree (b2tree)           0.454 [0.433-0.475]     <= 2 pass
+G7   soft persistent float clustered n=10000 teleport-10%/full vs grid (grid)                     1.536 [1.468-1.607]     <= 4 pass
+G7   hard persistent float clustered n=100000 churn-1%/full vs dynamic tree (b2tree)              0.257 [0.246-0.268]     <= 2 pass
+G7   soft persistent float clustered n=100000 churn-1%/full vs grid (grid)                        1.341 [1.255-1.432]     <= 4 pass
+G7   hard persistent float clustered n=100000 churn-10%/full vs dynamic tree (b2tree)             0.312 [0.299-0.326]     <= 2 pass
+G7   soft persistent float clustered n=100000 churn-10%/full vs grid (grid)                       2.147 [2.057-2.242]     <= 4 pass
+G7   hard persistent float clustered n=100000 noop-100%/full vs dynamic tree (b2tree-fat)         0.291 [0.278-0.304]     <= 2 pass
+G7   soft persistent float clustered n=100000 noop-100%/full vs grid (grid)                       1.351 [1.293-1.411]     <= 4 pass
+G7   hard persistent float clustered n=100000 small-1%/full vs dynamic tree (b2tree)              0.314 [0.292-0.337]     <= 2 pass
+G7   soft persistent float clustered n=100000 small-1%/full vs grid (grid)                        1.210 [1.125-1.301]     <= 4 pass
+G7   hard persistent float clustered n=100000 small-10%/full vs dynamic tree (b2tree)             0.309 [0.296-0.323]     <= 2 pass
+G7   soft persistent float clustered n=100000 small-10%/full vs grid (grid)                       1.421 [1.362-1.484]     <= 4 pass
+G7   hard persistent float clustered n=100000 small-100%/full vs dynamic tree (b2tree-fat)        0.536 [0.511-0.563]     <= 2 pass
+G7   soft persistent float clustered n=100000 small-100%/full vs grid (grid-rebuild)              4.778 [4.548-5.018]     <= 4 FAIL
+G7   hard persistent float clustered n=100000 small-single/full vs dynamic tree (b2tree)          0.308 [0.295-0.321]     <= 2 pass
+G7   soft persistent float clustered n=100000 small-single/full vs grid (grid)                    1.163 [1.114-1.213]     <= 4 pass
+G7   hard persistent float clustered n=100000 static/full vs dynamic tree (b2tree)                0.307 [0.295-0.321]     <= 2 pass
+G7   soft persistent float clustered n=100000 static/full vs grid (grid)                          1.161 [1.113-1.212]     <= 4 pass
+G7   hard persistent float clustered n=100000 teleport-1%/full vs dynamic tree (b2tree)           0.318 [0.296-0.342]     <= 2 pass
+G7   soft persistent float clustered n=100000 teleport-1%/full vs grid (grid)                     1.224 [1.133-1.322]     <= 4 pass
+G7   hard persistent float clustered n=100000 teleport-10%/full vs dynamic tree (b2tree)          0.331 [0.317-0.346]     <= 2 pass
+G7   soft persistent float clustered n=100000 teleport-10%/full vs grid (grid)                    1.474 [1.412-1.539]     <= 4 pass
+G7   hard persistent float mixed-size n=1000 churn-1%/full vs dynamic tree (b2tree)               0.385 [0.368-0.403]     <= 2 pass
+G7   soft persistent float mixed-size n=1000 churn-1%/full vs grid (grid)                         1.331 [1.272-1.392]     <= 4 pass
+G7   hard persistent float mixed-size n=1000 churn-10%/full vs dynamic tree (b2tree)              0.408 [0.389-0.428]     <= 2 pass
+G7   soft persistent float mixed-size n=1000 churn-10%/full vs grid (grid)                        1.450 [1.381-1.521]     <= 4 pass
+G7   hard persistent float mixed-size n=1000 noop-100%/full vs dynamic tree (b2tree-fat)          0.351 [0.336-0.367]     <= 2 pass
+G7   soft persistent float mixed-size n=1000 noop-100%/full vs grid (grid)                        2.896 [2.772-3.026]     <= 4 pass
+G7   hard persistent float mixed-size n=1000 small-1%/full vs dynamic tree (b2tree)               0.384 [0.368-0.402]     <= 2 pass
+G7   soft persistent float mixed-size n=1000 small-1%/full vs grid (grid)                         2.586 [2.459-2.719]     <= 4 pass
+G7   hard persistent float mixed-size n=1000 small-10%/full vs dynamic tree (b2tree)              0.390 [0.373-0.409]     <= 2 pass
+G7   soft persistent float mixed-size n=1000 small-10%/full vs grid (grid)                        1.643 [1.567-1.721]     <= 4 pass
+G7   hard persistent float mixed-size n=1000 small-100%/full vs dynamic tree (b2tree-fat)         0.406 [0.389-0.424]     <= 2 pass
+G7   soft persistent float mixed-size n=1000 small-100%/full vs grid (grid)                       1.992 [1.906-2.081]     <= 4 pass
+G7   hard persistent float mixed-size n=1000 small-single/full vs dynamic tree (b2tree)           0.375 [0.357-0.392]     <= 2 pass
+G7   soft persistent float mixed-size n=1000 small-single/full vs grid (grid)                     3.157 [3.021-3.298]     <= 4 pass
+G7   hard persistent float mixed-size n=1000 static/full vs dynamic tree (b2tree)                 0.373 [0.357-0.390]     <= 2 pass
+G7   soft persistent float mixed-size n=1000 static/full vs grid (grid)                           3.144 [3.005-3.290]     <= 4 pass
+G7   hard persistent float mixed-size n=1000 teleport-1%/full vs dynamic tree (b2tree)            0.399 [0.379-0.420]     <= 2 pass
+G7   soft persistent float mixed-size n=1000 teleport-1%/full vs grid (grid)                      2.651 [2.536-2.770]     <= 4 pass
+G7   hard persistent float mixed-size n=1000 teleport-10%/full vs dynamic tree (b2tree)           0.426 [0.407-0.445]     <= 2 pass
+G7   soft persistent float mixed-size n=1000 teleport-10%/full vs grid (grid)                     1.430 [1.369-1.493]     <= 4 pass
+G7   hard persistent float mixed-size n=10000 churn-1%/full vs dynamic tree (b2tree)              0.316 [0.303-0.330]     <= 2 pass
+G7   soft persistent float mixed-size n=10000 churn-1%/full vs grid (grid)                        1.356 [1.299-1.416]     <= 4 pass
+G7   hard persistent float mixed-size n=10000 churn-10%/full vs dynamic tree (b2tree)             0.334 [0.320-0.349]     <= 2 pass
+G7   soft persistent float mixed-size n=10000 churn-10%/full vs grid (grid)                       1.539 [1.473-1.607]     <= 4 pass
+G7   hard persistent float mixed-size n=10000 noop-100%/full vs dynamic tree (b2tree-fat)         0.318 [0.305-0.332]     <= 2 pass
+G7   soft persistent float mixed-size n=10000 noop-100%/full vs grid (grid)                       1.349 [1.292-1.408]     <= 4 pass
+G7   hard persistent float mixed-size n=10000 small-1%/full vs dynamic tree (b2tree)              0.324 [0.311-0.338]     <= 2 pass
+G7   soft persistent float mixed-size n=10000 small-1%/full vs grid (grid)                        1.336 [1.280-1.394]     <= 4 pass
+G7   hard persistent float mixed-size n=10000 small-10%/full vs dynamic tree (b2tree)             0.323 [0.309-0.337]     <= 2 pass
+G7   soft persistent float mixed-size n=10000 small-10%/full vs grid (grid)                       1.454 [1.393-1.517]     <= 4 pass
+G7   hard persistent float mixed-size n=10000 small-100%/full vs dynamic tree (b2tree-fat)        0.391 [0.374-0.409]     <= 2 pass
+G7   soft persistent float mixed-size n=10000 small-100%/full vs grid (grid)                      2.259 [2.165-2.358]     <= 4 pass
+G7   hard persistent float mixed-size n=10000 small-single/full vs dynamic tree (b2tree)          0.326 [0.313-0.341]     <= 2 pass
+G7   soft persistent float mixed-size n=10000 small-single/full vs grid (grid)                    1.332 [1.276-1.390]     <= 4 pass
+G7   hard persistent float mixed-size n=10000 static/full vs dynamic tree (b2tree)                0.328 [0.314-0.342]     <= 2 pass
+G7   soft persistent float mixed-size n=10000 static/full vs grid (grid)                          1.336 [1.280-1.394]     <= 4 pass
+G7   hard persistent float mixed-size n=10000 teleport-1%/full vs dynamic tree (b2tree)           0.333 [0.319-0.347]     <= 2 pass
+G7   soft persistent float mixed-size n=10000 teleport-1%/full vs grid (grid)                     1.360 [1.303-1.419]     <= 4 pass
+G7   hard persistent float mixed-size n=10000 teleport-10%/full vs dynamic tree (b2tree)          0.349 [0.333-0.366]     <= 2 pass
+G7   soft persistent float mixed-size n=10000 teleport-10%/full vs grid (grid)                    1.499 [1.434-1.567]     <= 4 pass
+G7   hard persistent float mixed-size n=100000 churn-1%/full vs dynamic tree (b2tree)             0.310 [0.297-0.323]     <= 2 pass
+G7   soft persistent float mixed-size n=100000 churn-1%/full vs grid (grid)                       1.523 [1.460-1.590]     <= 4 pass
+G7   hard persistent float mixed-size n=100000 churn-10%/full vs dynamic tree (b2tree)            0.318 [0.304-0.331]     <= 2 pass
+G7   soft persistent float mixed-size n=100000 churn-10%/full vs grid (grid)                      1.618 [1.549-1.689]     <= 4 pass
+G7   hard persistent float mixed-size n=100000 noop-100%/full vs dynamic tree (b2tree-fat)        0.304 [0.291-0.317]     <= 2 pass
+G7   soft persistent float mixed-size n=100000 noop-100%/full vs grid (grid)                      1.518 [1.455-1.585]     <= 4 pass
+G7   hard persistent float mixed-size n=100000 small-1%/full vs dynamic tree (b2tree)             0.304 [0.291-0.317]     <= 2 pass
+G7   soft persistent float mixed-size n=100000 small-1%/full vs grid (grid)                       1.490 [1.428-1.555]     <= 4 pass
+G7   hard persistent float mixed-size n=100000 small-10%/full vs dynamic tree (b2tree-fat)        0.305 [0.292-0.318]     <= 2 pass
+G7   soft persistent float mixed-size n=100000 small-10%/full vs grid (grid)                      1.572 [1.506-1.640]     <= 4 pass
+G7   hard persistent float mixed-size n=100000 small-100%/full vs dynamic tree (b2tree-fat)        0.401 [0.364-0.442]     <= 2 pass
+G7   soft persistent float mixed-size n=100000 small-100%/full vs grid (grid)                     2.064 [1.866-2.282]     <= 4 pass
+G7   hard persistent float mixed-size n=100000 small-single/full vs dynamic tree (b2tree)         0.302 [0.273-0.334]     <= 2 pass
+G7   soft persistent float mixed-size n=100000 small-single/full vs grid (grid)                   1.514 [1.406-1.630]     <= 4 pass
+G7   hard persistent float mixed-size n=100000 static/full vs dynamic tree (b2tree)               0.304 [0.291-0.317]     <= 2 pass
+G7   soft persistent float mixed-size n=100000 static/full vs grid (grid)                         1.483 [1.421-1.547]     <= 4 pass
+G7   hard persistent float mixed-size n=100000 teleport-1%/full vs dynamic tree (b2tree)          0.310 [0.297-0.324]     <= 2 pass
+G7   soft persistent float mixed-size n=100000 teleport-1%/full vs grid (grid)                    1.519 [1.455-1.585]     <= 4 pass
+G7   hard persistent float mixed-size n=100000 teleport-10%/full vs dynamic tree (b2tree)         0.326 [0.312-0.340]     <= 2 pass
+G7   soft persistent float mixed-size n=100000 teleport-10%/full vs grid (grid)                   1.618 [1.549-1.691]     <= 4 pass
+G7   hard persistent float split-line n=1000 churn-1%/full vs dynamic tree (b2tree)               0.487 [0.465-0.510]     <= 2 pass
+G7   soft persistent float split-line n=1000 churn-1%/full vs grid (grid)                         3.667 [3.508-3.834]     <= 4 pass
+G7   hard persistent float split-line n=1000 churn-10%/full vs dynamic tree (b2tree)              0.382 [0.365-0.399]     <= 2 pass
+G7   soft persistent float split-line n=1000 churn-10%/full vs grid (grid)                        2.180 [2.080-2.284]     <= 4 pass
+G7   hard persistent float split-line n=1000 noop-100%/full vs dynamic tree (b2tree-fat)          0.857 [0.784-0.937]     <= 2 pass
+G7   soft persistent float split-line n=1000 noop-100%/full vs grid (grid)                        3.613 [3.446-3.787]     <= 4 pass
+G7   hard persistent float split-line n=1000 small-1%/full vs dynamic tree (b2tree)               1.003 [0.955-1.054]     <= 2 pass
+G7   soft persistent float split-line n=1000 small-1%/full vs grid (grid)                         4.263 [4.083-4.451]     <= 4 FAIL
+G7   hard persistent float split-line n=1000 small-10%/full vs dynamic tree (b2tree)              0.491 [0.468-0.515]     <= 2 pass
+G7   soft persistent float split-line n=1000 small-10%/full vs grid (grid)                        3.328 [3.183-3.479]     <= 4 pass
+G7   hard persistent float split-line n=1000 small-100%/full vs dynamic tree (b2tree-fat)         0.480 [0.459-0.501]     <= 2 pass
+G7   soft persistent float split-line n=1000 small-100%/full vs grid (grid)                       3.027 [2.871-3.192]     <= 4 pass
+G7   hard persistent float split-line n=1000 small-single/full vs dynamic tree (b2tree)           1.193 [1.133-1.257]     <= 2 pass
+G7   soft persistent float split-line n=1000 small-single/full vs grid (grid)                     4.459 [4.262-4.665]     <= 4 FAIL
+G7   hard persistent float split-line n=1000 static/full vs dynamic tree (b2tree)                 0.950 [0.812-1.111]     <= 2 pass
+G7   soft persistent float split-line n=1000 static/full vs grid (grid)                           4.384 [4.188-4.589]     <= 4 FAIL
+G7   hard persistent float split-line n=1000 teleport-1%/full vs dynamic tree (b2tree)            0.469 [0.446-0.493]     <= 2 pass
+G7   soft persistent float split-line n=1000 teleport-1%/full vs grid (grid)                      4.125 [3.935-4.325]     <= 4 inconclusive
+G7   hard persistent float split-line n=1000 teleport-10%/full vs dynamic tree (b2tree)           0.522 [0.499-0.546]     <= 2 pass
+G7   soft persistent float split-line n=1000 teleport-10%/full vs grid (grid)                     3.405 [3.243-3.575]     <= 4 pass
+G7   hard persistent float split-line n=10000 churn-1%/full vs dynamic tree (b2tree)              0.355 [0.339-0.371]     <= 2 pass
+G7   soft persistent float split-line n=10000 churn-1%/full vs grid (grid)                        2.237 [2.139-2.340]     <= 4 pass
+G7   hard persistent float split-line n=10000 churn-10%/full vs dynamic tree (b2tree)             0.323 [0.309-0.337]     <= 2 pass
+G7   soft persistent float split-line n=10000 churn-10%/full vs grid (grid)                       2.356 [2.255-2.462]     <= 4 pass
+G7   hard persistent float split-line n=10000 noop-100%/full vs dynamic tree (b2tree-fat)         0.443 [0.424-0.462]     <= 2 pass
+G7   soft persistent float split-line n=10000 noop-100%/full vs grid (grid)                       2.120 [2.030-2.214]     <= 4 pass
+G7   hard persistent float split-line n=10000 small-1%/full vs dynamic tree (b2tree)              0.445 [0.426-0.465]     <= 2 pass
+G7   soft persistent float split-line n=10000 small-1%/full vs grid (grid)                        2.170 [2.078-2.265]     <= 4 pass
+G7   hard persistent float split-line n=10000 small-10%/full vs dynamic tree (b2tree-fat)         0.424 [0.406-0.443]     <= 2 pass
+G7   soft persistent float split-line n=10000 small-10%/full vs grid (grid)                       2.373 [2.270-2.480]     <= 4 pass
+G7   hard persistent float split-line n=10000 small-100%/full vs dynamic tree (b2tree-fat)        0.480 [0.458-0.504]     <= 2 pass
+G7   soft persistent float split-line n=10000 small-100%/full vs grid (grid)                      3.945 [3.759-4.141]     <= 4 inconclusive
+G7   hard persistent float split-line n=10000 small-single/full vs dynamic tree (b2tree)          0.446 [0.427-0.466]     <= 2 pass
+G7   soft persistent float split-line n=10000 small-single/full vs grid (grid)                    2.110 [2.020-2.204]     <= 4 pass
+G7   hard persistent float split-line n=10000 static/full vs dynamic tree (b2tree)                0.447 [0.427-0.468]     <= 2 pass
+G7   soft persistent float split-line n=10000 static/full vs grid (grid)                          2.125 [2.034-2.219]     <= 4 pass
+G7   hard persistent float split-line n=10000 teleport-1%/full vs dynamic tree (b2tree)           0.440 [0.420-0.460]     <= 2 pass
+G7   soft persistent float split-line n=10000 teleport-1%/full vs grid (grid)                     2.164 [2.070-2.261]     <= 4 pass
+G7   hard persistent float split-line n=10000 teleport-10%/full vs dynamic tree (b2tree)          0.454 [0.434-0.474]     <= 2 pass
+G7   soft persistent float split-line n=10000 teleport-10%/full vs grid (grid)                    2.402 [2.301-2.508]     <= 4 pass
+G7   hard persistent float split-line n=100000 churn-1%/full vs dynamic tree (b2tree)             0.259 [0.248-0.270]     <= 2 pass
+G7   soft persistent float split-line n=100000 churn-1%/full vs grid (grid)                       1.828 [1.750-1.911]     <= 4 pass
+G7   hard persistent float split-line n=100000 churn-10%/full vs dynamic tree (b2tree)            0.271 [0.241-0.304]     <= 2 pass
+G7   soft persistent float split-line n=100000 churn-10%/full vs grid (grid-rebuild)              2.016 [1.896-2.144]     <= 4 pass
+G7   hard persistent float split-line n=100000 noop-100%/full vs dynamic tree (b2tree-fat)        0.384 [0.367-0.402]     <= 2 pass
+G7   soft persistent float split-line n=100000 noop-100%/full vs grid (grid)                      2.071 [1.979-2.168]     <= 4 pass
+G7   hard persistent float split-line n=100000 small-1%/full vs dynamic tree (b2tree)             0.306 [0.293-0.320]     <= 2 pass
+G7   soft persistent float split-line n=100000 small-1%/full vs grid (grid)                       1.753 [1.590-1.932]     <= 4 pass
+G7   hard persistent float split-line n=100000 small-10%/full vs dynamic tree (b2tree-fat)        0.316 [0.303-0.330]     <= 2 pass
+G7   soft persistent float split-line n=100000 small-10%/full vs grid (grid)                      2.055 [1.968-2.146]     <= 4 pass
+G7   hard persistent float split-line n=100000 small-100%/full vs dynamic tree (b2tree-fat)        0.500 [0.478-0.523]     <= 2 pass
+G7   soft persistent float split-line n=100000 small-100%/full vs grid (grid-rebuild)             4.795 [4.586-5.013]     <= 4 FAIL
+G7   hard persistent float split-line n=100000 small-single/full vs dynamic tree (b2tree)         0.305 [0.292-0.319]     <= 2 pass
+G7   soft persistent float split-line n=100000 small-single/full vs grid (grid)                   1.786 [1.709-1.866]     <= 4 pass
+G7   hard persistent float split-line n=100000 static/full vs dynamic tree (b2tree)               0.307 [0.294-0.320]     <= 2 pass
+G7   soft persistent float split-line n=100000 static/full vs grid (grid)                         1.787 [1.712-1.865]     <= 4 pass
+G7   hard persistent float split-line n=100000 teleport-1%/full vs dynamic tree (b2tree)          0.302 [0.289-0.315]     <= 2 pass
+G7   soft persistent float split-line n=100000 teleport-1%/full vs grid (grid)                    1.779 [1.705-1.857]     <= 4 pass
+G7   hard persistent float split-line n=100000 teleport-10%/full vs dynamic tree (b2tree)         0.334 [0.319-0.348]     <= 2 pass
+G7   soft persistent float split-line n=100000 teleport-10%/full vs grid (grid)                   1.812 [1.735-1.892]     <= 4 pass
+G7   hard persistent float uniform n=1000 churn-1%/full vs dynamic tree (b2tree)                  0.544 [0.519-0.570]     <= 2 pass
+G7   soft persistent float uniform n=1000 churn-1%/full vs grid (grid)                            3.318 [3.164-3.480]     <= 4 pass
+G7   hard persistent float uniform n=1000 churn-10%/full vs dynamic tree (b2tree)                 0.496 [0.474-0.518]     <= 2 pass
+G7   soft persistent float uniform n=1000 churn-10%/full vs grid (grid)                           2.093 [2.004-2.186]     <= 4 pass
+G7   hard persistent float uniform n=1000 noop-100%/full vs dynamic tree (b2tree-fat)             1.191 [1.137-1.248]     <= 2 pass
+G7   soft persistent float uniform n=1000 noop-100%/full vs grid (grid)                           3.908 [3.739-4.086]     <= 4 inconclusive
+G7   hard persistent float uniform n=1000 small-1%/full vs dynamic tree (b2tree)                  1.032 [0.981-1.087]     <= 2 pass
+G7   soft persistent float uniform n=1000 small-1%/full vs grid (grid)                            4.583 [4.381-4.795]     <= 4 FAIL
+G7   hard persistent float uniform n=1000 small-10%/full vs dynamic tree (b2tree)                 0.482 [0.460-0.506]     <= 2 pass
+G7   soft persistent float uniform n=1000 small-10%/full vs grid (grid)                           3.165 [3.007-3.331]     <= 4 pass
+G7   hard persistent float uniform n=1000 small-100%/full vs dynamic tree (b2tree-fat)            0.452 [0.432-0.472]     <= 2 pass
+G7   soft persistent float uniform n=1000 small-100%/full vs grid (grid)                          2.787 [2.668-2.911]     <= 4 pass
+G7   hard persistent float uniform n=1000 small-single/full vs dynamic tree (b2tree)              1.227 [1.162-1.295]     <= 2 pass
+G7   soft persistent float uniform n=1000 small-single/full vs grid (grid)                        4.932 [4.722-5.152]     <= 4 FAIL
+G7   hard persistent float uniform n=1000 static/full vs dynamic tree (b2tree)                    1.243 [1.182-1.308]     <= 2 pass
+G7   soft persistent float uniform n=1000 static/full vs grid (grid)                              4.938 [4.727-5.159]     <= 4 FAIL
+G7   hard persistent float uniform n=1000 teleport-1%/full vs dynamic tree (b2tree)               0.977 [0.925-1.031]     <= 2 pass
+G7   soft persistent float uniform n=1000 teleport-1%/full vs grid (grid)                         4.041 [3.863-4.227]     <= 4 inconclusive
+G7   hard persistent float uniform n=1000 teleport-10%/full vs dynamic tree (b2tree)              0.582 [0.556-0.610]     <= 2 pass
+G7   soft persistent float uniform n=1000 teleport-10%/full vs grid (grid)                        2.648 [2.533-2.768]     <= 4 pass
+G7   hard persistent float uniform n=10000 churn-1%/full vs dynamic tree (b2tree)                 0.382 [0.366-0.399]     <= 2 pass
+G7   soft persistent float uniform n=10000 churn-1%/full vs grid (grid)                           1.947 [1.865-2.032]     <= 4 pass
+G7   hard persistent float uniform n=10000 churn-10%/full vs dynamic tree (b2tree)                0.418 [0.400-0.436]     <= 2 pass
+G7   soft persistent float uniform n=10000 churn-10%/full vs grid (grid)                          2.222 [2.129-2.319]     <= 4 pass
+G7   hard persistent float uniform n=10000 noop-100%/full vs dynamic tree (b2tree-fat)            0.361 [0.346-0.377]     <= 2 pass
+G7   soft persistent float uniform n=10000 noop-100%/full vs grid (grid)                          1.886 [1.806-1.971]     <= 4 pass
+G7   hard persistent float uniform n=10000 small-1%/full vs dynamic tree (b2tree)                 0.376 [0.360-0.393]     <= 2 pass
+G7   soft persistent float uniform n=10000 small-1%/full vs grid (grid)                           1.916 [1.835-2.001]     <= 4 pass
+G7   hard persistent float uniform n=10000 small-10%/full vs dynamic tree (b2tree)                0.371 [0.355-0.387]     <= 2 pass
+G7   soft persistent float uniform n=10000 small-10%/full vs grid (grid)                          2.163 [2.069-2.261]     <= 4 pass
+G7   hard persistent float uniform n=10000 small-100%/full vs dynamic tree (b2tree-fat)           0.468 [0.447-0.490]     <= 2 pass
+G7   soft persistent float uniform n=10000 small-100%/full vs grid (grid-rebuild)                 3.530 [3.372-3.695]     <= 4 pass
+G7   hard persistent float uniform n=10000 small-single/full vs dynamic tree (b2tree)             0.375 [0.359-0.391]     <= 2 pass
+G7   soft persistent float uniform n=10000 small-single/full vs grid (grid)                       1.883 [1.804-1.966]     <= 4 pass
+G7   hard persistent float uniform n=10000 static/full vs dynamic tree (b2tree)                   0.377 [0.361-0.395]     <= 2 pass
+G7   soft persistent float uniform n=10000 static/full vs grid (grid)                             1.892 [1.810-1.978]     <= 4 pass
+G7   hard persistent float uniform n=10000 teleport-1%/full vs dynamic tree (b2tree)              0.389 [0.372-0.407]     <= 2 pass
+G7   soft persistent float uniform n=10000 teleport-1%/full vs grid (grid)                        1.957 [1.873-2.045]     <= 4 pass
+G7   hard persistent float uniform n=10000 teleport-10%/full vs dynamic tree (b2tree)             0.438 [0.419-0.457]     <= 2 pass
+G7   soft persistent float uniform n=10000 teleport-10%/full vs grid (grid)                       2.208 [2.114-2.307]     <= 4 pass
+G7   hard persistent float uniform n=100000 churn-1%/full vs dynamic tree (b2tree)                0.292 [0.280-0.304]     <= 2 pass
+G7   soft persistent float uniform n=100000 churn-1%/full vs grid (grid)                          1.977 [1.894-2.063]     <= 4 pass
+G7   hard persistent float uniform n=100000 churn-10%/full vs dynamic tree (b2tree)               0.365 [0.324-0.412]     <= 2 pass
+G7   soft persistent float uniform n=100000 churn-10%/full vs grid (grid)                         2.176 [1.758-2.692]     <= 4 pass
+G7   hard persistent float uniform n=100000 noop-100%/full vs dynamic tree (b2tree-fat)           0.309 [0.293-0.325]     <= 2 pass
+G7   soft persistent float uniform n=100000 noop-100%/full vs grid (grid)                         2.162 [2.069-2.258]     <= 4 pass
+G7   hard persistent float uniform n=100000 small-1%/full vs dynamic tree (b2tree)                0.278 [0.259-0.298]     <= 2 pass
+G7   soft persistent float uniform n=100000 small-1%/full vs grid (grid)                          1.912 [1.832-1.995]     <= 4 pass
+G7   hard persistent float uniform n=100000 small-10%/full vs dynamic tree (b2tree-fat)           0.296 [0.283-0.309]     <= 2 pass
+G7   soft persistent float uniform n=100000 small-10%/full vs grid (grid)                         2.275 [2.180-2.375]     <= 4 pass
+G7   hard persistent float uniform n=100000 small-100%/full vs dynamic tree (b2tree-fat)          0.643 [0.607-0.681]     <= 2 pass
+G7   soft persistent float uniform n=100000 small-100%/full vs grid (grid-rebuild)                4.592 [4.368-4.827]     <= 4 FAIL
+G7   hard persistent float uniform n=100000 small-single/full vs dynamic tree (b2tree)            0.283 [0.271-0.296]     <= 2 pass
+G7   soft persistent float uniform n=100000 small-single/full vs grid (grid)                      1.871 [1.793-1.952]     <= 4 pass
+G7   hard persistent float uniform n=100000 static/full vs dynamic tree (b2tree)                  0.281 [0.268-0.295]     <= 2 pass
+G7   soft persistent float uniform n=100000 static/full vs grid (grid)                            1.873 [1.795-1.954]     <= 4 pass
+G7   hard persistent float uniform n=100000 teleport-1%/full vs dynamic tree (b2tree)             0.292 [0.279-0.305]     <= 2 pass
+G7   soft persistent float uniform n=100000 teleport-1%/full vs grid (grid)                       1.936 [1.855-2.020]     <= 4 pass
+G7   hard persistent float uniform n=100000 teleport-10%/full vs dynamic tree (b2tree)            0.364 [0.348-0.381]     <= 2 pass
+G7   soft persistent float uniform n=100000 teleport-10%/full vs grid (grid)                      2.480 [2.373-2.592]     <= 4 pass
+G8a  hard persistent float clustered n=1000 static/moved ns per step                           19.800 [19.000-20.600]  <= 1000 pass
+G8a  hard persistent float clustered n=10000 static/moved ns per step                          19.800 [19.000-20.600]  <= 1000 pass
+G8a  hard persistent float clustered n=100000 static/moved ns per step                         19.800 [19.000-20.600]  <= 1000 pass
+G8a  hard persistent float mixed-size n=1000 static/moved ns per step                          19.800 [19.000-20.600]  <= 1000 pass
+G8a  hard persistent float mixed-size n=10000 static/moved ns per step                         19.800 [19.000-20.600]  <= 1000 pass
+G8a  hard persistent float mixed-size n=100000 static/moved ns per step                        19.800 [19.000-20.600]  <= 1000 pass
+G8a  hard persistent float split-line n=1000 static/moved ns per step                          19.800 [19.000-20.600]  <= 1000 pass
+G8a  hard persistent float split-line n=10000 static/moved ns per step                         19.800 [19.000-20.600]  <= 1000 pass
+G8a  hard persistent float split-line n=100000 static/moved ns per step                        19.800 [19.000-20.600]  <= 1000 pass
+G8a  hard persistent float uniform n=1000 static/moved ns per step                             19.800 [19.000-20.600]  <= 1000 pass
+G8a  hard persistent float uniform n=10000 static/moved ns per step                            19.800 [19.000-20.600]  <= 1000 pass
+G8a  hard persistent float uniform n=100000 static/moved ns per step                           19.800 [19.000-20.600]  <= 1000 pass
+G8b  hard persistent float clustered n=100000 small-single/moved vs n=1000                        0.790 [0.751-0.831]     <= 4 pass
+G8b  hard persistent float mixed-size n=100000 small-single/moved vs n=1000                       3.311 [3.151-3.480]     <= 4 pass
+G8b  hard persistent float split-line n=100000 small-single/moved vs n=1000                       1.512 [1.442-1.586]     <= 4 pass
+G8b  hard persistent float uniform n=100000 small-single/moved vs n=1000                          1.534 [1.467-1.605]     <= 4 pass
+G8c  hard persistent float clustered n=1000 small-1%/moved vs dynamic tree (b2tree-fat)           1.022 [0.968-1.079]     <= 2 pass
+G8c  soft persistent float clustered n=1000 small-1%/moved vs grid (grid)                         2.394 [2.274-2.520]     <= 4 pass
+G8c  hard persistent float clustered n=1000 teleport-1%/moved vs dynamic tree (b2tree)            1.080 [1.033-1.130]     <= 2 pass
+G8c  soft persistent float clustered n=1000 teleport-1%/moved vs grid (grid)                      2.853 [2.724-2.989]     <= 4 pass
+G8c  hard persistent float clustered n=10000 small-1%/moved vs dynamic tree (b2tree-fat)          1.092 [1.001-1.191]     <= 2 pass
+G8c  soft persistent float clustered n=10000 small-1%/moved vs grid (grid)                        3.518 [3.225-3.837]     <= 4 pass
+G8c  hard persistent float clustered n=10000 teleport-1%/moved vs dynamic tree (b2tree)           1.084 [1.036-1.135]     <= 2 pass
+G8c  soft persistent float clustered n=10000 teleport-1%/moved vs grid (grid)                     3.671 [3.491-3.859]     <= 4 pass
+G8c  hard persistent float clustered n=100000 small-1%/moved vs dynamic tree (b2tree-fat)         1.000 [0.955-1.047]     <= 2 pass
+G8c  soft persistent float clustered n=100000 small-1%/moved vs grid (grid)                       3.328 [3.185-3.477]     <= 4 pass
+G8c  hard persistent float clustered n=100000 teleport-1%/moved vs dynamic tree (b2tree)          0.991 [0.946-1.039]     <= 2 pass
+G8c  soft persistent float clustered n=100000 teleport-1%/moved vs grid (grid)                    3.830 [3.657-4.010]     <= 4 inconclusive
+G8c  hard persistent float mixed-size n=1000 small-1%/moved vs dynamic tree (b2tree-fat)          1.185 [1.131-1.240]     <= 2 pass
+G8c  soft persistent float mixed-size n=1000 small-1%/moved vs grid (grid)                        2.093 [1.999-2.191]     <= 4 pass
+G8c  hard persistent float mixed-size n=1000 teleport-1%/moved vs dynamic tree (b2tree)           0.934 [0.890-0.980]     <= 2 pass
+G8c  soft persistent float mixed-size n=1000 teleport-1%/moved vs grid (grid)                     2.782 [2.643-2.928]     <= 4 pass
+G8c  hard persistent float mixed-size n=10000 small-1%/moved vs dynamic tree (b2tree-fat)         0.980 [0.926-1.037]     <= 2 pass
+G8c  soft persistent float mixed-size n=10000 small-1%/moved vs grid (grid)                       3.831 [3.630-4.043]     <= 4 inconclusive
+G8c  hard persistent float mixed-size n=10000 teleport-1%/moved vs dynamic tree (b2tree)          1.018 [0.973-1.065]     <= 2 pass
+G8c  soft persistent float mixed-size n=10000 teleport-1%/moved vs grid (grid)                    2.527 [2.415-2.644]     <= 4 pass
+G8c  hard persistent float mixed-size n=100000 small-1%/moved vs dynamic tree (b2tree-fat)        1.143 [1.082-1.207]     <= 2 pass
+G8c  soft persistent float mixed-size n=100000 small-1%/moved vs grid (grid)                      3.312 [3.173-3.456]     <= 4 pass
+G8c  hard persistent float mixed-size n=100000 teleport-1%/moved vs dynamic tree (b2tree)         1.134 [1.087-1.183]     <= 2 pass
+G8c  soft persistent float mixed-size n=100000 teleport-1%/moved vs grid (grid)                   1.809 [1.733-1.888]     <= 4 pass
+G8c  hard persistent float split-line n=1000 small-1%/moved vs dynamic tree (b2tree-fat)          1.099 [1.048-1.152]     <= 2 pass
+G8c  soft persistent float split-line n=1000 small-1%/moved vs grid (grid)                        3.438 [3.237-3.651]     <= 4 pass
+G8c  hard persistent float split-line n=1000 teleport-1%/moved vs dynamic tree (b2tree)           0.820 [0.783-0.857]     <= 2 pass
+G8c  soft persistent float split-line n=1000 teleport-1%/moved vs grid (grid)                     2.416 [2.306-2.531]     <= 4 pass
+G8c  hard persistent float split-line n=10000 small-1%/moved vs dynamic tree (b2tree-fat)         1.048 [0.959-1.144]     <= 2 pass
+G8c  soft persistent float split-line n=10000 small-1%/moved vs grid (grid)                       4.731 [4.464-5.014]     <= 4 FAIL
+G8c  hard persistent float split-line n=10000 teleport-1%/moved vs dynamic tree (b2tree)          0.874 [0.836-0.913]     <= 2 pass
+G8c  soft persistent float split-line n=10000 teleport-1%/moved vs grid (grid)                    4.126 [3.917-4.345]     <= 4 inconclusive
+G8c  hard persistent float split-line n=100000 small-1%/moved vs dynamic tree (b2tree-fat)        1.074 [1.025-1.126]     <= 2 pass
+G8c  soft persistent float split-line n=100000 small-1%/moved vs grid (grid)                      5.401 [5.065-5.759]     <= 4 FAIL
+G8c  hard persistent float split-line n=100000 teleport-1%/moved vs dynamic tree (b2tree-fat)        0.869 [0.803-0.940]     <= 2 pass
+G8c  soft persistent float split-line n=100000 teleport-1%/moved vs grid (grid)                   3.457 [2.829-4.226]     <= 4 inconclusive
+G8c  hard persistent float uniform n=1000 small-1%/moved vs dynamic tree (b2tree-fat)             0.965 [0.915-1.019]     <= 2 pass
+G8c  soft persistent float uniform n=1000 small-1%/moved vs grid (grid)                           2.909 [2.774-3.051]     <= 4 pass
+G8c  hard persistent float uniform n=1000 teleport-1%/moved vs dynamic tree (b2tree)              0.918 [0.878-0.959]     <= 2 pass
+G8c  soft persistent float uniform n=1000 teleport-1%/moved vs grid (grid)                        2.693 [2.557-2.836]     <= 4 pass
+G8c  hard persistent float uniform n=10000 small-1%/moved vs dynamic tree (b2tree-fat)            0.939 [0.844-1.045]     <= 2 pass
+G8c  soft persistent float uniform n=10000 small-1%/moved vs grid (grid)                          3.625 [3.365-3.904]     <= 4 pass
+G8c  hard persistent float uniform n=10000 teleport-1%/moved vs dynamic tree (b2tree)             0.949 [0.901-0.999]     <= 2 pass
+G8c  soft persistent float uniform n=10000 teleport-1%/moved vs grid (grid)                       3.459 [3.279-3.649]     <= 4 pass
+G8c  hard persistent float uniform n=100000 small-1%/moved vs dynamic tree (b2tree-fat)           1.011 [0.967-1.057]     <= 2 pass
+G8c  soft persistent float uniform n=100000 small-1%/moved vs grid (grid)                         4.059 [3.874-4.252]     <= 4 inconclusive
+G8c  hard persistent float uniform n=100000 teleport-1%/moved vs dynamic tree (b2tree)            0.932 [0.813-1.069]     <= 2 pass
+G8c  soft persistent float uniform n=100000 teleport-1%/moved vs grid (grid)                      3.720 [3.249-4.260]     <= 4 inconclusive
+summary (pass / fail / inconclusive):
+  G6 hard    216     0     0
+  G7 hard    120     0     0
+  G7 soft    107     9     4
+  G8a hard    12     0     0
+  G8b hard     4     0     0
+  G8c hard    24     0     0
+  G8c soft    16     2     6
+gates: PASS (candidates: snapshot index, persistent index, ordered index-ordered vs index)

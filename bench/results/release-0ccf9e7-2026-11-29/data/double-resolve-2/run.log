@@ -1,0 +1,19 @@
+# date: 2026-11-29T14:14:02Z
+# cpu: AMD Ryzen 9 5900HS with Radeon Graphics
+# timer: rdtsc 3.293735 GHz, 7.8 ns per read; clock source hpet
+# governor: powersave
+# energy preference: performance
+# compiler: gcc 16.2.1 20260810
+# config: Release
+# flags: GNU 16.2.1:  -O3 -DNDEBUG -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow
+# optimized: yes
+# box2d: pinned v3.2.0 source, built as Release
+# seed: 1
+# args: --model=snapshot --types=double --engines=index,index-ordered,brute,sweep,grid --scenes=split-line-translated --sizes=100000 --small-sizes= --rounds=45 --csv=/home/dima/src/quadtree.git/bench/results/release-0ccf9e7-2026-11-29/data/double-resolve-2/results.csv --raw=/home/dima/src/quadtree.git/bench/results/release-0ccf9e7-2026-11-29/data/double-resolve-2/raw.csv
+# times: ns per step; snapshot counts are batch totals, persistent counts are pass totals
+scene[:workload:mode]                    type         n batch engine            time_us  +-err%     vs_best [95% CI]    candidates       pairs alloc/st  peak_KiB status
+split-line-translated                    double  100000     1 brute                   -       -                    -     200056769        4056     0.00      3222 capped
+split-line-translated                    double  100000     1 sweep           77267.326     2.4  11.80 [11.50-12.10]      28769910      105137     0.00      5175 ok
+split-line-translated                    double  100000     1 grid             6546.682     2.2     1.00 [1.00-1.00]        324504      105137     0.00     11788 ok
+split-line-translated                    double  100000     1 index           12585.372     2.0     1.92 [1.88-1.97]        625694      105137     0.00     33392 ok
+split-line-translated                    double  100000     1 index-ordered    46132.553     2.0     7.05 [6.90-7.20]        422813      105137     0.00     38758 ok

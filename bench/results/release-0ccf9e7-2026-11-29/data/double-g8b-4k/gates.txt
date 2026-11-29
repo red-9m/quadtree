@@ -1,0 +1,17 @@
+gate kind subject                                                                                      value [95% CI]    limit verdict
+G6   hard persistent double clustered n=1000 small-single/moved allocations per step                            0.000     <= 0 pass
+G6   hard persistent double clustered n=100000 small-single/moved allocations per step                          0.000     <= 0 pass
+G6   hard persistent double mixed-size n=1000 small-single/moved allocations per step                           0.000     <= 0 pass
+G6   hard persistent double mixed-size n=100000 small-single/moved allocations per step                         0.000     <= 0 pass
+G6   hard persistent double split-line n=1000 small-single/moved allocations per step                           0.000     <= 0 pass
+G6   hard persistent double split-line n=100000 small-single/moved allocations per step                         0.000     <= 0 pass
+G6   hard persistent double uniform n=1000 small-single/moved allocations per step                              0.000     <= 0 pass
+G6   hard persistent double uniform n=100000 small-single/moved allocations per step                            0.000     <= 0 pass
+G8b  hard persistent double clustered n=100000 small-single/moved vs n=1000                       0.786 [0.750-0.824]     <= 4 pass
+G8b  hard persistent double mixed-size n=100000 small-single/moved vs n=1000                      4.054 [3.882-4.233]     <= 4 inconclusive
+G8b  hard persistent double split-line n=100000 small-single/moved vs n=1000                      1.477 [1.412-1.545]     <= 4 pass
+G8b  hard persistent double uniform n=100000 small-single/moved vs n=1000                         1.557 [1.483-1.634]     <= 4 pass
+summary (pass / fail / inconclusive):
+  G6 hard      8     0     0
+  G8b hard     3     0     1
+gates: INCONCLUSIVE (candidates: snapshot index, persistent index, ordered index-ordered vs index)

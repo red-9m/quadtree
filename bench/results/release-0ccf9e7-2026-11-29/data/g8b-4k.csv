@@ -1,0 +1,17 @@
+type,subject,value_4k,lower_4k,upper_4k,limit,verdict_4k,matrix_value,matrix_lower,matrix_upper,matrix_verdict
+int32,persistent int32 clustered n=100000 small-single/moved vs n=1000,0.784,0.751,0.818,4,pass,0.790,0.731,0.854,pass
+int32,persistent int32 mixed-size n=100000 small-single/moved vs n=1000,4.032,3.863,4.208,4,inconclusive,3.400,3.252,3.555,pass
+int32,persistent int32 split-line n=100000 small-single/moved vs n=1000,1.487,1.424,1.553,4,pass,1.432,1.344,1.525,pass
+int32,persistent int32 uniform n=100000 small-single/moved vs n=1000,1.613,1.544,1.685,4,pass,1.589,1.505,1.678,pass
+float,persistent float clustered n=100000 small-single/moved vs n=1000,0.781,0.748,0.815,4,pass,0.790,0.751,0.831,pass
+float,persistent float mixed-size n=100000 small-single/moved vs n=1000,3.837,3.672,4.010,4,inconclusive,3.311,3.151,3.480,pass
+float,persistent float split-line n=100000 small-single/moved vs n=1000,1.506,1.442,1.574,4,pass,1.512,1.442,1.586,pass
+float,persistent float uniform n=100000 small-single/moved vs n=1000,1.543,1.476,1.613,4,pass,1.534,1.467,1.605,pass
+double,persistent double clustered n=100000 small-single/moved vs n=1000,0.786,0.750,0.824,4,pass,0.769,0.727,0.814,pass
+double,persistent double mixed-size n=100000 small-single/moved vs n=1000,4.054,3.882,4.233,4,inconclusive,3.041,2.729,3.389,pass
+double,persistent double split-line n=100000 small-single/moved vs n=1000,1.477,1.412,1.545,4,pass,1.452,1.375,1.532,pass
+double,persistent double uniform n=100000 small-single/moved vs n=1000,1.557,1.483,1.634,4,pass,1.525,1.423,1.634,pass
+int64,persistent int64 clustered n=100000 small-single/moved vs n=1000,0.802,0.766,0.839,4,pass,0.749,0.703,0.798,pass
+int64,persistent int64 mixed-size n=100000 small-single/moved vs n=1000,4.110,3.938,4.291,4,inconclusive,3.336,3.168,3.513,pass
+int64,persistent int64 split-line n=100000 small-single/moved vs n=1000,1.469,1.407,1.535,4,pass,1.449,1.349,1.556,pass
+int64,persistent int64 uniform n=100000 small-single/moved vs n=1000,1.572,1.503,1.643,4,pass,1.556,1.475,1.641,pass

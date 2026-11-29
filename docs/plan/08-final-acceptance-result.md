@@ -2,9 +2,8 @@
 
 **`int32` release accepted (2026-11-21)** on release candidate `a72bc80`: runtime/benchmark code built from `64675e6`, identical code, benchmark `.text` `97d8835e…`. Scope per [the brief](08-final-acceptance.md): performance sign-off covered `int32` only, with `int64`, `float` and `double` under [Task 09](09-other-coordinate-types.md).
 
-**Current status (2026-11-28): all four coordinate types are performance-accepted on `db0c820`** ([validation](../../bench/results/release-db0c820-2026-11-28/README.md), [recheck below](#recheck-on-db0c820)).
-- **`int64`, `float`, `double`:** every hard gate passes under the pre-specified rule.
-- **`int32`:** one persistent G8b row stayed open under the rule; the owner accepted `int32` on `db0c820` on the recorded evidence.
+**Current status (2026-11-29): all four coordinate types are performance-accepted on the `878ac5b` runtime (candidate `0ccf9e7`)** ([validation](../../bench/results/release-0ccf9e7-2026-11-29/README.md), [recheck below](#recheck-on-0ccf9e7-huge-page-policy)). Every hard gate passes for every type, with no exception and no open row, under the new huge-page policy.
+- **`db0c820` (2026-11-28):** all four types accepted; `int32` by owner decision on one open G8b row, which the [process-bias diagnostic](../../bench/results/g8b-process-bias-2026-11-29/README.md) traced to huge-page coverage.
 - **`ce92ef5`:** passed every gate for all four types, but its ordered `double` path [raised floating-point exceptions](../../bench/results/double-ordered-fp-flags-2026-11-28/README.md). `db0c820` fixes that.
 
 ## Exit criteria
@@ -73,10 +72,23 @@
 
 **Owner decision (2026-11-28): `int32` is accepted on `db0c820` on this evidence.** Every other `int32` hard gate passes, and the `int32` code is instruction-identical to `ce92ef5`, which passed the row. The diagnostic shows the repeat-process value also on `c13e498`. **The `int32` acceptance holds on `db0c820`.**
 
+## Recheck on `0ccf9e7` (huge-page policy)
+
+`0ccf9e7` has the same code as `878ac5b`, which made mutations raise no `FE_OVERFLOW` ([evidence](../../bench/results/fp-flag-contract-2026-11-28/README.md)). The [validation](../../bench/results/release-0ccf9e7-2026-11-29/README.md) follows a [pre-specified rule](../../bench/results/release-0ccf9e7-2026-11-29/resolution-rule.md) that differs from `db0c820`'s only in the page policy. Every benchmark process runs with `GLIBC_TUNABLES=glibc.malloc.hugetlb=1` (owner decision, option A, 2026-11-29), because n=10⁵ timings depend on huge-page coverage ([diagnostic](../../bench/results/g8b-process-bias-2026-11-29/README.md)). It is a new baseline.
+
+- **Snapshot, all four types:** G1 16/16, G2 20/20, G3 9, G4 8, G6 62 and G9 15/15 pass. Three matrix-inconclusive rows pass pooled: `int32` G1 `uniform` n=4, and G2 `split-line-translated` 10⁵ for `double` and `int64`.
+- **Persistent:** `int32`/`float` G6 216, G7 120, G8a 12, G8b 4, G8c 24 pass; `double`/`int64` G6 216, G8a 12, G8b 4 pass. G8b `int32 mixed-size` 10⁵ is 3.400 [3.252–3.555].
+- **Soft diagnostic:** on 4 KiB pages, G8b `mixed-size` is 3.84–4.11 for the four types, with every interval containing the limit of 4.
+- **Other checks:** G0 and G6 pass. Calibration 98.0%. CTest 22/22, full fuzz 20/20, hosted [Portability #31](https://github.com/red-9m/quadtree/actions/runs/46187342347) 9/9 on the exact SHA.
+
+**All four coordinate types are performance-accepted on `0ccf9e7` (runtime `878ac5b`).**
+
 ## Evidence
 
 - [Four-type release run](https://github.com/red-9m/quadtree/blob/0ccf9e7ee224487de96bddcce080c06825c3ba4e/bench/results/release-acceptance-2026-11-21/README.md): the baseline for Task 09.
 - [Four-type validation of `ce92ef5`](https://github.com/red-9m/quadtree/blob/0ccf9e7ee224487de96bddcce080c06825c3ba4e/bench/results/release-ce92ef5-2026-11-28/README.md), superseded for `double` by the fix.
-- [Four-type validation of `db0c820`](../../bench/results/release-db0c820-2026-11-28/README.md): the four-type acceptance run (`int32` by owner decision on one open persistent row).
+- [Four-type validation of `0ccf9e7`](../../bench/results/release-0ccf9e7-2026-11-29/README.md): the current acceptance run, first under the huge-page policy.
+- [G8b process-bias diagnostic](../../bench/results/g8b-process-bias-2026-11-29/README.md): why the page policy changed.
+- [Four-type validation of `db0c820`](../../bench/results/release-db0c820-2026-11-28/README.md): the previous acceptance run (`int32` by owner decision on one open persistent row).
 - [`int32` confirmation](https://github.com/red-9m/quadtree/blob/0ccf9e7ee224487de96bddcce080c06825c3ba4e/bench/results/release-int32-2026-11-21/README.md): the sign-off run.
 - [Rejected `int32` G2 fix attempt](https://github.com/red-9m/quadtree/blob/0ccf9e7ee224487de96bddcce080c06825c3ba4e/bench/results/int32-g2-planbulk-2026-11-21/README.md): the evidence behind the G2 exception.
