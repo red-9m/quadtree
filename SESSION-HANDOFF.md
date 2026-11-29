@@ -28,6 +28,7 @@
   - `float-common-pairs-2026-11-27`
   - `double-ordered-fp-flags-2026-11-28`
   - `fp-flag-contract-2026-11-28`
+  - `g8b-process-bias-2026-11-29` (post-hoc diagnostic, added after the cleanup)
   - `g2-two-scatter-repeatability-2026-11-21/quiet-start.py` (the release `run.sh` scripts load it)
 
   The other 108 result directories are at [`0ccf9e7`](https://github.com/red-9m/quadtree/tree/0ccf9e7ee224487de96bddcce080c06825c3ba4e/bench/results). All 82 doc links to them are permalinks to that commit. New result directories go into `bench/results` as before.
@@ -84,18 +85,13 @@
 
 Ranked by value for the next release validation.
 
-1. **G8b repeat-process bias (method).** For `int32 mixed-size small-single/moved`, the n=10³ step is about 220 ns in every process. The n=10⁵ step differs by process shape:
-
-   | Process | n=10⁵ step |
-   |---|---|
-   | Full persistent matrices (`c13e498`, `ce92ef5`) | 738–747 ns |
-   | `db0c820` matrix (noisy, interval 2.903–5.086) | 849 ns |
-   | Two-row 45-round repeats, all binaries | 847–886 ns |
-
-   - **Effect:** the rule's G8b repeats measure a ratio about 0.5 higher than the matrix, so an inconclusive G8b row cannot resolve to pass.
-   - **Likely cause** (unverified): heap/page state, since a matrix process has already run many workloads.
-   - **First step:** in one process, run the repeat arguments preceded by the matrix's earlier `mixed-size` rows. Compare with a cold two-row process, and with transparent huge pages off.
-   - **Then:** fix the repeat design (for example, repeat the whole scene's persistent block) in the next pre-specified rule.
+1. **G8b repeat-process bias: root cause found (2026-11-29), repeat design needs an owner decision.** [Evidence](bench/results/g8b-process-bias-2026-11-29/README.md).
+   - **Cause:** transparent huge-page coverage of the heap. THP is `always`/defrag `madvise`; a short repeat process runs mostly on 4 KiB pages, while khugepaged collapses a long matrix process's heap over minutes. Every engine moves together at n=10⁵ (`grid` 150 → 124 ns, `sweep` 319 → 289 µs); n=10³ does not move.
+   - **Pinned policy removes the shape dependence:** `GLIBC_TUNABLES=glibc.malloc.hugetlb=1` gives `index` 765–772 ns in the two-row, 210-s and whole-scene processes (G8b 3.29–3.46). `PR_SET_THP_DISABLE` gives 925–929 ns everywhere (G8b 4.11–4.14).
+   - **Not the cause:** round count, glibc's dynamic mmap threshold.
+   - **Margin finding:** on 4 KiB pages, G8b `mixed-size` exceeds 4× for `int32` (4.14), `int64` (4.07) and `double` (4.06); `float` 3.82.
+   - **Owner decision for the next pre-specified rule:** (A, recommended) run every stage under `glibc.malloc.hugetlb=1` and record THP settings, with a THP-off G8b run published as a soft diagnostic; (B) THP off everywhere, so G8b `mixed-size` fails without a code or limit change. Repeating the whole scene under default THP (C) is still shape-dependent. Either A or B needs a new baseline. Snapshot repeats likely have the same bias (unverified).
+   - **Tools:** `run.sh`/`variants.sh`/`thp-off.py`/`summarize.py` in that directory; `QT_SAMPLE=1` logs `AnonHugePages`.
 2. **Build after an ordered fast-path query is slower.**
    - **Symptom:** in the candidate runs, `index-ordered` prepare (the build) rose 0.3–1.9 ms at 10⁵ for `float`/`double` (for example, `double split-line` 12.5 → 13.9 ms). `index` prepare and the pair phase did not rise.
    - **Suspect:** `orderedCommon*` writes thread nodes and records into the build scratch (`mBuildBoxes`, `mTemp`), and the next build pays for the dirty lines.

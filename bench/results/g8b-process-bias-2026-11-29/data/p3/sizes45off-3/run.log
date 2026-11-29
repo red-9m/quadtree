@@ -1,0 +1,104 @@
+# date: 2026-11-29T12:53:43Z
+# cpu: AMD Ryzen 9 5900HS with Radeon Graphics
+# timer: rdtsc 3.293760 GHz, 7.8 ns per read; clock source hpet
+# governor: powersave
+# energy preference: performance
+# compiler: gcc 16.2.1 20260810
+# config: Release
+# flags: GNU 16.2.1:  -O3 -DNDEBUG -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow
+# optimized: yes
+# box2d: pinned v3.2.0 source, built as Release
+# seed: 1
+# args: --model=persistent --types=int32 --engines=index,index-ordered,brute,sweep,grid,grid-rebuild,b2tree,b2tree-fat --scenes=mixed-size --persistent-sizes=1000,10000,100000 --workloads=static,small-single --rounds=45 --csv=/home/dima/src/quadtree.git/bench/results/g8b-process-bias-2026-11-29/data/p3/sizes45off-3/results.csv
+# times: ns per step; snapshot counts are batch totals, persistent counts are pass totals
+scene[:workload:mode]                    type         n batch engine            time_us  +-err%     vs_best [95% CI]    candidates       pairs alloc/st  peak_KiB status
+mixed-size:static:full                   int32     1000     1 brute             902.933     3.0  42.30 [41.04-43.59]      31968000      190528     0.00        30 ok
+mixed-size:static:full                   int32     1000     1 b2tree            180.943     3.1     8.47 [8.22-8.74]        197056      190528     0.00       128 ok
+mixed-size:static:full                   int32     1000     1 b2tree-fat        202.735     3.0     9.50 [9.21-9.79]        223744      190528     0.00       144 ok
+mixed-size:static:full                   int32     1000     1 sweep              74.175     3.0     3.47 [3.37-3.58]       1708416      190528     0.00        57 ok
+mixed-size:static:full                   int32     1000     1 grid               21.348     3.0     1.00 [1.00-1.00]        451520      190528     0.00        60 ok
+mixed-size:static:full                   int32     1000     1 grid-rebuild       32.286     3.0     1.51 [1.47-1.56]        452800      190528     0.00        73 ok
+mixed-size:static:full                   int32     1000     1 index              69.562     3.0     3.26 [3.16-3.36]        622400      190528     0.00       282 ok
+mixed-size:static:full                   int32     1000     1 index-ordered      269.673     3.0  12.63 [12.26-13.02]        566016      190528     0.00       314 ok
+mixed-size:static:moved                  int32     1000     1 brute               0.020     3.0     1.08 [1.00-1.16]             0           0     0.00        30 ok
+mixed-size:static:moved                  int32     1000     1 b2tree              0.020     3.0     1.08 [1.00-1.16]             0           0     0.00       128 ok
+mixed-size:static:moved                  int32     1000     1 b2tree-fat          0.020     3.0     1.08 [1.00-1.16]             0           0     0.00       144 ok
+mixed-size:static:moved                  int32     1000     1 sweep               0.020     3.7     1.06 [0.98-1.15]             0           0     0.00        57 ok
+mixed-size:static:moved                  int32     1000     1 grid                0.019     5.8     1.00 [1.00-1.00]             0           0     0.00        60 ok
+mixed-size:static:moved                  int32     1000     1 index               0.020     3.0     1.08 [1.00-1.16]             0           0     0.00       282 ok
+mixed-size:static:moved                  int32     1000     1 index-ordered        0.020     3.0     1.08 [1.00-1.16]             0           0     0.00       314 ok
+mixed-size:small-single:full             int32     1000     1 brute             902.959     3.0  42.13 [40.88-43.42]      31968000      190307     0.00        30 ok
+mixed-size:small-single:full             int32     1000     1 b2tree            179.012     3.0     8.35 [8.10-8.61]        196840      190307     0.00       128 ok
+mixed-size:small-single:full             int32     1000     1 b2tree-fat        202.608     3.0     9.45 [9.17-9.74]        223550      190307     0.00       144 ok
+mixed-size:small-single:full             int32     1000     1 sweep              78.795     3.0     3.68 [3.57-3.79]       1707780      190307     0.17        63 ok
+mixed-size:small-single:full             int32     1000     1 grid               21.433     3.0     1.00 [1.00-1.00]        451112      190307     0.05        60 ok
+mixed-size:small-single:full             int32     1000     1 grid-rebuild       32.447     3.1     1.51 [1.47-1.56]        452361      190307     0.02        85 ok
+mixed-size:small-single:full             int32     1000     1 index              69.692     3.0     3.25 [3.15-3.35]        622086      190307     0.00       282 ok
+mixed-size:small-single:full             int32     1000     1 index-ordered      269.602     3.0  12.58 [12.20-12.96]        565811      190307     0.00       314 ok
+mixed-size:small-single:moved            int32     1000     1 brute               1.563     3.2  22.39 [21.69-23.11]         63936         163     0.00        30 ok
+mixed-size:small-single:moved            int32     1000     1 b2tree              0.332     3.0     4.76 [4.62-4.91]           168         163     0.00       128 ok
+mixed-size:small-single:moved            int32     1000     1 b2tree-fat          0.251     3.2     3.59 [3.48-3.71]           189         163     0.00       144 ok
+mixed-size:small-single:moved            int32     1000     1 sweep               3.345     3.2  47.91 [46.42-49.45]         35939         163     0.17        63 ok
+mixed-size:small-single:moved            int32     1000     1 grid                0.070     3.0     1.00 [1.00-1.00]           552         163     0.05        60 ok
+mixed-size:small-single:moved            int32     1000     1 index               0.225     3.1     3.23 [3.13-3.33]           831         163     0.00       282 ok
+mixed-size:small-single:moved            int32     1000     1 index-ordered        0.331     3.0     4.74 [4.60-4.89]           897         163     0.00       314 ok
+mixed-size:static:full                   int32    10000     1 brute          113209.240     3.0 106.12 [102.98-109.36]      49995000       46479     0.00       340 time-capped
+mixed-size:static:full                   int32    10000     1 b2tree           4905.011     3.0     4.60 [4.46-4.74]        904913      883101     0.00      1317 time-capped
+mixed-size:static:full                   int32    10000     1 b2tree-fat       5284.692     3.0     4.95 [4.81-5.10]        888182      790143     0.00      1473 time-capped
+mixed-size:static:full                   int32    10000     1 sweep            2276.327     3.0     2.13 [2.07-2.20]      34764249     1812681     0.00       616 time-capped
+mixed-size:static:full                   int32    10000     1 grid             1066.781     3.0     1.00 [1.00-1.00]       5951808     2974656     0.00       614 ok
+mixed-size:static:full                   int32    10000     1 grid-rebuild     1300.504     3.0     1.22 [1.18-1.26]       5951808     2974656     0.00       861 ok
+mixed-size:static:full                   int32    10000     1 index            1603.656     3.0     1.50 [1.46-1.55]       5711104     2602824     0.00      2822 time-capped
+mixed-size:static:full                   int32    10000     1 index-ordered     5937.642     3.0     5.57 [5.40-5.74]       2416752      743664     0.00      3334 time-capped
+mixed-size:static:moved                  int32    10000     1 brute               0.020     3.0     1.04 [0.99-1.10]             0           0     0.00       340 ok
+mixed-size:static:moved                  int32    10000     1 b2tree              0.020     3.0     1.04 [0.99-1.10]             0           0     0.00      1317 ok
+mixed-size:static:moved                  int32    10000     1 b2tree-fat          0.020     3.0     1.04 [0.99-1.10]             0           0     0.00      1473 ok
+mixed-size:static:moved                  int32    10000     1 sweep               0.020     3.0     1.04 [0.98-1.10]             0           0     0.00       616 ok
+mixed-size:static:moved                  int32    10000     1 grid                0.019     4.5     1.00 [1.00-1.00]             0           0     0.00       614 ok
+mixed-size:static:moved                  int32    10000     1 index               0.020     3.0     1.04 [0.99-1.10]             0           0     0.00      2822 ok
+mixed-size:static:moved                  int32    10000     1 index-ordered        0.020     3.0     1.04 [0.99-1.10]             0           0     0.00      3334 ok
+mixed-size:small-single:full             int32    10000     1 brute          113338.308     3.0 105.95 [102.81-109.18]      49995000       46480     0.00       340 time-capped
+mixed-size:small-single:full             int32    10000     1 b2tree           4917.586     3.0     4.60 [4.46-4.74]        904931      883117     0.00      1317 time-capped
+mixed-size:small-single:full             int32    10000     1 b2tree-fat       5306.294     3.0     4.96 [4.81-5.11]        888175      790158     0.00      1473 time-capped
+mixed-size:small-single:full             int32    10000     1 sweep            2301.789     3.0     2.15 [2.09-2.22]      34765295     1812650     0.38       712 time-capped
+mixed-size:small-single:full             int32    10000     1 grid             1069.740     3.0     1.00 [1.00-1.00]       5951957     2974604     0.02       614 ok
+mixed-size:small-single:full             int32    10000     1 grid-rebuild     1302.263     3.0     1.22 [1.18-1.25]       5951957     2974604     0.02       989 ok
+mixed-size:small-single:full             int32    10000     1 index            1607.806     3.0     1.50 [1.46-1.55]       5609561     2556318     0.00      2822 time-capped
+mixed-size:small-single:full             int32    10000     1 index-ordered     5961.957     3.0     5.57 [5.41-5.74]       2265766      697202     0.00      3334 time-capped
+mixed-size:small-single:moved            int32    10000     1 brute              27.507     3.0 221.38 [214.43-228.56]        639936         524     0.00       340 ok
+mixed-size:small-single:moved            int32    10000     1 b2tree              0.615     3.0     4.95 [4.80-5.12]           541         524     0.00      1317 ok
+mixed-size:small-single:moved            int32    10000     1 b2tree-fat          0.504     3.1     4.06 [3.93-4.19]           604         524     0.00      1473 ok
+mixed-size:small-single:moved            int32    10000     1 sweep              26.917     3.0 216.65 [209.85-223.66]        164459         524     0.23       712 ok
+mixed-size:small-single:moved            int32    10000     1 grid                0.124     3.2     1.00 [1.00-1.00]          1109         524     0.02       614 ok
+mixed-size:small-single:moved            int32    10000     1 index               0.399     3.0     3.21 [3.11-3.32]          1222         524     0.00      2822 ok
+mixed-size:small-single:moved            int32    10000     1 index-ordered        0.616     3.0     4.96 [4.80-5.12]          1446         524     0.00      3334 ok
+mixed-size:static:full                   int32   100000     1 brute                   -       -                    -     200056769       85597     0.00      3209 capped
+mixed-size:static:full                   int32   100000     1 b2tree         177434.561     3.0     5.71 [5.54-5.88]       2067812     2054380     0.00     12975 time-capped
+mixed-size:static:full                   int32   100000     1 b2tree-fat     184351.076     3.0     5.93 [5.76-6.11]       2124832     2054380     0.00     14537 time-capped
+mixed-size:static:full                   int32   100000     1 sweep           83519.412     3.0     2.69 [2.61-2.77]      67971808     4108760     0.00      5907 time-capped
+mixed-size:static:full                   int32   100000     1 grid            31075.392     3.0     1.00 [1.00-1.00]       8203128     6163140     0.00      7749 time-capped
+mixed-size:static:full                   int32   100000     1 grid-rebuild    36119.502     3.0     1.16 [1.13-1.20]       8203128     6163140     0.00      8995 time-capped
+mixed-size:static:full                   int32   100000     1 index           58919.838     3.0     1.90 [1.84-1.95]       5936282     4108760     0.00     28223 time-capped
+mixed-size:static:full                   int32   100000     1 index-ordered   234810.977     3.0     7.56 [7.33-7.79]       6308583     2054380     0.00     32319 time-capped
+mixed-size:static:moved                  int32   100000     1 brute               0.020     3.0     1.08 [1.01-1.16]             0           0     0.00      3209 ok
+mixed-size:static:moved                  int32   100000     1 b2tree              0.020     3.0     1.08 [1.01-1.16]             0           0     0.00     12975 ok
+mixed-size:static:moved                  int32   100000     1 b2tree-fat          0.020     3.0     1.08 [1.01-1.16]             0           0     0.00     14537 ok
+mixed-size:static:moved                  int32   100000     1 sweep               0.020     3.0     1.08 [1.01-1.16]             0           0     0.00      5907 ok
+mixed-size:static:moved                  int32   100000     1 grid                0.019     5.8     1.00 [1.00-1.00]             0           0     0.00      7749 ok
+mixed-size:static:moved                  int32   100000     1 index               0.020     3.0     1.08 [1.01-1.16]             0           0     0.00     28223 ok
+mixed-size:static:moved                  int32   100000     1 index-ordered        0.020     3.0     1.08 [1.01-1.16]             0           0     0.00     32319 ok
+mixed-size:small-single:full             int32   100000     1 brute                   -       -                    -     200056769       85597     0.00      3209 capped
+mixed-size:small-single:full             int32   100000     1 b2tree         178338.539     3.1     5.73 [5.56-5.91]       2067811     2054380     0.00     12975 time-capped
+mixed-size:small-single:full             int32   100000     1 b2tree-fat     185585.217     3.1     5.96 [5.78-6.15]       2124832     2054380     0.00     14537 time-capped
+mixed-size:small-single:full             int32   100000     1 sweep           84087.941     3.0     2.70 [2.62-2.79]      67971792     4108760     9.00      6675 time-capped
+mixed-size:small-single:full             int32   100000     1 grid            31105.346     3.0     1.00 [1.00-1.00]       8203095     6163140     0.00      7749 time-capped
+mixed-size:small-single:full             int32   100000     1 grid-rebuild    36188.788     3.0     1.16 [1.13-1.20]       8203095     6163140     0.00      8995 time-capped
+mixed-size:small-single:full             int32   100000     1 index           59119.879     3.1     1.90 [1.84-1.96]       5936274     4108760     0.00     28223 time-capped
+mixed-size:small-single:full             int32   100000     1 index-ordered   236214.727     3.0     7.59 [7.37-7.83]       6308587     2054380     0.00     32319 time-capped
+mixed-size:small-single:moved            int32   100000     1 brute             169.624     3.0 1136.81 [1102.75-1171.92]       6399936        1097     0.00      3209 ok
+mixed-size:small-single:moved            int32   100000     1 b2tree              0.789     3.0     5.29 [5.13-5.45]          1131        1097     0.00     12975 ok
+mixed-size:small-single:moved            int32   100000     1 b2tree-fat          0.740     3.0     4.96 [4.81-5.11]          1167        1097     0.00     14537 ok
+mixed-size:small-single:moved            int32   100000     1 sweep             319.705     3.0 2142.64 [2078.59-2208.66]        608518        1097     0.28      6675 ok
+mixed-size:small-single:moved            int32   100000     1 grid                0.149     3.0     1.00 [1.00-1.00]          1709        1097     0.00      7749 ok
+mixed-size:small-single:moved            int32   100000     1 index               0.926     3.0     6.21 [6.02-6.40]          5132        1097     0.00     28223 ok
+mixed-size:small-single:moved            int32   100000     1 index-ordered        1.382     3.2     9.26 [8.97-9.55]          5235        1097     0.00     32319 ok

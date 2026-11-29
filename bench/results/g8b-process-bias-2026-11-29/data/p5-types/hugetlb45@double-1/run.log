@@ -1,0 +1,24 @@
+# date: 2026-11-29T13:42:30Z
+# cpu: AMD Ryzen 9 5900HS with Radeon Graphics
+# timer: rdtsc 3.293630 GHz, 7.8 ns per read; clock source hpet
+# governor: powersave
+# energy preference: performance
+# compiler: gcc 16.2.1 20260810
+# config: Release
+# flags: GNU 16.2.1:  -O3 -DNDEBUG -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow
+# optimized: yes
+# box2d: pinned v3.2.0 source, built as Release
+# seed: 1
+# args: --model=persistent --types=double --engines=index,index-ordered,brute,sweep,grid,grid-rebuild,b2tree,b2tree-fat --scenes=mixed-size --persistent-sizes=1000,100000 --workloads=small-single --modes=moved --rounds=45 --csv=/home/dima/src/quadtree.git/bench/results/g8b-process-bias-2026-11-29/data/p5-types/hugetlb45@double-1/results.csv
+# times: ns per step; snapshot counts are batch totals, persistent counts are pass totals
+scene[:workload:mode]                    type         n batch engine            time_us  +-err%     vs_best [95% CI]    candidates       pairs alloc/st  peak_KiB status
+mixed-size:small-single:moved            double    1000     1 brute               1.891     3.1  26.61 [25.74-27.51]         63936         163     0.00        46 ok
+mixed-size:small-single:moved            double    1000     1 sweep               4.513     3.0  63.51 [61.46-65.61]         35939         163     0.17        94 ok
+mixed-size:small-single:moved            double    1000     1 grid                0.071     3.2     1.00 [1.00-1.00]           552         163     0.05        76 ok
+mixed-size:small-single:moved            double    1000     1 index               0.212     3.0     2.98 [2.89-3.08]           831         163     0.00       345 ok
+mixed-size:small-single:moved            double    1000     1 index-ordered        0.315     3.0     4.43 [4.28-4.57]           897         163     0.00       377 ok
+mixed-size:small-single:moved            double  100000     1 brute             219.123     3.0 1674.43 [1623.93-1726.50]       6399936        1097     0.00      4772 ok
+mixed-size:small-single:moved            double  100000     1 sweep             346.107     3.0 2644.77 [2564.96-2727.07]        608518        1097     0.28      9800 ok
+mixed-size:small-single:moved            double  100000     1 grid                0.131     3.1     1.00 [1.00-1.00]          1709        1097     0.00      9312 ok
+mixed-size:small-single:moved            double  100000     1 index               0.751     3.0     5.74 [5.57-5.91]          4995        1097     0.00     34473 ok
+mixed-size:small-single:moved            double  100000     1 index-ordered        1.151     3.0     8.80 [8.53-9.07]          5098        1097     0.00     38569 ok

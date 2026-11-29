@@ -1,0 +1,24 @@
+# date: 2026-11-29T13:43:36Z
+# cpu: AMD Ryzen 9 5900HS with Radeon Graphics
+# timer: rdtsc 3.293651 GHz, 7.8 ns per read; clock source hpet
+# governor: powersave
+# energy preference: performance
+# compiler: gcc 16.2.1 20260810
+# config: Release
+# flags: GNU 16.2.1:  -O3 -DNDEBUG -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow
+# optimized: yes
+# box2d: pinned v3.2.0 source, built as Release
+# seed: 1
+# args: --model=persistent --types=int64 --engines=index,index-ordered,brute,sweep,grid,grid-rebuild,b2tree,b2tree-fat --scenes=mixed-size --persistent-sizes=1000,100000 --workloads=small-single --modes=moved --rounds=45 --csv=/home/dima/src/quadtree.git/bench/results/g8b-process-bias-2026-11-29/data/p5-types/hugetlb45@int64-1/results.csv
+# times: ns per step; snapshot counts are batch totals, persistent counts are pass totals
+model,scene,boundary,type,n,batch,workload,mode,engine,status,rounds,reps,estimate_ns,err_ns,round_err_ns,vs_best,vs_best_lo,vs_best_hi,median_ns,p95_ns,min_ns,prepare_median_ns,pairs_median_ns,init_ns,candidates,node_visits,cell_tests,references,max_refs,pairs,checksum,allocs_per_step,cold_allocs,peak_bytes,retained_bytes,scene_hash
+persistent,mixed-size,default,int64,1000,1,small-single,moved,brute,ok,45,2880,1565.1,57.1,32.6,21.6585,20.8994,22.4451,1552,1953,1242,10,1542,3449.0,63936,0,0,0,0,163,eb2e925503cce707,0.000,0,47280,45232,6b95fc5addccbce7
+persistent,mixed-size,default,int64,1000,1,small-single,moved,sweep,ok,45,2880,3347.2,103.8,26.2,46.3955,44.8311,48.0146,3336,3506,3226,2685,661,34795.1,35939,0,0,0,0,163,eb2e925503cce707,0.172,11,96632,90488,6b95fc5addccbce7
+persistent,mixed-size,default,int64,1000,1,small-single,moved,grid,ok,45,2880,72.2,2.5,1.1,1.0000,1.0000,1.0000,70,160,20,30,40,54998.4,552,0,0,0,0,163,eb2e925503cce707,0.047,3,78220,78172,6b95fc5addccbce7
+persistent,mixed-size,default,int64,1000,1,small-single,moved,index,ok,45,2880,222.8,7.0,2.0,3.0876,2.9858,3.1928,220,380,180,80,150,174024.8,831,1132,0,64000,0,163,eb2e925503cce707,0.000,0,353752,353752,6b95fc5addccbce7
+persistent,mixed-size,default,int64,1000,1,small-single,moved,index-ordered,ok,45,2880,329.8,10.2,2.6,4.5710,4.4205,4.7266,330,541,240,80,250,198814.0,897,2264,0,64000,0,163,eb2e925503cce707,0.000,0,386520,386520,6b95fc5addccbce7
+persistent,mixed-size,default,int64,100000,1,small-single,moved,brute,ok,45,2880,177729.9,5378.0,702.6,1356.9159,1315.6744,1399.4503,178132,196718,167351,10,178122,623055.4,6399936,0,0,0,0,1097,85212a58ae6d4927,0.000,0,4886568,4624424,0c50222f299c1ffa
+persistent,mixed-size,default,int64,100000,1,small-single,moved,sweep,ok,45,2880,304012.1,9145.3,675.4,2321.1872,2250.8960,2393.6734,303744,333351,295909,288304,15199,7660883.0,608518,0,0,0,0,1097,85212a58ae6d4927,0.281,18,10035304,9248872,0c50222f299c1ffa
+persistent,mixed-size,default,int64,100000,1,small-single,moved,grid,ok,45,2880,131.0,4.0,0.9,1.0000,1.0000,1.0000,130,330,70,30,110,7371481.1,1709,0,0,0,0,1097,85212a58ae6d4927,0.000,0,9535768,9535640,0c50222f299c1ffa
+persistent,mixed-size,default,int64,100000,1,small-single,moved,index,ok,45,2880,750.1,24.0,8.3,5.7238,5.5417,5.9119,751,1202,661,120,631,30631936.2,5132,2851,0,6400000,0,1097,85212a58ae6d4927,0.000,0,35300752,35300752,0c50222f299c1ffa
+persistent,mixed-size,default,int64,100000,1,small-single,moved,index-ordered,ok,45,2880,1131.7,34.4,5.6,8.6395,8.3737,8.9138,1132,1743,981,110,1011,35618865.3,5235,5702,0,6400000,0,1097,85212a58ae6d4927,0.000,0,39495056,39495056,0c50222f299c1ffa

@@ -1,0 +1,28 @@
+# date: 2026-11-29T13:41:55Z
+# cpu: AMD Ryzen 9 5900HS with Radeon Graphics
+# timer: rdtsc 3.293613 GHz, 7.8 ns per read; clock source hpet
+# governor: powersave
+# energy preference: performance
+# compiler: gcc 16.2.1 20260810
+# config: Release
+# flags: GNU 16.2.1:  -O3 -DNDEBUG -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wshadow
+# optimized: yes
+# box2d: pinned v3.2.0 source, built as Release
+# seed: 1
+# args: --model=persistent --types=float --engines=index,index-ordered,brute,sweep,grid,grid-rebuild,b2tree,b2tree-fat --scenes=mixed-size --persistent-sizes=1000,100000 --workloads=small-single --modes=moved --rounds=45 --csv=/home/dima/src/quadtree.git/bench/results/g8b-process-bias-2026-11-29/data/p5-types/thpoff45@float-1/results.csv
+# times: ns per step; snapshot counts are batch totals, persistent counts are pass totals
+model,scene,boundary,type,n,batch,workload,mode,engine,status,rounds,reps,estimate_ns,err_ns,round_err_ns,vs_best,vs_best_lo,vs_best_hi,median_ns,p95_ns,min_ns,prepare_median_ns,pairs_median_ns,init_ns,candidates,node_visits,cell_tests,references,max_refs,pairs,checksum,allocs_per_step,cold_allocs,peak_bytes,retained_bytes,scene_hash
+persistent,mixed-size,default,float,1000,1,small-single,moved,brute,ok,45,2880,1528.3,52.8,26.2,20.4739,19.7000,21.2782,1522,1983,1172,10,1512,2978.4,63936,0,0,0,0,163,eb2e925503cce707,0.000,0,31280,29232,6b95fc5addccbce7
+persistent,mixed-size,default,float,1000,1,small-single,moved,b2tree,ok,45,2880,334.7,10.1,1.3,4.4895,4.3360,4.6484,330,440,240,230,100,311682.2,168,1272,0,0,0,163,eb2e925503cce707,0.000,0,131464,129416,6b95fc5addccbce7
+persistent,mixed-size,default,float,1000,1,small-single,moved,b2tree-fat,ok,45,2880,253.3,8.2,3.1,3.3958,3.2791,3.5167,260,430,30,170,90,307256.0,189,1346,0,0,0,163,eb2e925503cce707,0.000,0,147464,145416,6b95fc5addccbce7
+persistent,mixed-size,default,float,1000,1,small-single,moved,sweep,ok,45,2880,4618.8,140.2,21.6,61.9585,59.8467,64.1450,4608,4889,4488,3777,831,51641.0,35939,0,0,0,0,163,eb2e925503cce707,0.172,11,64632,58488,6b95fc5addccbce7
+persistent,mixed-size,default,float,1000,1,small-single,moved,grid,ok,45,2880,74.7,2.6,1.3,1.0000,1.0000,1.0000,70,190,20,30,50,55846.5,552,0,0,0,0,163,eb2e925503cce707,0.047,3,62220,62172,6b95fc5addccbce7
+persistent,mixed-size,default,float,1000,1,small-single,moved,index,ok,45,2880,229.6,7.0,1.4,3.0791,2.9718,3.1901,230,390,180,70,150,214815.3,831,1132,0,64000,0,163,eb2e925503cce707,0.000,0,289712,289712,6b95fc5addccbce7
+persistent,mixed-size,default,float,1000,1,small-single,moved,index-ordered,ok,45,2880,335.6,10.6,3.2,4.4997,4.3375,4.6679,340,561,240,80,260,229532.4,897,2264,0,64000,0,163,eb2e925503cce707,0.000,0,322480,322480,6b95fc5addccbce7
+persistent,mixed-size,default,float,100000,1,small-single,moved,brute,ok,45,2880,188288.2,5658.8,339.2,1222.2374,1184.8510,1260.8034,188134,200237,179737,10,188104,377904.9,6399936,0,0,0,0,1097,85212a58ae6d4927,0.000,0,3286568,3024424,0c50222f299c1ffa
+persistent,mixed-size,default,float,100000,1,small-single,moved,b2tree,ok,45,2880,787.0,23.7,1.9,5.1086,4.9519,5.2702,791,1132,711,490,290,65824081.7,1131,5049,0,0,0,1097,85212a58ae6d4927,0.000,0,13286752,13024608,0c50222f299c1ffa
+persistent,mixed-size,default,float,100000,1,small-single,moved,b2tree-fat,ok,45,2880,736.6,22.2,2.2,4.7811,4.6342,4.9325,731,1152,220,460,290,64827149.8,1167,5135,0,0,0,1097,85212a58ae6d4927,0.000,0,14886752,14624608,0c50222f299c1ffa
+persistent,mixed-size,default,float,100000,1,small-single,moved,sweep,ok,45,2880,362363.1,10884.0,534.5,2352.2267,2279.8644,2426.8858,362401,385235,355207,344506,17714,9174939.6,608518,0,0,0,0,1097,85212a58ae6d4927,0.281,18,6835304,6048872,0c50222f299c1ffa
+persistent,mixed-size,default,float,100000,1,small-single,moved,grid,ok,45,2880,154.1,4.8,1.3,1.0000,1.0000,1.0000,150,350,80,20,130,7431484.3,1709,0,0,0,0,1097,85212a58ae6d4927,0.000,0,7935768,7935640,0c50222f299c1ffa
+persistent,mixed-size,default,float,100000,1,small-single,moved,index,ok,45,2880,874.7,26.7,5.1,5.6768,5.5011,5.8581,871,1753,731,100,761,34625122.8,4995,2937,0,6400000,0,1097,85212a58ae6d4927,0.000,0,28900712,28900712,0c50222f299c1ffa
+persistent,mixed-size,default,float,100000,1,small-single,moved,index-ordered,ok,45,2880,1369.9,41.6,6.4,8.8914,8.6167,9.1749,1372,2534,1142,110,1252,40586098.7,5098,5874,0,6400000,0,1097,85212a58ae6d4927,0.000,0,33095016,33095016,0c50222f299c1ffa
